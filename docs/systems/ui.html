@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Windows and hotkeys</title>
+<meta name="zenith-doc" content="group=Playing; order=203; summary=Factorio&#x27;s windows, tooltips and keys inside Zenith.">
+<style>
+/* shared by every page: keep the same in all of them */
+:root{--bg:#f1f3f6;--panel:#ffffff;--fg:#161a1f;--muted:#556071;--line:#dfe3e9;--accent:#2160e0;--accent2:#c2410c;--ok:#0b7a4b;--warn:#b45309;--code:#e8ecf2;--tint:#e7eefc;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1014;--panel:#161a20;--fg:#e6e9ed;--muted:#a3acb9;--line:#2a3039;--accent:#7aa5ff;--accent2:#f5a35c;--ok:#4cc38a;--warn:#f5b83d;--code:#232931;--tint:#1b2944;color-scheme:dark}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,"Segoe UI",Roboto,sans-serif}
+main{max-width:900px;margin:0 auto;padding:28px 24px 64px}
+h1{font-size:30px;line-height:1.2;margin:0 0 8px}h2{font-size:21px;line-height:1.3;margin:36px 0 10px}h3{font-size:16.5px;margin:22px 0 6px}
+p,li{max-width:70ch}p{margin:0 0 12px}ul,ol{padding-left:22px;margin:0 0 14px}li{margin:0 0 6px}a{color:var(--accent)}
+.lead{color:var(--muted);font-size:18px;line-height:1.5;margin-bottom:10px}
+.ver{font-size:13.5px;color:var(--muted);margin:0 0 20px}
+.short{background:var(--tint);border-radius:10px;padding:16px 20px;margin:0 0 8px}.short h2{font-size:16px;margin:0 0 8px}.short ul{margin:0}.short li:last-child{margin:0}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font:13.5px ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+kbd{background:var(--code);border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:1px 7px;font:600 13.5px system-ui,"Segoe UI",sans-serif;white-space:nowrap}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{border-bottom:1px solid var(--line);padding:9px 12px 9px 0;text-align:left;vertical-align:top}th{color:var(--muted);font-weight:600;font-size:13.5px}td:first-child{min-width:130px}.tablewrap{overflow-x:auto;margin:0 0 14px}
+.fig{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;margin:14px 0;overflow-x:auto}.fig figcaption{color:var(--muted);font-size:14px;margin-top:8px;max-width:75ch}
+.fig svg,.fig canvas{max-width:100%;height:auto;display:block}.fig svg.wide{min-width:680px;max-width:none;width:100%}.fig svg text{fill:var(--fg);font-size:14px}.fig svg text.mut,.fig svg text.m{fill:var(--muted)}
+.box rect,rect.box{fill:var(--panel);stroke:var(--line);stroke-width:1.5}.ln,path.a{stroke:var(--muted);stroke-width:2;fill:none}
+.controls{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:10px 0}button,select{background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:7px;padding:6px 12px;font:inherit;font-size:15px;min-height:36px;cursor:pointer}button:hover,select:hover{border-color:var(--accent)}:focus-visible{outline:2px solid var(--accent);outline-offset:2px}select,.controls label{max-width:100%}
+.callout{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin:12px 0}
+.tag{display:inline-block;font-size:12.5px;padding:1px 8px;border-radius:10px;border:1px solid var(--line);color:var(--muted)}.soon{display:inline-block;font-size:12.5px;font-weight:600;padding:1px 8px;border-radius:10px;background:var(--tint);color:var(--accent);white-space:nowrap}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:14px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.chip{flex:1 1 120px;min-height:48px;background:var(--panel);color:var(--fg);border:1.5px solid var(--line);border-radius:8px;padding:6px 8px;text-align:center;font:inherit;font-size:14px;cursor:pointer}.chip small{display:block;color:var(--muted);font-size:12.5px}.chip.on{border-color:var(--accent);background:var(--tint)}.chip.done{border-color:var(--ok)}
+details.tech{border:1px solid var(--line);border-radius:10px;background:var(--panel);margin:40px 0 0;padding:0 20px}details.tech>summary{cursor:pointer;font-weight:600;font-size:17px;padding:14px 0}details.tech>summary span{display:block;font-weight:400;font-size:14px;color:var(--muted)}details.tech[open]{padding-bottom:16px}details.tech h3{margin-top:20px}details.tech p,details.tech li,details.tech table{font-size:14.5px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;margin:12px 0 18px;padding:0;list-style:none}.cards li{margin:0;max-width:none}.cards a{display:block;height:100%;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;color:var(--fg);text-decoration:none}.cards a:hover{border-color:var(--accent)}.cards b{display:block}.cards span{color:var(--muted);font-size:14.5px}
+.next{margin-top:28px}
+@media (max-width:640px){main{padding:18px 14px 48px}h1{font-size:25px}.lead{font-size:16.5px}.short{padding:14px 16px}input[type=range]{min-height:30px}input[type=checkbox],input[type=radio]{min-width:22px;min-height:24px}}
+/* this page */
+
+</style>
+</head>
+<body>
+<main>
+<h1>Windows and hotkeys</h1>
+<p class="lead">Factorio's windows, tooltips and keys work inside Zenith, so you don't need to learn new ones.</p>
+<p class="ver">Describes Zenith 0.3.4.</p>
+
+<div class="short"><h2>In short</h2><ul>
+<li>Zenith uses your own Factorio key bindings when it finds them.</li>
+<li><kbd>F1</kbd>, <kbd>F2</kbd> and <kbd>F3</kbd> open your logistics, character and crafting, as in Factorio.</li>
+<li><kbd>E</kbd> opens your inventory, <kbd>T</kbd> the technology tree, <kbd>Esc</kbd> closes windows.</li>
+<li>Mods' own windows are best used in Factorio: <kbd>Ctrl</kbd>+<kbd>F9</kbd> takes you there.</li>
+</ul></div>
+
+<h2>The keys</h2>
+<div class="tablewrap"><table>
+<tr><th>Press</th><th>What opens or happens</th></tr>
+<tr><td><kbd>E</kbd></td><td>Your inventory and crafting. Again: close it. Click a machine to open its window.</td></tr>
+<tr><td><kbd>T</kbd></td><td>Technology.</td></tr>
+<tr><td><kbd>F1</kbd>, <kbd>F2</kbd>, <kbd>F3</kbd></td><td>Your logistics, character and crafting.</td></tr>
+<tr><td><kbd>O</kbd></td><td>Trains overview.</td></tr>
+<tr><td><kbd>M</kbd> or <kbd>Tab</kbd></td><td><a href="map.html">Map</a>.</td></tr>
+<tr><td><kbd>P</kbd>, <kbd>K</kbd>, <kbd>L</kbd></td><td>Production statistics, kill statistics, logistic networks.</td></tr>
+<tr><td><kbd>B</kbd></td><td>Blueprint library.</td></tr>
+<tr><td><kbd>Alt</kbd>+click</td><td>Factoriopedia.</td></tr>
+<tr><td><kbd>`</kbd> (left of <kbd>1</kbd>)</td><td>Chat and console.</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>F</kbd></td><td>Search in the open window.</td></tr>
+<tr><td><kbd>1</kbd> to <kbd>0</kbd></td><td>Quickbar. <kbd>Shift</kbd> with a number picks a quickbar page, <kbd>X</kbd> swaps quickbars.</td></tr>
+<tr><td><kbd>Alt</kbd></td><td><a href="altmode.html">Alt-mode</a> icons on or off.</td></tr>
+<tr><td><kbd>Ctrl</kbd> with <kbd>+</kbd>, <kbd>-</kbd>, <kbd>0</kbd> on the number pad</td><td>Interface bigger, smaller, automatic. Without a number pad, use <strong>UI scale</strong> in <strong>Settings &gt; Interface</strong>.</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>F9</kbd></td><td>Show the same game in Factorio's window, and come back.</td></tr>
+</table></div>
+<p>Building keys are on <a href="building.html">Building and editing</a>, camera keys on <a href="camera.html">Camera and views</a>.</p>
+
+<h2>What you see in the game</h2>
+<ul>
+<li><strong>Windows:</strong> inventory, machines, chests, circuits, trains, statistics and more, laid out as in Factorio.</li>
+<li><strong>Tooltips:</strong> point at something to see its status, recipe, modules and power use. Turrets show their damage. Trains show cargo and fuel totals.</li>
+<li><strong>Fluids:</strong> pointing at a pipe shows the fluid's icon and how much there is. Click a tank to see what the whole connected network holds.</li>
+<li><strong>Trains and rockets:</strong> you can see and change a train's schedule from any distance, and start a space platform from the rocket silo.</li>
+<li><strong>More detail:</strong> the optional Tooltips add-on adds richer hover details. It is off until you enable it in <strong>Add-ons &gt; Tooltips</strong>.</li>
+<li><strong>Menu:</strong> <kbd>Esc</kbd> opens it when no window is open. <strong>Load game</strong> there loads another world without going back to the main menu.</li>
+<li>A game you play alone pauses while the menu is open.</li>
+<li><strong>Finding a setting:</strong> the settings window has a search box.</li>
+</ul>
+<p>In remote view you can ask robots to bring or remove items and modules in machines and chests.</p>
+<p>A space platform's hub gets its Logistics and Schedule tabs.</p>
+<p>A control can be bound to <kbd>Shift</kbd>, <kbd>Ctrl</kbd> or <kbd>Alt</kbd> on its own. Keys are shown as your keyboard labels them.</p>
+<p>Mods' buttons show on the shortcut bar. Those Zenith can't do itself tell you to use them in Factorio.</p>
+
+<h2>How it works</h2>
+<ol>
+<li>Zenith's mod in Factorio sends what a window needs to show.</li>
+<li>Zenith draws the window.</li>
+<li>When you click, Zenith tells Factorio, and Factorio decides what happens.</li>
+</ol>
+<p>So the windows always match your save. A crafting order or a machine setting is a real one.</p>
+
+<h2>Settings you can change</h2>
+<div class="tablewrap"><table>
+<tr><th>Setting</th><th>Where</th><th>What it does</th></tr>
+<tr><td><strong>Use the keys set in Factorio</strong></td><td>Settings &gt; Controls</td><td>Follow your Factorio bindings. A key you change in Zenith still wins.</td></tr>
+<tr><td><strong>Zenith 0.2.2's keys</strong></td><td>Settings &gt; Controls &gt; <strong>More</strong></td><td>Brings back the older key set.</td></tr>
+<tr><td><strong>E confirms the open window</strong></td><td>Settings &gt; Interface</td><td><kbd>E</kbd> presses the green button of a blueprint, tag, import or undo window.</td></tr>
+<tr><td><strong>UI scale</strong></td><td>Settings &gt; Interface</td><td>Size of windows and text.</td></tr>
+<tr><td><strong>Tooltip delay</strong></td><td>Settings &gt; Interface</td><td>How long before a tooltip appears.</td></tr>
+<tr><td><strong>Entity tooltip on the side</strong></td><td>Settings &gt; Interface</td><td>The panel on the right for what you point at.</td></tr>
+<tr><td><strong>Show mouse and keyboard control hints</strong></td><td>Settings &gt; Interface</td><td>A list of the controls on screen.</td></tr>
+<tr><td><strong>Pause the game while the menu is open</strong></td><td>Settings &gt; Interface</td><td>Only in a game you play alone. On by default.</td></tr>
+<tr><td><strong>Show FPS/UPS</strong></td><td>Settings &gt; Interface</td><td>At the top, left of the research box: pictures a second on your screen, and game updates a second. Off by default.</td></tr>
+<tr><td><strong>Show mods' windows (experimental)</strong></td><td>Settings &gt; Interface</td><td>Draws mods' windows in Zenith. Layout and buttons don't match Factorio yet.</td></tr>
+</table></div>
+
+<h2>If something looks wrong</h2>
+<div class="tablewrap"><table>
+<tr><th>What you see</th><th>Why, and what to do</th></tr>
+<tr><td>A key does something unexpected</td><td>Zenith follows your Factorio bindings. Look in <strong>Settings &gt; Controls</strong>.</td></tr>
+<tr><td>A mod's window or hotkey is missing</td><td>Press <kbd>Ctrl</kbd>+<kbd>F9</kbd> and use it in Factorio.</td></tr>
+<tr><td>Text is too small or too large</td><td>Change <strong>UI scale</strong>.<template data-launcher> For the launcher's own text, press <kbd>+</kbd> or <kbd>-</kbd>. <kbd>Ctrl</kbd>+<kbd>0</kbd> brings back the usual size.</template></td></tr>
+</table></div>
+
+<details class="tech"><summary>Technical details<span>Data flow, classes, switches and files, for people working on Zenith</span></summary>
+<h3>Data</h3>
+<ul>
+<li><code>ui_model.gd</code> is the one place where bridge messages become window state and window actions become commands. Windows redraw on its signals and hold no game logic.</li>
+<li>The open machine screen arrives in <code>gui</code> messages every 30 ticks and right after a command.</li>
+<li>Keys come from Factorio's <code>config.ini</code>, including the defaults it writes as comments (<code>factorio_keys.gd</code>). Mouse actions can't be rebound.</li>
+</ul>
+<h3>Read ahead</h3>
+<ul>
+<li><code>recipe_ahead.gd</code> fetches the Factoriopedia page of every recipe's products after joining, two at a time, and keeps them on disk (<code>PediaCache</code>).</li>
+<li><code>icons_ahead.gd</code> reads technology and item icons in the background after joining, so first opens are quicker.</li>
+<li>The inventory's slots and the tech list are built in slices while their windows are shut.</li>
+</ul>
+<h3>Switches worth knowing</h3>
+<div class="tablewrap"><table>
+<tr><th>Switch</th><th>Effect</th></tr>
+<tr><td><code>--keys-defaults=old</code></td><td>The older key set, for one run.</td></tr>
+<tr><td><code>--recipe-cache=off</code></td><td>Tooltip data asked for on first hover.</td></tr>
+<tr><td><code>--recipe-tooltip=full</code></td><td>Health shown for every building in recipe tooltips.</td></tr>
+<tr><td><code>--icons-ahead=off</code>, <code>--inventory-prebuild=off</code>, <code>--research-list=old</code></td><td>Build those windows when first drawn.</td></tr>
+<tr><td><code>--splitter-ui=old</code>, <code>--click-open-held=off</code></td><td>Earlier window layout and input behaviour.</td></tr>
+<tr><td><code>--type-search=on</code></td><td>Typing a letter over the recipes starts a search.</td></tr>
+</table></div>
+<p>All switches are in <code>docs/SWITCHES.md</code>.</p>
+<h3>Files</h3>
+<ul>
+<li><code>client/scripts/ui/factorio/factorio_ui.gd</code> (root), <code>ui_model.gd</code>, <code>kit.gd</code>, <code>slot.gd</code></li>
+<li><code>client/scripts/menu/controls_info.gd</code>: how Settings groups and names the controls</li>
+<li><code>client/scripts/player/controls.gd</code>, <code>factorio_keys.gd</code></li>
+</ul>
+</details>
+
+<p class="next"><strong>Read next:</strong> <a href="building.html">Building and editing</a> · <a href="altmode.html">Alt-mode</a> · <a href="settings.html">Settings</a></p>
+</main>
+<script>
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]'),f=a&&a.getAttribute('href');if(!f||parent===window||!/^[a-z0-9-]+\.html$/.test(f))return;e.preventDefault();parent.postMessage({zenithDoc:f},'*')});
+</script>
+</body>
+</html>

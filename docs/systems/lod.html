@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Detail at a distance</title>
+<meta name="zenith-doc" content="group=World and graphics; order=504; summary=How far things get simpler, and the settings that control it.">
+<style>
+/* shared by every page: keep the same in all of them */
+:root{--bg:#f1f3f6;--panel:#ffffff;--fg:#161a1f;--muted:#556071;--line:#dfe3e9;--accent:#2160e0;--accent2:#c2410c;--ok:#0b7a4b;--warn:#b45309;--code:#e8ecf2;--tint:#e7eefc;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1014;--panel:#161a20;--fg:#e6e9ed;--muted:#a3acb9;--line:#2a3039;--accent:#7aa5ff;--accent2:#f5a35c;--ok:#4cc38a;--warn:#f5b83d;--code:#232931;--tint:#1b2944;color-scheme:dark}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,"Segoe UI",Roboto,sans-serif}
+main{max-width:900px;margin:0 auto;padding:28px 24px 64px}
+h1{font-size:30px;line-height:1.2;margin:0 0 8px}h2{font-size:21px;line-height:1.3;margin:36px 0 10px}h3{font-size:16.5px;margin:22px 0 6px}
+p,li{max-width:70ch}p{margin:0 0 12px}ul,ol{padding-left:22px;margin:0 0 14px}li{margin:0 0 6px}a{color:var(--accent)}
+.lead{color:var(--muted);font-size:18px;line-height:1.5;margin-bottom:10px}
+.ver{font-size:13.5px;color:var(--muted);margin:0 0 20px}
+.short{background:var(--tint);border-radius:10px;padding:16px 20px;margin:0 0 8px}.short h2{font-size:16px;margin:0 0 8px}.short ul{margin:0}.short li:last-child{margin:0}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font:13.5px ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+kbd{background:var(--code);border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:1px 7px;font:600 13.5px system-ui,"Segoe UI",sans-serif;white-space:nowrap}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{border-bottom:1px solid var(--line);padding:9px 12px 9px 0;text-align:left;vertical-align:top}th{color:var(--muted);font-weight:600;font-size:13.5px}td:first-child{min-width:130px}.tablewrap{overflow-x:auto;margin:0 0 14px}
+.fig{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;margin:14px 0;overflow-x:auto}.fig figcaption{color:var(--muted);font-size:14px;margin-top:8px;max-width:75ch}
+.fig svg,.fig canvas{max-width:100%;height:auto;display:block}.fig svg.wide{min-width:680px;max-width:none;width:100%}.fig svg text{fill:var(--fg);font-size:14px}.fig svg text.mut,.fig svg text.m{fill:var(--muted)}
+.box rect,rect.box{fill:var(--panel);stroke:var(--line);stroke-width:1.5}.ln,path.a{stroke:var(--muted);stroke-width:2;fill:none}
+.controls{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:10px 0}button,select{background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:7px;padding:6px 12px;font:inherit;font-size:15px;min-height:36px;cursor:pointer}button:hover,select:hover{border-color:var(--accent)}:focus-visible{outline:2px solid var(--accent);outline-offset:2px}select,.controls label{max-width:100%}
+.callout{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin:12px 0}
+.tag{display:inline-block;font-size:12.5px;padding:1px 8px;border-radius:10px;border:1px solid var(--line);color:var(--muted)}.soon{display:inline-block;font-size:12.5px;font-weight:600;padding:1px 8px;border-radius:10px;background:var(--tint);color:var(--accent);white-space:nowrap}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:14px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.chip{flex:1 1 120px;min-height:48px;background:var(--panel);color:var(--fg);border:1.5px solid var(--line);border-radius:8px;padding:6px 8px;text-align:center;font:inherit;font-size:14px;cursor:pointer}.chip small{display:block;color:var(--muted);font-size:12.5px}.chip.on{border-color:var(--accent);background:var(--tint)}.chip.done{border-color:var(--ok)}
+details.tech{border:1px solid var(--line);border-radius:10px;background:var(--panel);margin:40px 0 0;padding:0 20px}details.tech>summary{cursor:pointer;font-weight:600;font-size:17px;padding:14px 0}details.tech>summary span{display:block;font-weight:400;font-size:14px;color:var(--muted)}details.tech[open]{padding-bottom:16px}details.tech h3{margin-top:20px}details.tech p,details.tech li,details.tech table{font-size:14.5px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;margin:12px 0 18px;padding:0;list-style:none}.cards li{margin:0;max-width:none}.cards a{display:block;height:100%;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;color:var(--fg);text-decoration:none}.cards a:hover{border-color:var(--accent)}.cards b{display:block}.cards span{color:var(--muted);font-size:14.5px}
+.next{margin-top:28px}
+@media (max-width:640px){main{padding:18px 14px 48px}h1{font-size:25px}.lead{font-size:16.5px}.short{padding:14px 16px}input[type=range]{min-height:30px}input[type=checkbox],input[type=radio]{min-width:22px;min-height:24px}}
+/* this page */
+#dt{font-size:15px;margin:8px 0 0;min-height:52px}
+</style>
+</head>
+<body>
+<main>
+<h1>Detail at a distance</h1>
+<p class="lead">Things far from the camera are drawn more simply. You should hardly notice, and your PC has much less to do.</p>
+<p class="ver">Describes Zenith 0.3.4.</p>
+
+<div class="short"><h2>In short</h2><ul>
+<li>What matters is how big something looks on screen, not only how far away it is.</li>
+<li>Changes fade in, so you shouldn't see things snap.</li>
+<li>Only the drawing gets simpler. Factorio runs the whole factory the same.</li>
+<li><strong>Level of detail</strong> sets how soon it happens.</li>
+</ul></div>
+
+<h2>What you see in the game</h2>
+<ol>
+<li><strong>Close up:</strong> the full 3D model.</li>
+<li><strong>A bit further:</strong> a model with fewer small parts. The difference is smaller than a pixel on screen.</li>
+<li><strong>Far away:</strong> the buildings of a whole chunk (32 by 32 tiles) are joined into one plain shape.</li>
+<li><strong>Beyond the loaded area:</strong> the Distant horizon, a rough outline of ground, water, trees and factory, coarser the further it goes. The nearest part of the outline shows buildings one by one and single belts thin. Narrow rivers stay visible further out.</li>
+</ol>
+
+<h3 data-web>Try it: move the camera away</h3>
+<figure class="fig" data-web>
+<div class="controls"><label>Distance from the camera <input id="dist" type="range" min="10" max="300" value="30"></label> <span id="dv"></span></div>
+<canvas id="cv" width="640" height="150" role="img" aria-label="The same building drawn in full near the camera and as a plain block far away"></canvas>
+<p id="dt" aria-live="polite"></p>
+<figcaption>Joining starts at about 95 tiles from the camera and ends inside about 76, so it doesn't flicker back and forth. These numbers are for the normal camera, a picture 1080 pixels tall and Medium level of detail.</figcaption>
+</figure>
+<template data-launcher>
+<h3>The same buildings, further and further away</h3>
+<figure class="fig">
+<svg class="wide" viewBox="0 0 700 150" role="img" aria-label="The same three buildings in full near the camera, with fewer parts further away, and as one plain shape far away">
+<path d="M15.1 62.2H75.1V102.2H15.1Z" fill="var(--accent)"/>
+<path d="M25.1 35.6H34.4V62.2H25.1ZM53.1 50.3H67.7V62.2H53.1Z" fill="var(--fg)"/>
+<circle cx="45.1" cy="82.2" r="12" fill="var(--fg)"/>
+<path d="M43.1 70.2H47.1V94.2H43.1ZM33.1 80.2H57.1V84.2H33.1Z" fill="var(--panel)"/>
+<path d="M95 62.2H155V102.2H95Z" fill="var(--accent)"/>
+<path d="M105 35.6H114.3V62.2H105ZM133 50.3H147.6V62.2H133Z" fill="var(--fg)"/>
+<circle cx="125" cy="82.2" r="12" fill="var(--fg)"/>
+<path d="M123 70.2H127V94.2H123ZM113 80.2H137V84.2H113Z" fill="var(--panel)"/>
+<path d="M175 62.2H234.9V102.2H175Z" fill="var(--accent)"/>
+<path d="M184.9 35.6H194.3V62.2H184.9ZM212.9 50.3H227.6V62.2H212.9Z" fill="var(--fg)"/>
+<circle cx="204.9" cy="82.2" r="12" fill="var(--fg)"/>
+<path d="M202.9 70.2H206.9V94.2H202.9ZM192.9 80.2H216.9V84.2H192.9Z" fill="var(--panel)"/>
+<path d="M297.8 77.8H334.5V102.2H297.8ZM304 66.4H310.5V77.8H304ZM346.7 77.8H383.3V102.2H346.7ZM352.8 66.4H359.3V77.8H352.8ZM395.5 77.8H432.2V102.2H395.5ZM401.6 66.4H408.1V77.8H401.6Z" fill="var(--accent)"/>
+<path d="M556 87.1H586.2V102.2H556ZM586.2 87.1H616.4V102.2H586.2ZM616.4 87.1H646.5V102.2H616.4Z" fill="var(--accent)"/>
+<text x="125" y="134" text-anchor="middle">Close up: every part</text>
+<text x="365" y="134" text-anchor="middle">Further: small parts left out</text>
+<text x="590" y="134" text-anchor="middle">Far: one plain shape</text>
+</svg>
+<figcaption>Joining starts at about 95 tiles from the camera and ends inside about 76, so it doesn't flicker back and forth. These numbers are for the normal camera, a picture 1080 pixels tall and Medium level of detail.</figcaption></figure>
+</template>
+
+<h2>How it works</h2>
+<ul>
+<li><strong>Measured from the camera.</strong> Zoom far out or raise the camera and things simplify sooner, because they look smaller.</li>
+<li><strong>Your surroundings stay whole.</strong> An area around your character keeps more detail.</li>
+<li><strong>Screen size.</strong> Far buildings are joined at the same distance on 1080p, 1440p and 4K. Models keep detail a little longer on a sharper screen, up to a limit set by <strong>Level of detail</strong>. A lower render scale doesn't make things simplify sooner.</li>
+<li><strong>Still inserter arms</strong> are drawn in groups, which costs almost nothing. See <a href="inserters.html">Inserters</a>.</li>
+</ul>
+
+<h2>Settings you can change</h2>
+<div class="tablewrap"><table>
+<tr><th>Setting</th><th>Where</th><th>What it does</th></tr>
+<tr><td><strong>Level of detail</strong></td><td>Settings &gt; Graphics &gt; Performance</td><td>How soon models and shadows simplify: Low, Medium (default), High, Ultra.</td></tr>
+<tr><td><strong>LOD falloff distance</strong></td><td>Settings &gt; Graphics &gt; Performance</td><td>Your own distance where simplifying starts. Auto follows Level of detail.</td></tr>
+<tr><td><strong>Geometry detail</strong></td><td>Settings &gt; Graphics &gt; Performance</td><td>Lighter inserter arms, base shading and belt items for laptops and older cards. Default Full.</td></tr>
+<tr><td><strong>Merge far buildings</strong></td><td>Settings &gt; Graphics &gt; Performance</td><td>Joins far buildings into one shape. On by default; turning it off costs frame rate.</td></tr>
+<tr><td><strong>Distant horizon detail</strong></td><td>Settings &gt; Graphics &gt; World &amp; models, <strong>More</strong></td><td>How fine the far outline is. Default Medium.</td></tr>
+<tr><td><strong>Distant horizon LOD dropoff</strong></td><td>Settings &gt; Graphics &gt; World &amp; models, <strong>More</strong></td><td>How quickly the far outline gets coarser: Near, Balanced (default), Far.</td></tr>
+</table></div>
+<p>How far the world and the Distant horizon reach is covered in <a href="streaming.html">Loading the world</a>.</p>
+
+<h2>If something looks wrong</h2>
+<div class="tablewrap"><table>
+<tr><th>What you see</th><th>Why, and what to do</th></tr>
+<tr><td>Far buildings look like plain blocks</td><td>That is the joining. Raise <strong>Level of detail</strong>.</td></tr>
+<tr><td>The horizon looks blocky</td><td>Raise <strong>Distant horizon detail</strong>, or set dropoff to Far.</td></tr>
+<tr><td>You see things change shape while flying</td><td>Fades are limited during fast climbs and zooms to keep the game smooth.</td></tr>
+</table></div>
+
+<details class="tech"><summary>Technical details<span>The four layers, classes, switches and numbers, for people working on Zenith</span></summary>
+<h3>Model levels</h3>
+<p><code>model_lods.gd</code> makes up to 3 simpler levels of a model, each with an error in tiles. <code>chunk_view.gd</code> <code>update_lods</code> picks the level whose error is under a pixel at the chunk's nearest point. Within 40 tiles of the character (<code>NEAR_GUARD</code>) a chunk takes the finer of that and the older character-based measure. <code>world.gd</code> revisits chunks in rings (<code>LOD_BANDS</code>), at most 16 switches a frame, 4 of them fading.</p>
+<h3>Far merges and the zoom rule</h3>
+<p><code>zoom_lod.gd</code>: a far chunk merges below 18 px a tile (<code>MERGE_PX</code>, scaled by Level of detail) and is whole again at 1.25 times that, counting at most 1080 lines. The circle round the character that never merges is 40 tiles, shrinking to 16 as its tiles get small. A merge cross-fades over 0.4 s. <code>far_chunks.gd</code> gathers in C++ on the job pool; finished merges are kept in memory (<code>far_merge_cache.gd</code>).</p>
+<h3>Distant horizon</h3>
+<p><code>distant_horizon.gd</code> draws rings of square sections 4, 8, 16, 32 and 64 chunks across. Reach and cell size come from the dropoff and detail settings (cells 2 to 64 tiles). Only charted chunks are drawn. Data arrives in <code>lod</code> messages, decoded in C++, cached in <code>ZLOD</code> region files (<code>lod_cache.gd</code>); <code>lod_mesher.gd</code> builds the meshes on workers.</p>
+<h3>Switches worth knowing</h3>
+<div class="tablewrap"><table>
+<tr><th>Switch</th><th>Default</th><th>Effect</th></tr>
+<tr><td><code>--zoom-lod=off</code></td><td>on</td><td>The older rule measured from the character</td></tr>
+<tr><td><code>--zoom-lod-px=&lt;n&gt;</code></td><td>18</td><td>Pixels a tile where merging starts</td></tr>
+<tr><td><code>--zoom-lod-near=&lt;tiles&gt;</code></td><td>16</td><td>Smallest circle kept whole</td></tr>
+<tr><td><code>--zoom-lod-fade=off</code></td><td>on</td><td>Merges switch at once</td></tr>
+<tr><td><code>--far-merge-cache=memory|disk|off</code></td><td><code>memory</code></td><td>Where merged meshes are kept</td></tr>
+<tr><td><code>--distant-horizon=off|&lt;chunks&gt;</code></td><td>96</td><td>Radius for one run</td></tr>
+<tr><td><code>--rest-arms-region=&lt;n&gt;|off</code></td><td>2</td><td>Still arms grouped by n x n chunks</td></tr>
+</table></div>
+<p>All switches are in <code>docs/SWITCHES.md</code>. LODs are visual only; the simulation and protocol don't change.</p>
+</details>
+
+<p class="next"><strong>Read next:</strong> <a href="streaming.html">Loading the world</a> · <a href="rendering.html">Frame rate and smoothness</a> · <a href="models.html">Model packs</a></p>
+</main>
+<script>
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]'),f=a&&a.getAttribute('href');if(!f||parent===window||!/^[a-z0-9-]+\.html$/.test(f))return;e.preventDefault();parent.postMessage({zenithDoc:f},'*')});
+</script>
+<script>
+(function(){
+function $(i){return document.getElementById(i)}
+function col(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim()}
+var cv=$('cv'),g=cv.getContext('2d'),merged=false;
+function draw(){
+ var d=+$('dist').value;if(d>95)merged=true;else if(d<76)merged=false;
+ $('dv').textContent=d+' tiles';
+ g.clearRect(0,0,640,150);var s=Math.max(.22,Math.min(1,30/d*0.7+0.2)),a=col('--accent'),f=col('--fg'),base=130;
+ g.save();g.translate(320,base);g.scale(s,s);
+ g.fillStyle=a;
+ [-120,0,120].forEach(function(x){
+  if(merged){g.fillRect(x-55,-60,120,60);return}
+  g.fillRect(x-45,-60,90,60);
+  if(d<45){g.fillStyle=f;g.fillRect(x-30,-100,14,40);g.fillRect(x+12,-78,22,18);g.beginPath();g.arc(x,-30,18,0,7);g.fill();
+   g.fillStyle=col('--panel');g.fillRect(x-3,-48,6,36);g.fillRect(x-18,-33,36,6);g.fillStyle=a}
+  else{g.fillRect(x-30,-88,16,28)}});
+ g.restore();
+ g.strokeStyle=col('--line');g.beginPath();g.moveTo(0,base+1);g.lineTo(640,base+1);g.stroke();
+ $('dt').textContent=merged?'Joined: the chunk\'s buildings are one plain shape.':(d<45?'Full model: every part is drawn.':'Simpler model: small parts are left out. Which version is used depends on the model.');
+}
+$('dist').oninput=draw;draw();
+})();
+</script>
+</body>
+</html>

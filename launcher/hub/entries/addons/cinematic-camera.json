@@ -1,0 +1,29 @@
+{
+  "id": "cinematic-camera",
+  "kind": "addon",
+  "name": "Cinematic camera",
+  "author": "UnjustOdin",
+  "team": true,
+  "summary": "Free camera, smooth moves, tracking shots, timelapses and recording.",
+  "description": "A camera for screenshots, videos and just watching your base run.\n\n- A free camera that eases in and out of every move, and orbits a point\n- Follow a train, a vehicle, a robot, a rocket or another player, or ride along\n- Paths: drop points, then glide through them\n- Overhead timelapses that save a frame every few seconds while you play\n- A recorder camera that films you, and screenshots at full detail\n- An idle mode that finds something interesting to film\n\nIt changes only the camera, never the game.",
+  "licence": "GPL-3.0",
+  "homepage": "https://github.com/Zenith-3D-Team/Zenith-Cinematic-Camera",
+  "source": "https://github.com/Zenith-3D-Team/Zenith-Cinematic-Camera",
+  "tags": [
+    "camera",
+    "video"
+  ],
+  "pictures": [],
+  "versions": [
+    {
+      "version": "0.3.4",
+      "url": "https://github.com/Zenith-3D-Team/Zenith-Cinematic-Camera/releases/download/v0.3.4/cinematic-camera_0.3.4.zip",
+      "sha256": "55536708f7e2fe8d181fc7572c15468dbb41d24f2d706530e66f38e50ef3dc4a",
+      "size": 67763,
+      "released": "2026-12-19",
+      "zenith_min": "0.3.3",
+      "api": 1.98,
+      "changes": "Paths, tracking and the video writer now run in Zenith's C++ library. Needs Zenith 0.3.3 or newer."
+    }
+  ]
+}

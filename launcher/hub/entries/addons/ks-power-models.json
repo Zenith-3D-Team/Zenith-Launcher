@@ -1,0 +1,25 @@
+{
+  "id": "ks-power-models",
+  "kind": "addon",
+  "name": "KS Power Models (placeholder)",
+  "author": "Zenith",
+  "team": true,
+  "summary": "Its generators, the oil boiler, the big burner and the wind turbine.",
+  "description": "3D models Zenith shows for this mod's things, made by Zenith as placeholders:\n\n- The generators, the oil boiler and the big burner\n- The wind turbine, which turns\n\nThey hold nothing of the mod itself: no picture, sound or code. Get the mod in Factorio or on the mod portal.",
+  "licence": "GPL-3.0",
+  "homepage": "https://github.com/Zenith-3D-Team/Zenith-Mod-Models",
+  "source": "https://github.com/Zenith-3D-Team/Zenith-Mod-Models",
+  "tags": [
+    "models"
+  ],
+  "pictures": [],
+  "made_for": [
+    {
+      "mod": "KS_Power",
+      "title": "KS Power",
+      "author": "Klonan",
+      "licence": "GNU GPLv3"
+    }
+  ],
+  "versions": []
+}

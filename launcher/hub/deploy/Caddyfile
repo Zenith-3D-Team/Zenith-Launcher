@@ -1,0 +1,24 @@
+# The built catalogue (../HOSTING.md). Caddy gets and renews the certificate for $HUB_HOST itself.
+{
+	admin off
+}
+
+{$HUB_HOST} {
+	root * /srv/site
+	encode zstd gzip
+	header {
+		X-Content-Type-Options nosniff
+		Referrer-Policy no-referrer
+		Content-Security-Policy "default-src 'none'; style-src 'unsafe-inline'"
+		-Server
+	}
+	@fixed path /files/* /v1/catalog-*.json
+	header @fixed Cache-Control "public, max-age=31536000, immutable"
+	@changing not path /files/* /v1/catalog-*.json
+	header @changing Cache-Control "public, max-age=300"
+	header /v1/catalog.json.sig Content-Type application/json
+	@other not method GET HEAD
+	respond @other 405
+	file_server
+	# No `log` block: Caddy keeps no record of who asked for what.
+}

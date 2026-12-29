@@ -1,0 +1,120 @@
+[
+ {
+  "tag_name": "v0.3.10",
+  "name": "Zenith 0.3.10",
+  "draft": false,
+  "prerelease": false,
+  "published_at": "2026-12-20T10:00:00Z",
+  "html_url": "https://github.com/Zenith-3D-Team/Zenith/releases/tag/v0.3.10",
+  "body": "## New\n\n- Belts are smoother\n- Faster start\n",
+  "assets": [
+   {
+    "name": "Zenith-Launcher-0.3.1-windows.zip",
+    "size": 45000000,
+    "digest": "sha256:cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
+    "browser_download_url": "https://github.com/Zenith-3D-Team/Zenith/releases/download/v0.3.10/Zenith-Launcher-0.3.1-windows.zip"
+   },
+   {
+    "name": "Zenith-0.3.10-windows.zip",
+    "size": 950000000,
+    "browser_download_url": "https://github.com/Zenith-3D-Team/Zenith/releases/download/v0.3.10/Zenith-0.3.10-windows.zip",
+    "digest": "sha256:abababababababababababababababababababababababababababababababab"
+   },
+   {
+    "name": "Zenith-0.3.10-linux.zip",
+    "size": 915000000,
+    "browser_download_url": "https://github.com/Zenith-3D-Team/Zenith/releases/download/v0.3.10/Zenith-0.3.10-linux.zip",
+    "digest": "sha256:abababababababababababababababababababababababababababababababab"
+   },
+   {
+    "name": "factorio-3d-bridge_0.3.10.zip",
+    "size": 1008806,
+    "digest": "sha256:cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
+    "browser_download_url": "https://github.com/x"
+   },
+   {
+    "name": "Zenith-Launcher-0.3.1-linux.zip",
+    "size": 45000000,
+    "digest": "sha256:cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
+    "browser_download_url": "https://github.com/Zenith-3D-Team/Zenith/releases/download/v0.3.10/Zenith-Launcher-0.3.1-linux.zip"
+   }
+  ]
+ },
+ {
+  "tag_name": "v0.3.9",
+  "name": "",
+  "draft": false,
+  "prerelease": false,
+  "published_at": "2026-12-19T22:56:57Z",
+  "html_url": "https://github.com/Zenith-3D-Team/Zenith/releases/tag/v0.3.9",
+  "body": null,
+  "assets": [
+   {
+    "name": "Zenith-0.3.9-windows.zip",
+    "size": 940000000,
+    "browser_download_url": "https://github.com/Zenith-3D-Team/Zenith/releases/download/v0.3.9/Zenith-0.3.9-windows.zip",
+    "digest": "sha256:abababababababababababababababababababababababababababababababab"
+   }
+  ]
+ },
+ {
+  "tag_name": "v0.4.0-rc1",
+  "name": "Zenith 0.4.0 test",
+  "draft": false,
+  "prerelease": true,
+  "published_at": "2026-12-21T12:00:00Z",
+  "html_url": "https://github.com/Zenith-3D-Team/Zenith/releases/tag/v0.4.0-rc1",
+  "body": "Notes",
+  "assets": [
+   {
+    "name": "Zenith-0.4.0-rc1-windows.zip",
+    "size": 960000000,
+    "browser_download_url": "https://github.com/Zenith-3D-Team/Zenith/releases/download/v0.4.0-rc1/Zenith-0.4.0-rc1-windows.zip",
+    "digest": "sha256:abababababababababababababababababababababababababababababababab"
+   }
+  ]
+ },
+ {
+  "tag_name": "v0.5.0",
+  "name": "Not yet",
+  "draft": true,
+  "prerelease": false,
+  "published_at": null,
+  "html_url": "https://github.com/Zenith-3D-Team/Zenith/releases/tag/v0.5.0",
+  "body": "Notes",
+  "assets": [
+   {
+    "name": "Zenith-0.5.0-windows.zip",
+    "size": 1,
+    "browser_download_url": "https://github.com/Zenith-3D-Team/Zenith/releases/download/v0.5.0/Zenith-0.5.0-windows.zip",
+    "digest": "sha256:abababababababababababababababababababababababababababababababab"
+   }
+  ]
+ },
+ {
+  "tag_name": "v0.3.1",
+  "name": "Zenith 0.3.1",
+  "draft": false,
+  "prerelease": false,
+  "published_at": "2026-11-01T10:00:00Z",
+  "html_url": "https://github.com/Zenith-3D-Team/Zenith/releases/tag/v0.3.1",
+  "body": "Notes",
+  "assets": [
+   {
+    "name": "Zenith-0.3.1-windows.zip",
+    "size": 900000000,
+    "browser_download_url": "https://github.com/Zenith-3D-Team/Zenith/releases/download/v0.3.1/Zenith-0.3.1-windows.zip"
+   }
+  ]
+ },
+ {
+  "tag_name": "nightly",
+  "name": "Nightly",
+  "draft": false,
+  "prerelease": false,
+  "published_at": "2026-12-21T10:00:00Z",
+  "html_url": "https://github.com/Zenith-3D-Team/Zenith/releases/tag/nightly",
+  "body": "Notes",
+  "assets": []
+ }
+]

@@ -1,0 +1,38 @@
+{
+  "id": "grim-industrial",
+  "kind": "addon",
+  "name": "Grim Industrial",
+  "author": "Zenith",
+  "team": true,
+  "summary": "A dying world: smoke, rust, ash and a heavy sky.",
+  "description": "An oppressive industrial look.\n\n- Large smoke plumes climbing into an overcast sky\n- Heavy shadows and rusty colours\n- Drifting coal ash and embers\n- A dark iron skin for the interface",
+  "licence": "GPL-3.0",
+  "homepage": "https://github.com/Zenith-3D-Team/Zenith-Grim-Industrial",
+  "source": "https://github.com/Zenith-3D-Team/Zenith-Grim-Industrial",
+  "tags": [
+    "look"
+  ],
+  "pictures": [],
+  "versions": [
+    {
+      "version": "0.2.0",
+      "url": "https://github.com/Zenith-3D-Team/Zenith-Grim-Industrial/releases/download/v0.2.0/grim-industrial_0.2.0.zip",
+      "sha256": "9e4bd80cf631ab133c556569e5a76c2288430eb5cc3a4ecc3d11e977e7668001",
+      "size": 38681,
+      "released": "2026-12-27",
+      "zenith_min": "0.3.3",
+      "api": 1.5,
+      "changes": "A look only: it no longer needs a model pack. Switching it on shows the look at once."
+    },
+    {
+      "version": "0.1.0",
+      "url": "https://github.com/Zenith-3D-Team/Zenith-Grim-Industrial/releases/download/v0.1.0/grim-industrial_0.1.0.zip",
+      "sha256": "626b4bcc2422c74cf85eeda3608989c9749e28e51a21a46c87de635b7e3ed546",
+      "size": 37894,
+      "released": "2026-12-03",
+      "zenith_min": "0.3.0",
+      "api": 1.5,
+      "changes": "First release in its own repository."
+    }
+  ]
+}

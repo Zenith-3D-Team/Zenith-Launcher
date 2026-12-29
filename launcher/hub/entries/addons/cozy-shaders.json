@@ -1,0 +1,48 @@
+{
+  "id": "cozy-shaders",
+  "kind": "addon",
+  "name": "Cozy Look",
+  "author": "Zenith",
+  "team": true,
+  "summary": "A soft, storybook look with pastel light, petals and fireflies.",
+  "description": "A warm look with five presets: Cozy Pastel, Sakura, Warm Storybook, Airy Sky and Vibrant Cartoon.\n\n- Its own models for buildings, creatures and items (Zenith 0.3.4 or newer)\n- Soft outlines you can adjust\n- Light from the sky along the edges of things, warm and cool tones\n- Its own sky, with petals by day and fireflies by night\n\nSwitched off, the look you had comes back.",
+  "licence": "GPL-3.0",
+  "homepage": "https://github.com/Zenith-3D-Team/Zenith-Cozy-Shaders",
+  "source": "https://github.com/Zenith-3D-Team/Zenith-Cozy-Shaders",
+  "tags": [
+    "look"
+  ],
+  "pictures": [],
+  "versions": [
+    {
+      "version": "0.8.1",
+      "url": "https://github.com/Zenith-3D-Team/Zenith-Cozy-Shaders/releases/download/v0.8.1/cozy-shaders_0.8.1.zip",
+      "sha256": "0cd3bb594285ce8f080565c51a243069f252e457ae8bdf3066281be1fcab68e9",
+      "size": 38641842,
+      "released": "2026-12-28",
+      "zenith_min": "0.3.3",
+      "api": 1.7,
+      "changes": "The add-on is now called Cozy Look (was Cozy shaders). The look itself is unchanged."
+    },
+    {
+      "version": "0.8.0",
+      "url": "https://github.com/Zenith-3D-Team/Zenith-Cozy-Shaders/releases/download/v0.8.0/cozy-shaders_0.8.0.zip",
+      "sha256": "4cf5eaf26524d79c4081665eed1c67c6557cffd9c9a0108461292316ef62d3dc",
+      "size": 38641831,
+      "released": "2026-12-27",
+      "zenith_min": "0.3.3",
+      "api": 1.7,
+      "changes": "The Cozy models are included, shown with the look (Zenith 0.3.4 or newer). Switching it on shows the look at once."
+    },
+    {
+      "version": "0.7.0",
+      "url": "https://github.com/Zenith-3D-Team/Zenith-Cozy-Shaders/releases/download/v0.7.0/cozy-shaders_0.7.0.zip",
+      "sha256": "bfdab4ea000e062a15fbb258af8ebe5ad80c930e8f045cfb4811971169de511f",
+      "size": 26531,
+      "released": "2026-12-03",
+      "zenith_min": "0.3.0",
+      "api": 1.7,
+      "changes": "First release in its own repository."
+    }
+  ]
+}

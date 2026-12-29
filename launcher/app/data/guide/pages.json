@@ -1,0 +1,186 @@
+{
+ "schema": 1,
+ "about": "Written by launcher/tools/guide_pages.py from docs/systems. Change a page there.",
+ "pages": {
+  "addons": {
+   "title": "Add-ons",
+   "about": "Weather, looks, hills, camera tools and more: what each one adds.",
+   "for": "0.3.4"
+  },
+  "altmode": {
+   "title": "Alt-mode",
+   "about": "The recipe, filter and contents icons over your factory.",
+   "for": "0.3.4"
+  },
+  "architecture": {
+   "title": "How Zenith works",
+   "about": "Factorio runs the game; Zenith draws it in 3D and sends your moves back.",
+   "for": "0.3.4"
+  },
+  "belt-draw": {
+   "title": "Belt items near and far",
+   "about": "Why items turn into simpler shapes and icons with distance.",
+   "for": "0.3.4"
+  },
+  "belt-sim": {
+   "title": "The older belt engine (v1)",
+   "about": "The fallback engine: when to use it and how it works.",
+   "for": "0.3.4"
+  },
+  "belt-v2": {
+   "title": "Belts",
+   "about": "How Zenith moves items on belts, and what to do if they look wrong.",
+   "for": "0.3.4"
+  },
+  "bridge": {
+   "title": "The bridge mod",
+   "about": "What the Factorio mod sends, when, and how its work is limited.",
+   "for": "0.3.4"
+  },
+  "building": {
+   "title": "Building and editing",
+   "about": "Placing, dragging, rotating, blueprints, undo, and why a build is refused.",
+   "for": "0.3.4"
+  },
+  "camera": {
+   "title": "Camera and views",
+   "about": "Zoom, turn, first person and the orthographic view from Factorio's 2D angle.",
+   "for": "0.3.4"
+  },
+  "combat": {
+   "title": "Combat and enemies",
+   "about": "Shots, explosions, turrets, creatures and what they leave behind.",
+   "for": "0.3.4"
+  },
+  "fluids-power": {
+   "title": "Fluids and power",
+   "about": "Pipes, fluid windows, power poles, wires and brownouts.",
+   "for": "0.3.4"
+  },
+  "frontend": {
+   "title": "Menu, saves and servers",
+   "about": "What New game, Load game and Continue do with your saves.",
+   "for": "0.3.4"
+  },
+  "glossary": {
+   "title": "Words used here",
+   "about": "Every special word in these pages, in one or two sentences.",
+   "for": "0.3.4"
+  },
+  "inserters": {
+   "title": "Inserters",
+   "about": "How inserter arms swing, and why far ones stand still.",
+   "for": "0.3.4"
+  },
+  "lighting": {
+   "title": "Light, sky and weather",
+   "about": "Day and night, shadows, lamps, clouds and rain.",
+   "for": "0.3.4"
+  },
+  "lod": {
+   "title": "Detail at a distance",
+   "about": "How far things get simpler, and the settings that control it.",
+   "for": "0.3.4"
+  },
+  "map": {
+   "title": "Map and minimap",
+   "about": "Zooming, layers and what the map remembers between games.",
+   "for": "0.3.4"
+  },
+  "models": {
+   "title": "Model packs",
+   "about": "Change how buildings and items look, one by one or all at once.",
+   "for": "0.3.4"
+  },
+  "movers": {
+   "title": "Vehicles and other movers",
+   "about": "How cars, trains, robots and creatures move smoothly.",
+   "for": "0.3.4"
+  },
+  "multiplayer": {
+   "title": "Playing with others",
+   "about": "Hosting, joining, and using a server on another PC.",
+   "for": "0.3.4"
+  },
+  "native": {
+   "title": "The C++ library",
+   "about": "What runs in native code, how it is switched off and how it is built.",
+   "for": "0.3.4"
+  },
+  "play": {
+   "title": "Set up and play",
+   "about": "Install it, start a game, the main keys, and fixes for common problems.",
+   "for": "0.3.4"
+  },
+  "protocol": {
+   "title": "Messages between game and client",
+   "about": "The message families, their forms and the five places to change together.",
+   "for": "0.3.4"
+  },
+  "rendering": {
+   "title": "Frame rate and smoothness",
+   "about": "What makes Zenith fast or slow, and what to change first.",
+   "for": "0.3.4"
+  },
+  "robots": {
+   "title": "Robots and logistics",
+   "about": "Robot flights, roboport coverage and the logistics windows.",
+   "for": "0.3.4"
+  },
+  "settings": {
+   "title": "Settings",
+   "about": "Where settings live, what presets change, and how to undo a change.",
+   "for": "0.3.4"
+  },
+  "sounds": {
+   "title": "Sounds and music",
+   "about": "Where the sounds come from and how to set them.",
+   "for": "0.3.4"
+  },
+  "space-age": {
+   "title": "Space Age",
+   "about": "Planets, space platforms and travelling between them.",
+   "for": "0.3.4"
+  },
+  "start": {
+   "title": "Welcome to Zenith",
+   "about": "What Zenith is, and where to find what you need.",
+   "for": "0.3.4"
+  },
+  "startup": {
+   "title": "Starting up",
+   "about": "What the first loading screen does and why later starts are faster.",
+   "for": "0.3.4"
+  },
+  "streaming": {
+   "title": "Loading the world",
+   "about": "How far you can see, and why some areas appear a moment later.",
+   "for": "0.3.4"
+  },
+  "terrain": {
+   "title": "Ground and terrain",
+   "about": "Ground, water, cliffs and the optional 3D hills.",
+   "for": "0.3.4"
+  },
+  "testing": {
+   "title": "Testing",
+   "about": "The checks, what each one proves, and what it cannot.",
+   "for": "0.3.4"
+  },
+  "trains": {
+   "title": "Trains and rails",
+   "about": "Rails, signals, stops, schedules and train paths.",
+   "for": "0.3.4"
+  },
+  "ui": {
+   "title": "Windows and hotkeys",
+   "about": "Factorio's windows, tooltips and keys inside Zenith.",
+   "for": "0.3.4"
+  },
+  "problems": {
+   "title": "What you see, and what to do",
+   "about": "Every problem these pages know, in one list",
+   "for": "0.3.4"
+  }
+ }
+}

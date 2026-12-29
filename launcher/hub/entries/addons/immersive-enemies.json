@@ -1,0 +1,29 @@
+{
+  "id": "immersive-enemies",
+  "kind": "addon",
+  "name": "Immersive Enemies",
+  "author": "Zenith",
+  "team": true,
+  "summary": "Enemies fall, burn and break apart with real weight.",
+  "description": "Physics for the enemies of Nauvis and Gleba: biters, spitters, worms, nests, wrigglers, strafers, stompers and egg rafts.\n\n- Bodies tumble over hills and walls, with springy legs\n- Explosions split them, fire burns them to ash\n- Wounds show while they live\n- Reworked walking, attacking and acid\n\nIt contains blood and gore, which its settings can turn down or off. Drawn only: fights in Factorio go as they always do.",
+  "licence": "GPL-3.0",
+  "homepage": "https://github.com/Zenith-3D-Team/Zenith-Immersive-Enemies",
+  "source": "https://github.com/Zenith-3D-Team/Zenith-Immersive-Enemies",
+  "tags": [
+    "enemies",
+    "effects"
+  ],
+  "pictures": [],
+  "versions": [
+    {
+      "version": "0.1.4",
+      "url": "https://github.com/Zenith-3D-Team/Zenith-Immersive-Enemies/releases/download/v0.1.4/immersive-enemies_0.1.4.zip",
+      "sha256": "5fb90b0881f2032e96a3557ba52dfb42c5629a3591912ffe3833a55239c2677f",
+      "size": 61327,
+      "released": "2026-12-19",
+      "zenith_min": "0.3.3",
+      "api": 1.98,
+      "changes": "The simulation now runs in Zenith's C++ library. Needs Zenith 0.3.3 or newer."
+    }
+  ]
+}

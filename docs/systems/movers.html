@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vehicles and other movers</title>
+<meta name="zenith-doc" content="group=The factory; order=407; summary=How cars, trains, robots and creatures move smoothly.">
+<style>
+/* shared by every page: keep the same in all of them */
+:root{--bg:#f1f3f6;--panel:#ffffff;--fg:#161a1f;--muted:#556071;--line:#dfe3e9;--accent:#2160e0;--accent2:#c2410c;--ok:#0b7a4b;--warn:#b45309;--code:#e8ecf2;--tint:#e7eefc;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1014;--panel:#161a20;--fg:#e6e9ed;--muted:#a3acb9;--line:#2a3039;--accent:#7aa5ff;--accent2:#f5a35c;--ok:#4cc38a;--warn:#f5b83d;--code:#232931;--tint:#1b2944;color-scheme:dark}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,"Segoe UI",Roboto,sans-serif}
+main{max-width:900px;margin:0 auto;padding:28px 24px 64px}
+h1{font-size:30px;line-height:1.2;margin:0 0 8px}h2{font-size:21px;line-height:1.3;margin:36px 0 10px}h3{font-size:16.5px;margin:22px 0 6px}
+p,li{max-width:70ch}p{margin:0 0 12px}ul,ol{padding-left:22px;margin:0 0 14px}li{margin:0 0 6px}a{color:var(--accent)}
+.lead{color:var(--muted);font-size:18px;line-height:1.5;margin-bottom:10px}
+.ver{font-size:13.5px;color:var(--muted);margin:0 0 20px}
+.short{background:var(--tint);border-radius:10px;padding:16px 20px;margin:0 0 8px}.short h2{font-size:16px;margin:0 0 8px}.short ul{margin:0}.short li:last-child{margin:0}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font:13.5px ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+kbd{background:var(--code);border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:1px 7px;font:600 13.5px system-ui,"Segoe UI",sans-serif;white-space:nowrap}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{border-bottom:1px solid var(--line);padding:9px 12px 9px 0;text-align:left;vertical-align:top}th{color:var(--muted);font-weight:600;font-size:13.5px}td:first-child{min-width:130px}.tablewrap{overflow-x:auto;margin:0 0 14px}
+.fig{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;margin:14px 0;overflow-x:auto}.fig figcaption{color:var(--muted);font-size:14px;margin-top:8px;max-width:75ch}
+.fig svg,.fig canvas{max-width:100%;height:auto;display:block}.fig svg.wide{min-width:680px;max-width:none;width:100%}.fig svg text{fill:var(--fg);font-size:14px}.fig svg text.mut,.fig svg text.m{fill:var(--muted)}
+.box rect,rect.box{fill:var(--panel);stroke:var(--line);stroke-width:1.5}.ln,path.a{stroke:var(--muted);stroke-width:2;fill:none}
+.controls{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:10px 0}button,select{background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:7px;padding:6px 12px;font:inherit;font-size:15px;min-height:36px;cursor:pointer}button:hover,select:hover{border-color:var(--accent)}:focus-visible{outline:2px solid var(--accent);outline-offset:2px}select,.controls label{max-width:100%}
+.callout{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin:12px 0}
+.tag{display:inline-block;font-size:12.5px;padding:1px 8px;border-radius:10px;border:1px solid var(--line);color:var(--muted)}.soon{display:inline-block;font-size:12.5px;font-weight:600;padding:1px 8px;border-radius:10px;background:var(--tint);color:var(--accent);white-space:nowrap}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:14px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.chip{flex:1 1 120px;min-height:48px;background:var(--panel);color:var(--fg);border:1.5px solid var(--line);border-radius:8px;padding:6px 8px;text-align:center;font:inherit;font-size:14px;cursor:pointer}.chip small{display:block;color:var(--muted);font-size:12.5px}.chip.on{border-color:var(--accent);background:var(--tint)}.chip.done{border-color:var(--ok)}
+details.tech{border:1px solid var(--line);border-radius:10px;background:var(--panel);margin:40px 0 0;padding:0 20px}details.tech>summary{cursor:pointer;font-weight:600;font-size:17px;padding:14px 0}details.tech>summary span{display:block;font-weight:400;font-size:14px;color:var(--muted)}details.tech[open]{padding-bottom:16px}details.tech h3{margin-top:20px}details.tech p,details.tech li,details.tech table{font-size:14.5px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;margin:12px 0 18px;padding:0;list-style:none}.cards li{margin:0;max-width:none}.cards a{display:block;height:100%;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;color:var(--fg);text-decoration:none}.cards a:hover{border-color:var(--accent)}.cards b{display:block}.cards span{color:var(--muted);font-size:14.5px}
+.next{margin-top:28px}
+@media (max-width:640px){main{padding:18px 14px 48px}h1{font-size:25px}.lead{font-size:16.5px}.short{padding:14px 16px}input[type=range]{min-height:30px}input[type=checkbox],input[type=radio]{min-width:22px;min-height:24px}}
+/* this page */
+.fig canvas.scroll{max-width:none}
+</style>
+</head>
+<body>
+<main>
+<h1>Vehicles and other movers</h1>
+<p class="lead">Cars, tanks, spidertrons and creatures move smoothly, although the game only reports where they are every so often.</p>
+<p class="ver">Describes Zenith 0.3.4.</p>
+
+<div class="short"><h2>In short</h2><ul>
+<li>Factorio decides where everything goes. Zenith draws the movement in between.</li>
+<li>Press <kbd>Enter</kbd> to get in or out of a vehicle, and drive with <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>.</li>
+<li>Moving things are shown within <strong>Entity distance</strong> of you.</li>
+<li><a href="trains.html">Trains</a> and <a href="robots.html">robots</a> have their own pages.</li>
+</ul></div>
+
+<h2>What you see in the game</h2>
+<ul>
+<li><strong>Cars and tanks:</strong> wheels turn and steer, and the body follows the game's heading. Exhaust smoke depends on the fuel.</li>
+<li><strong>Mining a vehicle:</strong> right click mines it, even with cargo inside.</li>
+<li><strong>Driving:</strong> choose <em>Steering</em> (W and S speed up and brake, A and D steer) or <em>Heading</em> (the vehicle turns toward the direction you press). Heading is for cars and tanks only.</li>
+<li><strong>Spidertrons:</strong> with the spidertron remote, drag to select, then click the ground to send them. <kbd>Shift</kbd>+click queues another point. Lines show where each one is heading.</li>
+<li><strong>Creatures:</strong> biters and spitters walk, attack and die with animations, even in large numbers.</li>
+<li><strong>Vehicle colours:</strong> cars, tanks and spidertrons wear their own colour, as in Factorio.</li>
+<li><strong>Mods' planes</strong> rise above trees and buildings once past their take-off speed.</li>
+<li><strong>Mods' helicopters</strong> from HelicopterRevival fly at their true height.</li>
+<li><strong>Modded things without a model</strong> appear as flat cards made from their Factorio pictures or icons.</li>
+<li><strong>Splashes:</strong> with a weather add-on, vehicle splashes now match the puddles you see.</li>
+</ul>
+
+<h2>How it works</h2>
+<ol>
+<li>Zenith's mod inside Factorio reports the positions of nearby moving things about 30 times a second, less often when the game is busy.</li>
+<li>Your screen draws many more pictures than that, so Zenith glides each thing from one reported position to the next.</li>
+<li>To always have a next position to glide to, it draws them a tiny bit behind the game.</li>
+<li>A sudden big jump, such as a teleport, is shown as a jump and not a slide.</li>
+<li>Parked vehicles are left alone until they move, so a car park costs very little.</li>
+</ol>
+
+<h3 data-web>Try it: why movement is smooth</h3>
+<figure class="fig" data-web>
+<canvas id="cv" class="scroll" width="760" height="170" role="img" aria-label="A car moving between reported positions"></canvas>
+<div class="controls">
+<button id="play">Pause</button>
+<label><input type="checkbox" id="glide" checked> Zenith glides between reports</label>
+<label>Reports <select id="rate"><option value="0.1">10 a second</option><option value="0.2" selected>5 a second</option><option value="0.5">2 a second</option></select></label>
+</div>
+<figcaption>Slowed down to a quarter speed, with fewer reports than the real 30 a second. Dots are reported positions; the blue box is what you see. Untick the box to watch it hop from dot to dot.</figcaption></figure>
+<template data-launcher>
+<h3>Why movement is smooth</h3>
+<figure class="fig">
+<svg class="wide" viewBox="0 0 700 170" role="img" aria-label="A car gliding along a curved road between the dots where the game reported it">
+<path d="M30 85L33.2 83.6L36.4 82.2L39.6 80.8L42.8 79.4L46 78L49.2 76.6L52.4 75.2L55.6 73.8L58.8 72.4L62 71.1L65.2 69.8L68.4 68.4L71.6 67.1L74.8 65.8L78 64.6L81.2 63.3L84.4 62.1L87.6 60.9L90.8 59.7L94 58.6L97.2 57.4L100.4 56.3L103.6 55.2L106.8 54.2L110 53.2L113.2 52.2L116.4 51.2L119.6 50.3L122.8 49.4L126 48.6L129.2 47.8L132.4 47L135.6 46.3L138.8 45.6L142 44.9L145.2 44.3L148.4 43.7L151.6 43.2L154.8 42.7L158 42.2L161.2 41.8L164.4 41.4L167.6 41.1L170.8 40.8L174 40.6L177.2 40.4L180.4 40.2L183.6 40.1L186.8 40L190 40L193.2 40L196.4 40.1L199.6 40.2L202.8 40.4L206 40.6L209.2 40.8L212.4 41.1L215.6 41.4L218.8 41.8L222 42.2L225.2 42.7L228.4 43.2L231.6 43.7L234.8 44.3L238 44.9L241.2 45.6L244.4 46.3L247.6 47L250.8 47.8L254 48.6L257.2 49.4L260.4 50.3L263.6 51.2L266.8 52.2L270 53.2L273.2 54.2L276.4 55.2L279.6 56.3L282.8 57.4L286 58.5L289.2 59.7L292.4 60.9L295.6 62.1L298.8 63.3L302 64.6L305.2 65.8L308.4 67.1L311.6 68.4L314.8 69.7L318 71.1L321.2 72.4L324.4 73.8L327.6 75.2L330.8 76.6L334 77.9L337.2 79.3L340.4 80.8L343.6 82.2L346.8 83.6L350 85L353.2 86.4L356.4 87.8L359.6 89.2L362.8 90.6L366 92L369.2 93.4L372.4 94.8L375.6 96.2L378.8 97.5L382 98.9L385.2 100.2L388.4 101.6L391.6 102.9L394.8 104.1L398 105.4L401.2 106.7L404.4 107.9L407.6 109.1L410.8 110.3L414 111.4L417.2 112.6L420.4 113.7L423.6 114.7L426.8 115.8L430 116.8L433.2 117.8L436.4 118.7L439.6 119.7L442.8 120.5L446 121.4L449.2 122.2L452.4 123L455.6 123.7L458.8 124.4L462 125.1L465.2 125.7L468.4 126.3L471.6 126.8L474.8 127.3L478 127.8L481.2 128.2L484.4 128.6L487.6 128.9L490.8 129.2L494 129.4L497.2 129.6L500.4 129.8L503.6 129.9L506.8 130L510 130L513.2 130L516.4 129.9L519.6 129.8L522.8 129.6L526 129.4L529.2 129.2L532.3 128.9L535.5 128.6L538.7 128.2L541.9 127.8L545.1 127.3L548.3 126.8L551.5 126.3L554.7 125.7L557.9 125.1L561.1 124.4L564.3 123.7L567.5 123L570.7 122.2L573.9 121.4L577.1 120.6L580.3 119.7L583.5 118.8L586.7 117.8L589.9 116.8L593.1 115.8L596.3 114.8L599.5 113.7L602.7 112.6L605.9 111.5L609.1 110.3L612.3 109.1L615.5 107.9L618.7 106.7L621.9 105.5L625.1 104.2L628.3 102.9L631.5 101.6L634.7 100.3L637.9 98.9L641.1 97.6L644.3 96.2L647.5 94.8L650.7 93.5L653.9 92.1L657.1 90.7L660.3 89.3L663.5 87.9L666.7 86.4L669.9 85" fill="none" stroke="var(--line)" stroke-width="2" stroke-dasharray="5 5"/>
+<circle cx="30" cy="85" r="4" fill="var(--accent2)"/>
+<circle cx="62" cy="71.1" r="4" fill="var(--accent2)"/>
+<circle cx="94" cy="58.5" r="4" fill="var(--accent2)"/>
+<circle cx="126" cy="48.6" r="4" fill="var(--accent2)"/>
+<circle cx="158" cy="42.2" r="4" fill="var(--accent2)"/>
+<circle cx="190" cy="40" r="4" fill="var(--accent2)"/>
+<circle cx="222" cy="42.2" r="4" fill="var(--accent2)"/>
+<circle cx="254" cy="48.6" r="4" fill="var(--accent2)"/>
+<circle cx="286" cy="58.5" r="4" fill="var(--accent2)"/>
+<circle cx="318" cy="71.1" r="4" fill="var(--accent2)"/>
+<circle cx="350" cy="85" r="4" fill="var(--accent2)"/>
+<circle cx="382" cy="98.9" r="4" fill="var(--accent2)"/>
+<circle cx="414" cy="111.5" r="4" fill="var(--accent2)"/>
+<circle cx="446" cy="121.4" r="4" fill="var(--accent2)"/>
+<path d="M409.6 100.7L440 110.7L434.4 127.8L404 117.8Z" fill="var(--accent)"/>
+<path d="M429.6 110.4L435.3 112.3L431.5 123.7L425.8 121.8Z" fill="var(--panel)"/>
+<text x="10" y="160">dots: what the game reports</text>
+</svg>
+<figcaption>Dots are the positions the game reports, fewer here than in the game. The blue box is what you see: it glides from one dot to the next, a tiny bit behind.</figcaption></figure>
+</template>
+
+<h2>Settings you can change</h2>
+<div class="tablewrap"><table>
+<tr><th>Setting</th><th>Where</th><th>What it does</th></tr>
+<tr><td><strong>Entity distance</strong></td><td>Settings &gt; Graphics</td><td>How far around you moving things are shown: 128 tiles by default.</td></tr>
+<tr><td><strong>Vehicle driving mode</strong></td><td>Settings &gt; Controls</td><td>Steering or Heading.</td></tr>
+<tr><td><strong>Vehicle: opposite key brakes and holds</strong></td><td>Settings &gt; Interface</td><td>The brake key stops the vehicle and holds it, without going into reverse. This is not Factorio's way.</td></tr>
+<tr><td><strong>Vehicle &amp; train exhaust</strong></td><td>Settings &gt; Graphics</td><td>Exhaust smoke; needs <strong>Machine smoke &amp; drill dust</strong> on.</td></tr>
+<tr><td><strong>Moving entity update interval (ticks)</strong></td><td>Settings &gt; Mod settings</td><td>How often the game reports positions. A tick is 1/60 of a second; the default is 2.</td></tr>
+<tr><td><strong>Longest wait between searches for movers (ticks)</strong></td><td>Settings &gt; Mod settings</td><td>How long a newly appeared mover can go unnoticed: 32 by default, about half a second.</td></tr>
+<tr><td><strong>Max live-update radius</strong></td><td>Settings &gt; Mod settings</td><td>The game's upper limit for how far moving things are reported: 192 tiles.</td></tr>
+</table></div>
+<p>Mod settings can be changed in a game you started from Zenith's menu.</p>
+
+<h2>If something looks wrong</h2>
+<div class="tablewrap"><table>
+<tr><th>What you see</th><th>Why, and what to do</th></tr>
+<tr><td>Far movers vanish</td><td>They are outside <strong>Entity distance</strong>. It can't go past <strong>View distance (full)</strong>, so raise that first. Past 192 tiles, also raise <strong>Max live-update radius</strong> (at most 256).</td></tr>
+<tr><td>A new creature or vehicle appears late</td><td>The game has not searched for it yet. Lower the longest wait; it costs the game more work.</td></tr>
+<tr><td>Things move in small jerks when the game is busy</td><td>The game is sending updates less often. Lowering <strong>Entity distance</strong> helps.</td></tr>
+</table></div>
+
+<details class="tech"><summary>Technical details<span>Messages, classes, switches and files, for people working on Zenith</span></summary>
+<h3>Two drawing paths</h3>
+<ul>
+<li><strong>Creatures and robots</strong> come in hundreds. Each has a record of recent positions (<code>mover_records.gd</code>), and shaders work out where it is each frame.</li>
+<li><strong>Cars, tanks, spidertrons, trains, pods and characters</strong> are few, so they are nodes moved every frame (<code>movers.gd</code>, parts in <code>vehicle_anim.gd</code>).</li>
+</ul>
+<h3>Data and key numbers</h3>
+<ul>
+<li><code>movers.lua</code> sends <code>mv</code> positions, stamped with the game tick, at the set interval (longer under load).</li>
+<li>It searches the area every 8 ticks at first and waits longer while it keeps finding the same movers, up to <code>f3d-mover-rescan</code>.</li>
+<li>The client keeps 8 positions per mover (up to 48). A jump over 12 tiles (more after a long gap) snaps. A gap over 40 ticks counts as standing still. A mover missing from 3 updates is removed.</li>
+<li>A parked node mover skips its per-frame work; rails changing near it wake it for 121 frames.</li>
+<li>C++ (<code>movers_native.cpp</code>) does robot positions, rail heights and motion vectors.</li>
+<li>Mods' planes and helicopters are raised by <code>planes.gd</code> and <code>helicopters.gd</code>. Only the drawing changes.</li>
+</ul>
+<h3>Switches worth knowing</h3>
+<div class="tablewrap"><table>
+<tr><th>Switch</th><th>Effect</th></tr>
+<tr><td><code>--mover-skip-still=off</code></td><td>Work out every node mover every frame</td></tr>
+<tr><td><code>--spider-orders=off</code></td><td>Remote without follow, patrol or route lines</td></tr>
+<tr><td><code>--vehicle-driving-mode=steering</code></td><td>Force a driving mode for one run</td></tr>
+<tr><td><code>--mover-pick-3d=off</code></td><td>Things on the floor win over vehicle shapes when pointing</td></tr>
+<tr><td><code>--plane-height=off</code></td><td>Mods' planes stay on the ground</td></tr>
+<tr><td><code>--mod-helicopters=off</code></td><td>Mods' helicopters drawn where the mod's cars are</td></tr>
+<tr><td><code>--vehicle-paint=old</code></td><td>Vehicles stay bare</td></tr>
+</table></div>
+<p>All switches are in <code>docs/SWITCHES.md</code>.</p>
+</details>
+
+<p class="next"><strong>Read next:</strong> <a href="trains.html">Trains and rails</a> · <a href="robots.html">Robots and logistics</a> · <a href="combat.html">Combat and enemies</a></p>
+</main>
+<script>
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]'),f=a&&a.getAttribute('href');if(!f||parent===window||!/^[a-z0-9-]+\.html$/.test(f))return;e.preventDefault();parent.postMessage({zenithDoc:f},'*')});
+</script>
+<script>
+(function(){
+function $(i){return document.getElementById(i)}
+function col(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim()}
+var cv=$('cv'),c=cv.getContext('2d'),play=true,t=0,LOOP=4;
+function at(s,W){var f=(s%LOOP)/LOOP;return [30+f*(W-60),85-45*Math.sin(f*6.2832)]}
+function draw(){
+ var W=Math.max(620,Math.floor(cv.parentNode.clientWidth-30));if(cv.width!==W)cv.width=W;
+ var d=+$('rate').value,now=t%LOOP,n=Math.floor(now/d)*d,i,p;
+ c.clearRect(0,0,W,170);c.strokeStyle=col('--line');c.lineWidth=2;c.setLineDash([5,5]);c.beginPath();
+ for(i=0;i<=200;i++){p=at(i/200*LOOP*0.9999,W);i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1])}c.stroke();c.setLineDash([]);
+ c.fillStyle=col('--accent2');for(i=0;i<=n+1e-9;i+=d){p=at(i,W);c.beginPath();c.arc(p[0],p[1],4,0,6.3);c.fill()}
+ var s=n;if($('glide').checked)s=Math.max(0,now-d);
+ p=at(s,W);var q=at(Math.min(LOOP*0.9999,s+0.03),W);
+ c.save();c.translate(p[0],p[1]);c.rotate(Math.atan2(q[1]-p[1],q[0]-p[0]));c.fillStyle=col('--accent');c.fillRect(-16,-9,32,18);c.fillStyle=col('--panel');c.fillRect(6,-6,6,12);c.restore();
+ c.fillStyle=col('--fg');c.font='13px sans-serif';c.fillText('dots: what the game reports',10,160)}
+setInterval(function(){if(play){t+=1/120;draw()}},1000/30);
+$('play').onclick=function(){play=!play;this.textContent=play?'Pause':'Play'};
+$('glide').onchange=draw;$('rate').onchange=draw;window.addEventListener('resize',draw);
+draw();
+})();
+</script>
+</body>
+</html>

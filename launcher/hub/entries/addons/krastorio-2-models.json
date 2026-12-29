@@ -1,0 +1,25 @@
+{
+  "id": "krastorio-2-models",
+  "kind": "addon",
+  "name": "Krastorio 2 Models (placeholder)",
+  "author": "Zenith",
+  "team": true,
+  "summary": "The start of Krastorio 2: wreck, shelter and the first machines and stores.",
+  "description": "3D models Zenith shows for this mod's things, made by Zenith as placeholders:\n\n- The four pieces of the wreck and the shelter\n- The wind turbine, crusher, greenhouse and sentinel\n- The five loaders, and the strongboxes and warehouses, whose lids open for robots\n- Small ones for belts and the ground\n\nThe rest of the mod keeps its own pictures.\n\nThey hold nothing of the mod itself: no picture, sound or code. Get the mod in Factorio or on the mod portal.",
+  "licence": "GPL-3.0",
+  "homepage": "https://github.com/Zenith-3D-Team/Zenith-Mod-Models",
+  "source": "https://github.com/Zenith-3D-Team/Zenith-Mod-Models",
+  "tags": [
+    "models"
+  ],
+  "pictures": [],
+  "made_for": [
+    {
+      "mod": "Krastorio2",
+      "title": "Krastorio 2",
+      "author": "Krastor, Linver and raiguard",
+      "licence": "GNU LGPLv3"
+    }
+  ],
+  "versions": []
+}

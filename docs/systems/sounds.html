@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sounds and music</title>
+<meta name="zenith-doc" content="group=Make it yours; order=304; summary=Where the sounds come from and how to set them.">
+<style>
+/* shared by every page: keep the same in all of them */
+:root{--bg:#f1f3f6;--panel:#ffffff;--fg:#161a1f;--muted:#556071;--line:#dfe3e9;--accent:#2160e0;--accent2:#c2410c;--ok:#0b7a4b;--warn:#b45309;--code:#e8ecf2;--tint:#e7eefc;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1014;--panel:#161a20;--fg:#e6e9ed;--muted:#a3acb9;--line:#2a3039;--accent:#7aa5ff;--accent2:#f5a35c;--ok:#4cc38a;--warn:#f5b83d;--code:#232931;--tint:#1b2944;color-scheme:dark}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,"Segoe UI",Roboto,sans-serif}
+main{max-width:900px;margin:0 auto;padding:28px 24px 64px}
+h1{font-size:30px;line-height:1.2;margin:0 0 8px}h2{font-size:21px;line-height:1.3;margin:36px 0 10px}h3{font-size:16.5px;margin:22px 0 6px}
+p,li{max-width:70ch}p{margin:0 0 12px}ul,ol{padding-left:22px;margin:0 0 14px}li{margin:0 0 6px}a{color:var(--accent)}
+.lead{color:var(--muted);font-size:18px;line-height:1.5;margin-bottom:10px}
+.ver{font-size:13.5px;color:var(--muted);margin:0 0 20px}
+.short{background:var(--tint);border-radius:10px;padding:16px 20px;margin:0 0 8px}.short h2{font-size:16px;margin:0 0 8px}.short ul{margin:0}.short li:last-child{margin:0}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font:13.5px ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+kbd{background:var(--code);border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:1px 7px;font:600 13.5px system-ui,"Segoe UI",sans-serif;white-space:nowrap}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{border-bottom:1px solid var(--line);padding:9px 12px 9px 0;text-align:left;vertical-align:top}th{color:var(--muted);font-weight:600;font-size:13.5px}td:first-child{min-width:130px}.tablewrap{overflow-x:auto;margin:0 0 14px}
+.fig{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;margin:14px 0;overflow-x:auto}.fig figcaption{color:var(--muted);font-size:14px;margin-top:8px;max-width:75ch}
+.fig svg,.fig canvas{max-width:100%;height:auto;display:block}.fig svg.wide{min-width:680px;max-width:none;width:100%}.fig svg text{fill:var(--fg);font-size:14px}.fig svg text.mut,.fig svg text.m{fill:var(--muted)}
+.box rect,rect.box{fill:var(--panel);stroke:var(--line);stroke-width:1.5}.ln,path.a{stroke:var(--muted);stroke-width:2;fill:none}
+.controls{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:10px 0}button,select{background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:7px;padding:6px 12px;font:inherit;font-size:15px;min-height:36px;cursor:pointer}button:hover,select:hover{border-color:var(--accent)}:focus-visible{outline:2px solid var(--accent);outline-offset:2px}select,.controls label{max-width:100%}
+.callout{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin:12px 0}
+.tag{display:inline-block;font-size:12.5px;padding:1px 8px;border-radius:10px;border:1px solid var(--line);color:var(--muted)}.soon{display:inline-block;font-size:12.5px;font-weight:600;padding:1px 8px;border-radius:10px;background:var(--tint);color:var(--accent);white-space:nowrap}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:14px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.chip{flex:1 1 120px;min-height:48px;background:var(--panel);color:var(--fg);border:1.5px solid var(--line);border-radius:8px;padding:6px 8px;text-align:center;font:inherit;font-size:14px;cursor:pointer}.chip small{display:block;color:var(--muted);font-size:12.5px}.chip.on{border-color:var(--accent);background:var(--tint)}.chip.done{border-color:var(--ok)}
+details.tech{border:1px solid var(--line);border-radius:10px;background:var(--panel);margin:40px 0 0;padding:0 20px}details.tech>summary{cursor:pointer;font-weight:600;font-size:17px;padding:14px 0}details.tech>summary span{display:block;font-weight:400;font-size:14px;color:var(--muted)}details.tech[open]{padding-bottom:16px}details.tech h3{margin-top:20px}details.tech p,details.tech li,details.tech table{font-size:14.5px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;margin:12px 0 18px;padding:0;list-style:none}.cards li{margin:0;max-width:none}.cards a{display:block;height:100%;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;color:var(--fg);text-decoration:none}.cards a:hover{border-color:var(--accent)}.cards b{display:block}.cards span{color:var(--muted);font-size:14.5px}
+.next{margin-top:28px}
+@media (max-width:640px){main{padding:18px 14px 48px}h1{font-size:25px}.lead{font-size:16.5px}.short{padding:14px 16px}input[type=range]{min-height:30px}input[type=checkbox],input[type=radio]{min-width:22px;min-height:24px}}
+/* this page */
+#res{font-weight:600;margin:6px 0 0}
+</style>
+</head>
+<body>
+<main>
+<h1>Sounds and music</h1>
+<p class="lead">You hear Factorio's own sounds and music, read from your own copy of the game. Zenith places them in 3D around you.</p>
+<p class="ver">Describes Zenith 0.3.4.</p>
+
+<div class="short"><h2>In short</h2><ul>
+<li>Zenith needs your Factorio install. Without it, the game is silent.</li>
+<li>Volumes are in <strong>Settings &gt; Sounds</strong>.</li>
+<li>The <strong>Music</strong> slider starts at zero, unless Factorio's own settings give it a volume.</li>
+<li>Sounds come from their direction as you turn the camera.</li>
+</ul></div>
+
+<h2>What you hear</h2>
+<ul>
+<li><strong>Your actions:</strong> building, mining and turning things, picking up and moving items, tools and wires, and the "can't build" sound.</li>
+<li><strong>Menus and windows:</strong> button clicks, and each building's own open and close sound.</li>
+<li><strong>Your factory:</strong> the hum of machines and the engines of vehicles near you.</li>
+<li><strong>Walking:</strong> footsteps that change with the ground.</li>
+<li><strong>Fights:</strong> gunfire, explosions, flamethrowers and enemies.</li>
+<li><strong>The planet:</strong> its background noise, wind, now and then a distant sound, and its music.</li>
+</ul>
+<ul>
+<li>Gates, inserters, robots, trains, crashes, turrets, creatures and fires sound as they do in Factorio.</li>
+<li>Programmable speakers play their notes.</li>
+<li>The music of Space Age's planets plays in layers, as in Factorio.</li>
+<li>While the game is paused, machine hum and other lasting sounds fade out.</li>
+<li>The main menu's backdrop is heard too, more quietly than a game. To silence it, untick <strong>Play the backdrop's sounds</strong> in <strong>Menu backdrop</strong>.</li>
+</ul>
+
+<h2>How it works</h2>
+<ol>
+<li>Zenith reads Factorio's sound files and the rules for them from your install. It never ships or copies them.</li>
+<li>It follows Factorio's volumes and variations, so the same sound doesn't play twice in a row.</li>
+<li>Sounds get quieter with distance, and when you zoom out. Zoomed out, you hear more wind.</li>
+<li>Only so many copies of one sound play at once, so a big factory doesn't become a wall of noise.</li>
+</ol>
+
+<h3 data-web>Try it: bigger buildings sound bigger</h3>
+<figure class="fig" data-web>
+<div class="controls"><label>Building <select id="sz"><option value="1">1 by 1 (belt, inserter)</option><option value="4">2 by 2 (stone furnace)</option><option value="9" selected>3 by 3 (assembling machine)</option><option value="25">5 by 5</option><option value="36">6 by 6</option></select></label></div>
+<div id="res" aria-live="polite"></div>
+<figcaption>The build sound is picked by the ground a building covers. Some things, such as trees and fish, have a sound of their own instead.</figcaption></figure>
+<template data-launcher><h3>Bigger buildings sound bigger</h3>
+<p>The build sound is picked by the ground a building covers. Some things, such as trees and fish, have a sound of their own instead.</p>
+<div class="tablewrap"><table>
+<tr><th>Covers</th><th>For example</th><th>Build sound</th></tr>
+<tr><td>1 by 1</td><td>Belt, inserter</td><td>Small</td></tr>
+<tr><td>2 by 2</td><td>Stone furnace</td><td>Medium</td></tr>
+<tr><td>3 by 3</td><td>Assembling machine</td><td>Large</td></tr>
+<tr><td>5 by 5</td><td>Oil refinery</td><td>Huge</td></tr>
+<tr><td>6 by 6 and more</td><td>Rocket silo</td><td>Behemoth</td></tr>
+</table></div></template>
+
+<h2>Settings you can change</h2>
+<div class="tablewrap"><table>
+<tr><th>Setting</th><th>Where</th><th>What it does</th></tr>
+<tr><td><strong>Master</strong></td><td>Settings &gt; Sounds</td><td>Overall volume. Each kind of sound has its own slider and mute box beside it.</td></tr>
+<tr><td><strong>Music</strong></td><td>Settings &gt; Sounds</td><td>Factorio's soundtrack. Skip and pause keys can be set in <strong>Settings &gt; Controls</strong>.</td></tr>
+<tr><td><strong>Spatial 3D sound</strong></td><td>Settings &gt; Sounds</td><td>On: you hear from the camera, in 3D. Off: from the middle of the screen, as in Factorio.</td></tr>
+<tr><td><strong>Machine sounds at once</strong></td><td>Settings &gt; Sounds</td><td>How many machines and vehicles can be heard together: 32 by default. Applies from the next game.</td></tr>
+<tr><td><strong>Preferred output</strong></td><td>Settings &gt; Sounds</td><td>Which speakers or headset to use.</td></tr>
+<tr><td><strong>Sounds from model packs</strong></td><td>Settings &gt; Sounds</td><td>Let a model pack's own sounds replace Factorio's.</td></tr>
+<tr><td><strong>Use the settings set in Factorio</strong></td><td>Settings &gt; Factorio install</td><td>Starts Zenith's volumes from the ones you set in Factorio.</td></tr>
+</table></div>
+
+<h2>If something looks wrong</h2>
+<div class="tablewrap"><table>
+<tr><th>What you hear</th><th>Why, and what to do</th></tr>
+<tr><td>No sound at all</td><td>Set Factorio's folder in <strong>Settings &gt; Factorio install</strong>, then restart Zenith. Check <strong>Master</strong> too.</td></tr>
+<tr><td>No music</td><td>Turn up <strong>Music</strong>.</td></tr>
+<tr><td>Some machines are silent in a big factory</td><td>Only a few of each kind are heard, as in Factorio, and 32 in all. Raise <strong>Machine sounds at once</strong> to hear more kinds.</td></tr>
+<tr><td>Sounds come from an odd direction</td><td>Turn off <strong>Spatial 3D sound</strong>.</td></tr>
+</table></div>
+
+<details class="tech"><summary>Technical details<span>Where sounds are read, limits and switches, for people working on Zenith</span></summary>
+<h3>Reading the install</h3>
+<ul>
+<li><code>sound_bank.gd</code> finds each sound's definition in the prototype files with a text scan (no Lua is run): variations, volumes, pitch, distance, priority and aggregation, machines' <code>working_sound</code>, planets' ambience and music.</li>
+<li><code>utility_sounds.gd</code> reads <code>core/prototypes/utility-sounds.lua</code>. Footsteps come from the bridge's <code>steps</code> message, so mods' tiles have theirs.</li>
+<li>A sound whose name or file isn't found stays silent.</li>
+</ul>
+<h3>Limits and sizes</h3>
+<ul>
+<li>96 one-shot voices (<code>POOL_VOICES</code> in <code>sfx.gd</code>), shared between categories. Machine and vehicle loops are counted apart.</li>
+<li>Programmable speakers have up to 50 voices of their own (<code>speaker_sounds.gd</code>).</li>
+<li><code>event_sounds.gd</code> plays world sounds that are not working machines, guns or steps.</li>
+<li>Audible distance is 40 tiles times the sound's <code>audible_distance_modifier</code>, and 1.25 times that with Spatial 3D sound on.</li>
+<li>Build sound size classes by area: under 1.5 small, under 6.5 medium, under 15 large, under 26 huge, else behemoth. Blueprints: under 50, 200 and 400, then huge. The bridge sends the install's own values; a prototype's own sound wins.</li>
+</ul>
+<h3>Switches worth knowing</h3>
+<div class="tablewrap"><table>
+<tr><th>Switch</th><th>Effect</th></tr>
+<tr><td><code>--spatial-audio=on|off</code></td><td>Spatial sound for this run</td></tr>
+<tr><td><code>--pack-sounds=off</code></td><td>Factorio's sounds only</td></tr>
+<tr><td><code>--ui-clicks=old|off</code></td><td>The earlier clicks, or none</td></tr>
+<tr><td><code>--action-sounds=off|build</code></td><td>No cursor and tool sounds, or fewer refusal sounds</td></tr>
+<tr><td><code>--build-sounds=old</code>, <code>--open-sounds=own|off</code></td><td>Earlier building sounds; fewer window sounds</td></tr>
+<tr><td><code>--sound-pool=old</code></td><td>The older, smaller voice limit</td></tr>
+<tr><td><code>--event-sounds=off</code></td><td>No added world sounds, such as gates and inserters</td></tr>
+<tr><td><code>--speakers=off</code></td><td>Programmable speakers stay silent</td></tr>
+<tr><td><code>--layered-music=off</code></td><td>No layered music tracks</td></tr>
+<tr><td><code>--menu-backdrop-sounds=off</code></td><td>A silent menu backdrop</td></tr>
+</table></div>
+<p>All switches are in <code>docs/SWITCHES.md</code>. Code: <code>client/scripts/fx/</code>, <code>ui_sounds.gd</code>, <code>action_sounds.gd</code>.</p>
+</details>
+
+<p class="next"><strong>Read next:</strong> <a href="settings.html">Settings</a> · <a href="combat.html">Combat and enemies</a> · <a href="models.html">Model packs</a></p>
+</main>
+<script>
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]'),f=a&&a.getAttribute('href');if(!f||parent===window||!/^[a-z0-9-]+\.html$/.test(f))return;e.preventDefault();parent.postMessage({zenithDoc:f},'*')});
+</script>
+<script>
+(function(){
+var s=document.getElementById('sz'),r=document.getElementById('res');
+function draw(){var a=+s.value,n=a<1.5?'small':a<6.5?'medium':a<15?'large':a<26?'huge':'behemoth';r.textContent='Covers '+a+(a===1?' tile':' tiles')+': the '+n+' build sound.'}
+s.onchange=draw;draw();
+})();
+</script>
+</body>
+</html>

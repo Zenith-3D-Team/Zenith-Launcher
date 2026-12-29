@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Playing with others</title>
+<meta name="zenith-doc" content="group=Playing; order=206; summary=Hosting, joining, and using a server on another PC.">
+<style>
+/* shared by every page: keep the same in all of them */
+:root{--bg:#f1f3f6;--panel:#ffffff;--fg:#161a1f;--muted:#556071;--line:#dfe3e9;--accent:#2160e0;--accent2:#c2410c;--ok:#0b7a4b;--warn:#b45309;--code:#e8ecf2;--tint:#e7eefc;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1014;--panel:#161a20;--fg:#e6e9ed;--muted:#a3acb9;--line:#2a3039;--accent:#7aa5ff;--accent2:#f5a35c;--ok:#4cc38a;--warn:#f5b83d;--code:#232931;--tint:#1b2944;color-scheme:dark}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,"Segoe UI",Roboto,sans-serif}
+main{max-width:900px;margin:0 auto;padding:28px 24px 64px}
+h1{font-size:30px;line-height:1.2;margin:0 0 8px}h2{font-size:21px;line-height:1.3;margin:36px 0 10px}h3{font-size:16.5px;margin:22px 0 6px}
+p,li{max-width:70ch}p{margin:0 0 12px}ul,ol{padding-left:22px;margin:0 0 14px}li{margin:0 0 6px}a{color:var(--accent)}
+.lead{color:var(--muted);font-size:18px;line-height:1.5;margin-bottom:10px}
+.ver{font-size:13.5px;color:var(--muted);margin:0 0 20px}
+.short{background:var(--tint);border-radius:10px;padding:16px 20px;margin:0 0 8px}.short h2{font-size:16px;margin:0 0 8px}.short ul{margin:0}.short li:last-child{margin:0}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font:13.5px ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+kbd{background:var(--code);border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:1px 7px;font:600 13.5px system-ui,"Segoe UI",sans-serif;white-space:nowrap}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{border-bottom:1px solid var(--line);padding:9px 12px 9px 0;text-align:left;vertical-align:top}th{color:var(--muted);font-weight:600;font-size:13.5px}td:first-child{min-width:130px}.tablewrap{overflow-x:auto;margin:0 0 14px}
+.fig{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;margin:14px 0;overflow-x:auto}.fig figcaption{color:var(--muted);font-size:14px;margin-top:8px;max-width:75ch}
+.fig svg,.fig canvas{max-width:100%;height:auto;display:block}.fig svg.wide{min-width:680px;max-width:none;width:100%}.fig svg text{fill:var(--fg);font-size:14px}.fig svg text.mut,.fig svg text.m{fill:var(--muted)}
+.box rect,rect.box{fill:var(--panel);stroke:var(--line);stroke-width:1.5}.ln,path.a{stroke:var(--muted);stroke-width:2;fill:none}
+.controls{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:10px 0}button,select{background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:7px;padding:6px 12px;font:inherit;font-size:15px;min-height:36px;cursor:pointer}button:hover,select:hover{border-color:var(--accent)}:focus-visible{outline:2px solid var(--accent);outline-offset:2px}select,.controls label{max-width:100%}
+.callout{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin:12px 0}
+.tag{display:inline-block;font-size:12.5px;padding:1px 8px;border-radius:10px;border:1px solid var(--line);color:var(--muted)}.soon{display:inline-block;font-size:12.5px;font-weight:600;padding:1px 8px;border-radius:10px;background:var(--tint);color:var(--accent);white-space:nowrap}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:14px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.chip{flex:1 1 120px;min-height:48px;background:var(--panel);color:var(--fg);border:1.5px solid var(--line);border-radius:8px;padding:6px 8px;text-align:center;font:inherit;font-size:14px;cursor:pointer}.chip small{display:block;color:var(--muted);font-size:12.5px}.chip.on{border-color:var(--accent);background:var(--tint)}.chip.done{border-color:var(--ok)}
+details.tech{border:1px solid var(--line);border-radius:10px;background:var(--panel);margin:40px 0 0;padding:0 20px}details.tech>summary{cursor:pointer;font-weight:600;font-size:17px;padding:14px 0}details.tech>summary span{display:block;font-weight:400;font-size:14px;color:var(--muted)}details.tech[open]{padding-bottom:16px}details.tech h3{margin-top:20px}details.tech p,details.tech li,details.tech table{font-size:14.5px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;margin:12px 0 18px;padding:0;list-style:none}.cards li{margin:0;max-width:none}.cards a{display:block;height:100%;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;color:var(--fg);text-decoration:none}.cards a:hover{border-color:var(--accent)}.cards b{display:block}.cards span{color:var(--muted);font-size:14.5px}
+.next{margin-top:28px}
+@media (max-width:640px){main{padding:18px 14px 48px}h1{font-size:25px}.lead{font-size:16.5px}.short{padding:14px 16px}input[type=range]{min-height:30px}input[type=checkbox],input[type=radio]{min-width:22px;min-height:24px}}
+/* this page */
+.fig svg .zen{stroke:var(--accent);stroke-width:2}.fig svg .game{stroke:var(--accent2);stroke-width:2}
+</style>
+</head>
+<body>
+<main>
+<h1>Playing with others</h1>
+<p class="lead">You can play in 3D while friends join with normal Factorio, or have several Zeniths share one world. Each player gets their own character.</p>
+<p class="ver">Describes Zenith 0.3.4.</p>
+
+<div class="short"><h2>In short</h2><ul>
+<li>To play with friends, choose <strong>Multiplayer</strong> in the main menu and host a game.</li>
+<li>Friends can join with ordinary Factorio and Zenith's mod. They don't need Zenith itself.</li>
+<li>A Zenith on another PC needs a small helper program, the <strong>relay</strong>, running beside the server.</li>
+<li>Never open the relay's port, or Zenith's other ports, to the internet.</li>
+</ul></div>
+
+<h2>Hosting a game</h2>
+<ol>
+<li>In the main menu, choose <strong>Multiplayer</strong>.</li>
+<li>Choose <strong>Host new game</strong> or <strong>Host saved game</strong>. For a saved game, pick the save and press <strong>Host</strong>. <span>The saved games there are under the tabs All, Zenith and Factorio.</span></li>
+<li>Fill in <strong>Name</strong> and, if you like, <strong>Description</strong> and <strong>Password</strong>. The port is 34197 unless you change it. <strong>Max players</strong> at 0 means no limit, and <strong>Visible on LAN</strong> lists the game on your home network.</li>
+<li>Press <strong>Next</strong> (new game, then set up the map) or <strong>Host</strong> (saved game).</li>
+<li>If your firewall asks, or if friends can't connect, allow that port (UDP) on your home network.</li>
+<li>For friends outside your home, set a password first: without one anybody who finds the port can join, under any name. Then forward that one port (UDP) on your router. Never forward any other of Zenith's ports. With a VPN such as Tailscale no port has to be opened.</li>
+</ol>
+
+<h2>Joining a game</h2>
+<h3>With normal Factorio</h3>
+<ol>
+<li>You need the host's mods in the same versions, <strong>Zenith Bridge</strong> among them. It is on Factorio's mod portal and on Zenith's releases page. If yours don't match, Factorio offers to sync them when you join. If Factorio can't get Zenith Bridge, copy the <code>factorio-3d-bridge</code> folder from the <strong>mod</strong> folder of the host's Zenith into your Factorio mods folder.</li>
+<li>In Factorio, choose <strong>Multiplayer</strong>, then <strong>Connect to address</strong>.</li>
+<li>Enter the host's address on your network and the port, for example 192.168.1.20:34197.</li>
+</ol>
+<h3>With a second Zenith, on the same PC</h3>
+<ol>
+<li>Start Zenith again while a server is running.</li>
+<li>Choose <strong>Multiplayer</strong>, then <strong>Connect to address</strong>, and enter the server's bridge address.</li>
+<li>For a game started from Zenith's menu, the first Zenith shows the address: press <kbd>Esc</kbd> and point at <strong>Exit</strong>. It is usually 127.0.0.1:34500. A server you started by hand uses 127.0.0.1:34200.</li>
+</ol>
+
+<h2>A server on another PC</h2>
+<p>Use this when one PC runs the game and you play in 3D from another. You need Python 3.8 or newer on the server PC, and Factorio with the same mods on your own PC (Zenith reads the pictures and sounds from it).</p>
+<ol>
+<li>On the server PC, open a terminal in the Zenith folder and start the server. It makes a new map, unless you add your own save:
+<br>Windows: <code>powershell -ExecutionPolicy Bypass -File server\run-server.ps1</code>, then <code>-Save C:\path\my-base.zip</code> for your save.
+<br>Linux: run <code>server/download-headless.sh</code> once, then <code>server/run-headless.sh</code>, with your save's path after it.</li>
+<li>In a second terminal there, run <code>python3 server/relay.py --lan</code> (on Windows <code>py server\relay.py --lan</code>). The relay shows its password and keeps it in <code>server/data/relay-password.txt</code>. Zenith asks for it.</li>
+<li>For a VPN such as Tailscale, add <code>--allow lan --allow 100.64.0.0/10</code> to the relay's command.</li>
+<li>Allow TCP port 34200 in that PC's firewall, for your home network only.</li>
+<li>On your PC, choose <strong>Multiplayer &gt; Connect to address</strong> and enter the server's address with port 34200.</li>
+</ol>
+<p>To pause and use the server's console from your PC, also start the relay with <code>--rcon-port 34198</code>. Then enter the password from the server PC's <code>server/data/rcon-password.txt</code> in <strong>Connect to address</strong>.</p>
+<div class="callout"><strong>Not for the internet.</strong> The relay is for your home network or a VPN such as Tailscale. Never forward its port on your router. The relay asks for a password, but what follows isn't encrypted: others on the way could read and change it. Zenith asks before it connects to an internet address.</div>
+
+<h2>What you see in the game</h2>
+<ul>
+<li>Other players walk around your factory, and the map shows where they are.</li>
+<li>The <strong>Esc</strong> menu gets a <strong>Players</strong> button when others are there.</li>
+<li>A player in normal Factorio must be an admin to use Zenith's console commands. A Zenith on the server's PC can always use them.</li>
+<li>A Zenith that comes through the relay can use only commands that change nothing, unless it has the server's RCON password.</li>
+<li>Players of your force see a name over your character: <strong>Zenith</strong>, or your account name with (Zenith).</li>
+<li>What you write in Zenith's chat is said under your player's name.</li>
+<li>Permission groups apply to you too.</li>
+<li><strong>Esc</strong> pauses only a game you play alone. With others in it, the game runs on.</li>
+</ul>
+
+<h2>How it works</h2>
+<p>Factorio runs the game once. Zenith's mod inside it tells each Zenith what is around its own character.</p>
+<figure class="fig">
+<svg class="wide" viewBox="0 0 760 250" role="img" aria-label="Friends in normal Factorio and a Zenith on the same PC connect to the server. A Zenith on another PC connects through the relay.">
+<rect class="box game" x="290" y="90" width="200" height="70" rx="8"/><text x="390" y="118" text-anchor="middle">Factorio server</text><text x="390" y="140" text-anchor="middle" class="m">with Zenith's mod</text>
+<rect class="box game" x="10" y="20" width="200" height="56" rx="8"/><text x="110" y="53" text-anchor="middle">Friend in Factorio</text>
+<rect class="box zen" x="10" y="172" width="200" height="56" rx="8"/><text x="110" y="205" text-anchor="middle">Zenith on the same PC</text>
+<rect class="box" x="550" y="20" width="180" height="56" rx="8"/><text x="640" y="53" text-anchor="middle">Relay</text>
+<rect class="box zen" x="550" y="172" width="180" height="56" rx="8"/><text x="640" y="205" text-anchor="middle">Zenith on another PC</text>
+<path class="ln" d="M210 48L290 100M210 200L290 150M550 52L490 100M640 172V76"/>
+<text x="650" y="128" class="m">home network</text>
+</svg>
+<figcaption>Blue: Zenith. Orange: the game. The relay runs on the same PC as the server.</figcaption></figure>
+<ul>
+<li>Up to <strong>8</strong> Zeniths can share one server.</li>
+<li>If a Zenith loses its connection, its character waits for it.</li>
+<li>If you close Zenith and start it again, you get your own character back. Its quickbar, clipboard and undo history come with it, also after saving and loading.</li>
+<li>Every extra Zenith is more work for the server. On a slower PC the game may run below full speed.</li>
+<li>In hybrid play there is only your character, so a second Zenith takes over from the first.</li>
+</ul>
+
+<h2>If something looks wrong</h2>
+<div class="tablewrap"><table>
+<tr><th>What you see</th><th>Why, and what to do</th></tr>
+<tr><td>"No relay answers"</td><td>Check that the relay is running and that the server PC's firewall allows TCP 34200 on your network. The relay needs <code>--lan</code>.</td></tr>
+<tr><td>Zenith asks for the relay's password</td><td>It is on the server PC, in <code>server/data/relay-password.txt</code>. After five wrong tries, wait a minute.</td></tr>
+<tr><td>"No answer from the bridge"</td><td>The server may be paused because nobody is on it, or Zenith's mod is not running. Set <code>auto_pause</code> to false in its server settings and check the mod is enabled.</td></tr>
+<tr><td>A friend can't join your multiplayer game</td><td>Check the address and port, the firewall, and that they have the same mods. Friends in normal Factorio can join a game hosted from Zenith's menu, not a server started with the scripts.</td></tr>
+</table></div>
+
+<details class="tech"><summary>Technical details<span>Ports, the relay and the bridge, for people working on Zenith</span></summary>
+<h3>Clients in the bridge</h3>
+<ul>
+<li>On a server (<code>game.is_multiplayer()</code>), a hello from a new port can run <code>add_client</code> in <code>scripts/session.lua</code>: its own state and character, up to 8 clients (<code>MAX_EXTRA = 7</code>). A ninth is ignored. The first client's state is <code>storage.f3d</code>, the others are in <code>storage.f3d_extra</code> by port.</li>
+<li>In single-player a new hello takes over the session.</li>
+<li>A client silent for 600 ticks (<code>TIMEOUT</code>) is dropped, and its character is parked.</li>
+<li>The parked character is kept by the client's lasting id (<code>cid</code> in the hello, from <code>user://client-id.txt</code>), at most 64 (<code>MAX_PARKED_CID</code>). Older clients without an id are kept by session id, at most 16 (<code>MAX_PARKED</code>).</li>
+<li>All state lives in <code>storage</code> and changes only from events and ticks, so multiplayer stays deterministic.</li>
+</ul>
+<h3>Ports</h3>
+<ul>
+<li>Factorio's Lua UDP only reaches <code>127.0.0.1</code>, hence the relay. Bridge UDP 34200 on a hand-started server; clients bind 34201, then 34202 to 34208.</li>
+<li>Servers started from the menu take free ports from 34500 up. A relay beside one needs <code>--bridge-port</code>.</li>
+<li>Hosting binds the game port on the network; RCON and the bridge's UDP stay on <code>127.0.0.1</code>.</li>
+</ul>
+<h3>Relay (<code>server/relay.py</code>, standard library only)</h3>
+<ul>
+<li>TCP on port 34200. It uses TCP because a bridge datagram can be about 64 KB, which fragments badly on a network.</li>
+<li><code>--allow</code> defaults to <code>lan</code>. <code>--rcon-port 34198</code> also forwards RCON, so Zenith can pause the game and run console commands.</li>
+<li>The relay listens on this PC only, unless given <code>--lan</code> or <code>--host</code>. It then asks for a password (<code>--password-file</code>, or <code>--no-password</code>). RCON is refused to internet addresses.</li>
+<li><code>--max-clients</code> (8), <code>--timeout</code> (30 s), <code>--keep</code> (30 s: a reconnect gets its old port back), <code>--max-buffer</code> (8 MB: beyond it datagrams are dropped and the protocol recovers).</li>
+<li>Test the path from the playing PC with <code>tools/relay_check.py --relay &lt;server-ip&gt;:34200 --reconnect</code>. Give it the password with <code>--password-file &lt;file&gt;</code>; Zenith takes <code>--relay-password-file=&lt;file&gt;</code>. In Zenith, <code>--factorio-host=&lt;ip&gt;</code> connects to it and <code>--relay</code> forces relay framing on a local address.</li>
+</ul>
+<h3>Load and files</h3>
+<p><code>tools/bench/bridge_load.py</code> joins simulated players to measure the server's cost. <code>/f3d-status</code> lists the connected clients. See <code>docs/RUNNING.md</code> ("Server on another PC", "Several 3D clients on one server") and <code>docs/PROTOCOL.md</code>. All switches are in <code>docs/SWITCHES.md</code>.</p>
+</details>
+
+<p class="next"><strong>Read next:</strong> <a href="frontend.html">Menu, saves and servers</a> · <a href="play.html">Set up and play</a></p>
+</main>
+<script>
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]'),f=a&&a.getAttribute('href');if(!f||parent===window||!/^[a-z0-9-]+\.html$/.test(f))return;e.preventDefault();parent.postMessage({zenithDoc:f},'*')});
+</script>
+</body>
+</html>

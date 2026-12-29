@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Model packs</title>
+<meta name="zenith-doc" content="group=Make it yours; order=302; summary=Change how buildings and items look, one by one or all at once.">
+<style>
+/* shared by every page: keep the same in all of them */
+:root{--bg:#f1f3f6;--panel:#ffffff;--fg:#161a1f;--muted:#556071;--line:#dfe3e9;--accent:#2160e0;--accent2:#c2410c;--ok:#0b7a4b;--warn:#b45309;--code:#e8ecf2;--tint:#e7eefc;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1014;--panel:#161a20;--fg:#e6e9ed;--muted:#a3acb9;--line:#2a3039;--accent:#7aa5ff;--accent2:#f5a35c;--ok:#4cc38a;--warn:#f5b83d;--code:#232931;--tint:#1b2944;color-scheme:dark}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,"Segoe UI",Roboto,sans-serif}
+main{max-width:900px;margin:0 auto;padding:28px 24px 64px}
+h1{font-size:30px;line-height:1.2;margin:0 0 8px}h2{font-size:21px;line-height:1.3;margin:36px 0 10px}h3{font-size:16.5px;margin:22px 0 6px}
+p,li{max-width:70ch}p{margin:0 0 12px}ul,ol{padding-left:22px;margin:0 0 14px}li{margin:0 0 6px}a{color:var(--accent)}
+.lead{color:var(--muted);font-size:18px;line-height:1.5;margin-bottom:10px}
+.ver{font-size:13.5px;color:var(--muted);margin:0 0 20px}
+.short{background:var(--tint);border-radius:10px;padding:16px 20px;margin:0 0 8px}.short h2{font-size:16px;margin:0 0 8px}.short ul{margin:0}.short li:last-child{margin:0}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font:13.5px ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+kbd{background:var(--code);border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:1px 7px;font:600 13.5px system-ui,"Segoe UI",sans-serif;white-space:nowrap}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{border-bottom:1px solid var(--line);padding:9px 12px 9px 0;text-align:left;vertical-align:top}th{color:var(--muted);font-weight:600;font-size:13.5px}td:first-child{min-width:130px}.tablewrap{overflow-x:auto;margin:0 0 14px}
+.fig{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;margin:14px 0;overflow-x:auto}.fig figcaption{color:var(--muted);font-size:14px;margin-top:8px;max-width:75ch}
+.fig svg,.fig canvas{max-width:100%;height:auto;display:block}.fig svg.wide{min-width:680px;max-width:none;width:100%}.fig svg text{fill:var(--fg);font-size:14px}.fig svg text.mut,.fig svg text.m{fill:var(--muted)}
+.box rect,rect.box{fill:var(--panel);stroke:var(--line);stroke-width:1.5}.ln,path.a{stroke:var(--muted);stroke-width:2;fill:none}
+.controls{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:10px 0}button,select{background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:7px;padding:6px 12px;font:inherit;font-size:15px;min-height:36px;cursor:pointer}button:hover,select:hover{border-color:var(--accent)}:focus-visible{outline:2px solid var(--accent);outline-offset:2px}select,.controls label{max-width:100%}
+.callout{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin:12px 0}
+.tag{display:inline-block;font-size:12.5px;padding:1px 8px;border-radius:10px;border:1px solid var(--line);color:var(--muted)}.soon{display:inline-block;font-size:12.5px;font-weight:600;padding:1px 8px;border-radius:10px;background:var(--tint);color:var(--accent);white-space:nowrap}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:14px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.chip{flex:1 1 120px;min-height:48px;background:var(--panel);color:var(--fg);border:1.5px solid var(--line);border-radius:8px;padding:6px 8px;text-align:center;font:inherit;font-size:14px;cursor:pointer}.chip small{display:block;color:var(--muted);font-size:12.5px}.chip.on{border-color:var(--accent);background:var(--tint)}.chip.done{border-color:var(--ok)}
+details.tech{border:1px solid var(--line);border-radius:10px;background:var(--panel);margin:40px 0 0;padding:0 20px}details.tech>summary{cursor:pointer;font-weight:600;font-size:17px;padding:14px 0}details.tech>summary span{display:block;font-weight:400;font-size:14px;color:var(--muted)}details.tech[open]{padding-bottom:16px}details.tech h3{margin-top:20px}details.tech p,details.tech li,details.tech table{font-size:14.5px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;margin:12px 0 18px;padding:0;list-style:none}.cards li{margin:0;max-width:none}.cards a{display:block;height:100%;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;color:var(--fg);text-decoration:none}.cards a:hover{border-color:var(--accent)}.cards b{display:block}.cards span{color:var(--muted);font-size:14.5px}
+.next{margin-top:28px}
+@media (max-width:640px){main{padding:18px 14px 48px}h1{font-size:25px}.lead{font-size:16.5px}.short{padding:14px 16px}input[type=range]{min-height:30px}input[type=checkbox],input[type=radio]{min-width:22px;min-height:24px}}
+/* this page */
+#packs{list-style:none;padding:0;margin:8px 0}
+#packs li{display:flex;flex-wrap:wrap;gap:8px;align-items:center;max-width:none;border:1.5px solid var(--line);border-radius:8px;padding:6px 10px;margin:4px 0}
+#packs li.win{border-color:var(--ok);background:var(--tint)}#packs li.off{opacity:.55}
+#packs .nm{flex:1 1 170px}#packs .st{flex:1 1 130px;font-size:14px;color:var(--muted)}
+#packs button{min-width:44px}
+#info{margin:8px 0 0;font-weight:600}
+</style>
+</head>
+<body>
+<main>
+<h1>Model packs</h1>
+<p class="lead">A model pack is a set of 3D shapes for buildings and items. You choose which packs Zenith uses, and which one wins.</p>
+<p class="ver">Describes Zenith 0.3.4.</p>
+
+<div class="short"><h2>In short</h2><ul>
+<li>Packs are in an ordered list. When two have the same model, <strong>the top one wins</strong>.</li>
+<li>Anything no pack covers is shown with Factorio's own picture, so nothing goes missing.</li>
+<li>You can also pick a model for one building, or for every building of that kind.</li>
+<template data-launcher><li>The launcher's <span data-go="packs">Model packs</span> page has the same lists. <strong>View models</strong> there shows every model in 3D.</li></template>
+<li>Model packs change what you see and hear, never the game. They contain no programs.</li>
+</ul></div>
+
+<h2>The packs you have</h2>
+<div class="tablewrap"><table>
+<tr><th>Pack, in the starting order</th><th>What it is</th></tr>
+<tr><td><strong>Zenith</strong></td><td>Textured models made by Vasillo for Zenith: the engineer and armour, belts, inserters, mining drills, assembling machine 1, pipes, gun turret, walls, gate, ores, items and more. Support Vasillo at patreon.com/cw/Vasillo.</td></tr>
+<tr><td><strong>FUE5</strong></td><td>Textured models from the FUE5 fan remake, adapted.</td></tr>
+<tr><td><strong>Wube3DP</strong></td><td>Wube's published 3D-print models, coloured and scaled.</td></tr>
+<tr><td><strong>Placeholders</strong></td><td>Zenith's own simpler models. They cover the most.</td></tr>
+<tr><td><strong>Factorio</strong></td><td>The pictures and icons from your own Factorio install, shown as flat cards.</td></tr>
+</table></div>
+<p>Cozy Look and Grim Industrial are optional add-ons. Install them from the launcher's Add-ons page, or from GitHub: <a href="https://github.com/Zenith-3D-Team/Zenith-Cozy-Shaders/releases/latest">Cozy Look</a> and <a href="https://github.com/Zenith-3D-Team/Zenith-Grim-Industrial/releases/latest">Grim Industrial</a>. Cozy Look 0.8.0 or newer brings the Cozy pack with it. A model pack that belongs to an add-on is hidden while that add-on is off.<template data-launcher> The launcher leaves it out with every version of Zenith, and names it under its list.</template></p>
+<p>The <strong>Placeholders</strong> pack has 168 item models redone to match their icons. It also has new models for machines, the beacon, trees, cliffs, rocks, ruins, space platform parts and mech armour.</p>
+
+<h2>Adding a pack</h2>
+<ol>
+<li>Open <strong>Model packs</strong> from the main menu or the <strong>Esc</strong> menu.</li>
+<li>Press <strong>Open folder</strong>. This is the <code>models</code> folder beside Zenith.</li>
+<li>Drop in a <code>.zip</code>, a folder of models, or single model files. You don't need to unzip anything.</li>
+<li>Start Zenith again. A new pack starts on, at the top of the list.</li>
+</ol>
+<p data-web>If you unzip a new Zenith version into a new folder, copy your own packs across.</p>
+<template data-launcher><p>When the launcher installs a newer Zenith, it copies your own packs across.</p></template>
+<p>An add-on can bring models of its own, for a mod for example. They stand in the same list.</p>
+<template data-launcher><h3>Models for Factorio mods</h3>
+<p>The launcher's <span data-go="packs">Model packs</span> page has a tab named <strong>Mods</strong>, with models for popular Factorio mods. Zenith makes them as unofficial placeholders. The mods' authors neither made nor approved them.</p>
+<ul>
+<li>Those for mods you have come first, and say <strong>In your Factorio</strong>.</li>
+<li>Get the mod itself in Factorio. The models hold nothing of it.</li>
+<li>One that says <strong>Not released yet</strong> can't be installed yet.</li>
+<li>An installed one stays off until you switch it on. It needs Zenith 0.3.4 or newer.</li>
+</ul></template>
+
+<h2>Ordering and switching off</h2>
+<ol>
+<li>In the window, <strong>Selected</strong> lists the packs in use. Move one up or down with its arrows.</li>
+<li>To switch a pack off, press its left arrow. It moves to <strong>Available</strong>.</li>
+<li>To use it again, press its right arrow there.</li>
+<li>To switch off models in a pack, hold <kbd>Ctrl</kbd> and click two or more in its list. Then press <strong>Disable</strong>.</li>
+</ol>
+<p>Changes show at once. Trains, robots, creatures and inserter arms may keep their old model until you restart.</p>
+
+<h3>One building, or all of a kind</h3>
+<p>Open a building and press the small grid button at the top right of its window. Its tip says <strong>Model</strong>. <strong>This one</strong> changes only that building, and is remembered in this save until you mine it. <strong>Every one</strong> changes all of them, whatever the pack order. <strong>Usual model</strong> undoes This one. <strong>Reset choices</strong> in the Model packs window undoes all the others.</p>
+
+<h2>How it works</h2>
+<p>Zenith looks down the list until a pack has a model.<span data-web> Try it with an example.</span></p>
+<figure class="fig" data-web>
+<div class="controls"><label>Example <select id="ex"><option value="0">a model in all four packs</option><option value="1">a model only Placeholders has</option><option value="2">a modded machine no pack has</option></select></label></div>
+<ol id="packs"></ol>
+<div id="info" aria-live="polite"></div>
+<figcaption>Made-up examples, not a list of what each pack holds. A few buildings also start with their own choice of pack, such as the lab.</figcaption></figure>
+<template data-launcher><div class="tablewrap"><table>
+<tr><th>Asked in this order</th><th>A model in all four packs</th><th>A model only Placeholders has</th><th>A modded machine no pack has</th></tr>
+<tr><td>Zenith</td><td><strong>Used</strong></td><td>No model</td><td>No model</td></tr>
+<tr><td>FUE5</td><td>Not asked</td><td>No model</td><td>No model</td></tr>
+<tr><td>Wube3DP</td><td>Not asked</td><td>No model</td><td>No model</td></tr>
+<tr><td>Placeholders</td><td>Not asked</td><td><strong>Used</strong></td><td>No model</td></tr>
+<tr><td>Factorio</td><td>Not asked</td><td>Not asked</td><td><strong>Its picture on a flat card</strong></td></tr>
+</table></div>
+<p>With the Factorio pack off as well, you would see a plain box in the colour the machine has on the map. A few buildings start with their own choice of pack, such as the lab.</p></template>
+
+<h2>Settings you can change</h2>
+<div class="tablewrap"><table>
+<tr><th>Setting</th><th>Where</th><th>What it does</th></tr>
+<tr><td><strong>Level of detail</strong></td><td>Settings &gt; Graphics</td><td>How soon far-away models get simpler.</td></tr>
+<tr><td><strong>Packs' own shading</strong></td><td>Settings &gt; Graphics</td><td>Light each pack as it asks, or give every pack Factorio's lighting.</td></tr>
+<tr><td><strong>Model packs follow look</strong></td><td>Settings &gt; Graphics</td><td>On: packs that belong to a look switch with it.</td></tr>
+<tr><td><strong>3D decorative models</strong></td><td>Settings &gt; Graphics</td><td>Plants and small rocks as 3D models, if a pack in use has them. The Placeholders pack has them. The Zenith look starts with this on, unless <strong>3D grass</strong> is Off or 30 tiles.</td></tr>
+</table></div>
+
+<h2>If something looks wrong</h2>
+<div class="tablewrap"><table>
+<tr><th>What you see</th><th>Why, and what to do</th></tr>
+<tr><td>A flat picture or a plain box</td><td>No pack in use has that model. A box means the Factorio pack is off or Factorio was not found.</td></tr>
+<tr><td>Your pack does nothing</td><td>Check it is under <strong>Selected</strong> and high enough, and that the file names match Factorio's names.</td></tr>
+<tr><td>A pack is refused</td><td>It contains copies of Factorio's own files. Zenith never loads those.</td></tr>
+<tr><td>You want Factorio's engineer back</td><td>In <strong>Model packs</strong>, pick the Zenith pack and click <strong>Character</strong>. On the right, press <strong>Select</strong> at Wube3DP.</td></tr>
+</table></div>
+
+<details class="tech"><summary>Technical details<span>File layout, lookup rules and switches, for people making packs or working on Zenith</span></summary>
+<h3>Layout</h3>
+<ul>
+<li>Models are <code>.glb</code> or <code>.gltf</code> files named after the prototype. 1 unit is 1 tile, origin at the ground centre of the footprint, facing north.</li>
+<li>Loose files in <code>models/</code> form one pack; each folder or zip is its own. Zips are unpacked into <code>user://model-packs/</code>.</li>
+<li>Optional <code>pack.json</code>: <code>name</code>, <code>version</code>, <code>author</code>, <code>licence</code>, <code>description</code>, <code>short_name</code>, <code>shading</code> (<code>"pbr"</code> or <code>"factorio"</code>).</li>
+<li>A pack may also carry <code>items/</code>, <code>icons/</code>, <code>sounds/</code> (Ogg Vorbis, under Factorio's own paths), <code>tiles/</code> and <code>decoratives/</code>. They follow the same order.</li>
+</ul>
+<h3>Lookup</h3>
+<ul>
+<li>A choice for a model family (a prototype with its direction, curve and pose variants) wins over the order. Inside one pack the model nearest the top wins, then <code>.glb</code> over <code>.gltf</code>.</li>
+<li>A new settings file starts with choices for <code>big-biter</code>, <code>big-spitter</code>, <code>biter-spawner</code> (Placeholders), <code>lab</code> and <code>pumpjack</code> (FUE5). The three enemies stay. <code>active-provider-chest</code>, <code>storage-chest</code>, <code>beacon</code> and <code>lab</code> start with Placeholders, <code>electric-furnace</code> with FUE5, and <code>pumpjack</code> has no choice.</li>
+<li>Some built-in Placeholders models go before FUE5 or Wube3DP, but never before your own packs. These are the assembling machines and logistic chests. The rocket silo goes first too. Before Wube3DP only: the wooden, iron and steel chests, the small electric pole, and the stone and steel furnaces.</li>
+<li>The order, switched-off packs and choices are kept in <code>settings.cfg</code> under <code>[model_packs]</code>.</li>
+</ul>
+<h3>Detail levels</h3>
+<p><code>model_lods.gd</code> builds up to 3 simpler levels on worker threads and keeps one only if it saves at least 20% of the triangles and still looks right. Items on belts have three distance bands in <code>item_cards.gd</code> (at Medium: about 28 and 56 tiles).</p>
+<h3>Switches worth knowing</h3>
+<div class="tablewrap"><table>
+<tr><th>Switch</th><th>Effect</th></tr>
+<tr><td><code>--models=&lt;dir&gt;</code>, <code>--models-first</code></td><td>One more pack for this run; it only fills gaps unless "first"</td></tr>
+<tr><td><code>--no-custom-models</code></td><td>Built-in packs only</td></tr>
+<tr><td><code>--default-model-choices=off</code></td><td>A new settings file uses the pack order alone</td></tr>
+<tr><td><code>--character-rig=old</code></td><td>Wube's engineer</td></tr>
+<tr><td><code>--pack-sounds=off</code>, <code>--pack-decoratives=off</code></td><td>Ignore those parts of packs</td></tr>
+<tr><td><code>--pack-tiles=on</code></td><td>Ground textures from packs. Off by default, except the ground a look like Cozy brings.</td></tr>
+</table></div>
+<p>All switches are in <code>docs/SWITCHES.md</code>.</p>
+<h3>Licences and files</h3>
+<p>FUE5 is CC BY-NC-SA 3.0, Wube3DP is CC BY-NC, and Vasillo's pack is used with his permission and is not under the GPL (<code>CREDITS.md</code>). Code: <code>model_packs.gd</code>, <code>model_library.gd</code>, <code>pack_check.gd</code>, <code>model_packs_window.gd</code>, <code>model_chooser.gd</code>, <code>sprite_standins.gd</code>.</p>
+</details>
+
+<p class="next"><strong>Read next:</strong> <a href="addons.html">Add-ons</a> · <a href="lod.html">Detail at a distance</a> · <a href="settings.html">Settings</a></p>
+</main>
+<script>
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]'),f=a&&a.getAttribute('href');if(!f||parent===window||!/^[a-z0-9-]+\.html$/.test(f))return;e.preventDefault();parent.postMessage({zenithDoc:f},'*')});
+</script>
+<script>
+(function(){
+var P=[{n:'Zenith',on:true},{n:'FUE5',on:true},{n:'Wube3DP',on:true},{n:'Placeholders',on:true},{n:'Factorio pictures',on:true}];
+var H=[{'Zenith':1,'FUE5':1,'Wube3DP':1,'Placeholders':1},{'Placeholders':1},{}];
+var list=document.getElementById('packs'),ex=document.getElementById('ex'),info=document.getElementById('info');
+function btn(t,l,f,dis){var b=document.createElement('button');b.type='button';b.textContent=t;b.setAttribute('aria-label',l);b.disabled=dis;b.onclick=f;return b}
+function move(i,d){if(!P[i+d])return;var t=P[i];P[i]=P[i+d];P[i+d]=t;draw()}
+function draw(){
+ var has=H[+ex.value],win=null;list.textContent='';
+ P.forEach(function(p,i){
+  var holds=p.n==='Factorio pictures'||has[p.n]===1,li=document.createElement('li'),st;
+  if(!p.on){st='off';li.className='off'}
+  else if(win){st='not asked'}
+  else if(holds){win=p;st='used';li.className='win'}
+  else st='no model, look further';
+  var n=document.createElement('span');n.className='nm';n.textContent=p.n;
+  var s=document.createElement('span');s.className='st';s.textContent=st;
+  li.appendChild(n);li.appendChild(s);
+  li.appendChild(btn('▲','Move '+p.n+' up',function(){move(i,-1)},i===0));
+  li.appendChild(btn('▼','Move '+p.n+' down',function(){move(i,1)},i===P.length-1));
+  li.appendChild(btn(p.on?'Switch off':'Switch on',(p.on?'Switch off ':'Switch on ')+p.n,function(){p.on=!p.on;draw()},false));
+  list.appendChild(li);
+ });
+ info.textContent=!win?'Result: a plain box in the colour it has on the map.':win.n==='Factorio pictures'?'Result: Factorio\'s own picture on a flat card.':'Result: the model from '+win.n+'.';
+}
+ex.onchange=draw;draw();
+})();
+</script>
+</body>
+</html>

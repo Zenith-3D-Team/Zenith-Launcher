@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Starting up</title>
+<meta name="zenith-doc" content="group=World and graphics; order=506; summary=What the first loading screen does and why later starts are faster.">
+<style>
+/* shared by every page: keep the same in all of them */
+:root{--bg:#f1f3f6;--panel:#ffffff;--fg:#161a1f;--muted:#556071;--line:#dfe3e9;--accent:#2160e0;--accent2:#c2410c;--ok:#0b7a4b;--warn:#b45309;--code:#e8ecf2;--tint:#e7eefc;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1014;--panel:#161a20;--fg:#e6e9ed;--muted:#a3acb9;--line:#2a3039;--accent:#7aa5ff;--accent2:#f5a35c;--ok:#4cc38a;--warn:#f5b83d;--code:#232931;--tint:#1b2944;color-scheme:dark}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,"Segoe UI",Roboto,sans-serif}
+main{max-width:900px;margin:0 auto;padding:28px 24px 64px}
+h1{font-size:30px;line-height:1.2;margin:0 0 8px}h2{font-size:21px;line-height:1.3;margin:36px 0 10px}h3{font-size:16.5px;margin:22px 0 6px}
+p,li{max-width:70ch}p{margin:0 0 12px}ul,ol{padding-left:22px;margin:0 0 14px}li{margin:0 0 6px}a{color:var(--accent)}
+.lead{color:var(--muted);font-size:18px;line-height:1.5;margin-bottom:10px}
+.ver{font-size:13.5px;color:var(--muted);margin:0 0 20px}
+.short{background:var(--tint);border-radius:10px;padding:16px 20px;margin:0 0 8px}.short h2{font-size:16px;margin:0 0 8px}.short ul{margin:0}.short li:last-child{margin:0}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font:13.5px ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+kbd{background:var(--code);border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:1px 7px;font:600 13.5px system-ui,"Segoe UI",sans-serif;white-space:nowrap}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{border-bottom:1px solid var(--line);padding:9px 12px 9px 0;text-align:left;vertical-align:top}th{color:var(--muted);font-weight:600;font-size:13.5px}td:first-child{min-width:130px}.tablewrap{overflow-x:auto;margin:0 0 14px}
+.fig{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;margin:14px 0;overflow-x:auto}.fig figcaption{color:var(--muted);font-size:14px;margin-top:8px;max-width:75ch}
+.fig svg,.fig canvas{max-width:100%;height:auto;display:block}.fig svg.wide{min-width:680px;max-width:none;width:100%}.fig svg text{fill:var(--fg);font-size:14px}.fig svg text.mut,.fig svg text.m{fill:var(--muted)}
+.box rect,rect.box{fill:var(--panel);stroke:var(--line);stroke-width:1.5}.ln,path.a{stroke:var(--muted);stroke-width:2;fill:none}
+.controls{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:10px 0}button,select{background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:7px;padding:6px 12px;font:inherit;font-size:15px;min-height:36px;cursor:pointer}button:hover,select:hover{border-color:var(--accent)}:focus-visible{outline:2px solid var(--accent);outline-offset:2px}select,.controls label{max-width:100%}
+.callout{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin:12px 0}
+.tag{display:inline-block;font-size:12.5px;padding:1px 8px;border-radius:10px;border:1px solid var(--line);color:var(--muted)}.soon{display:inline-block;font-size:12.5px;font-weight:600;padding:1px 8px;border-radius:10px;background:var(--tint);color:var(--accent);white-space:nowrap}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:14px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.chip{flex:1 1 120px;min-height:48px;background:var(--panel);color:var(--fg);border:1.5px solid var(--line);border-radius:8px;padding:6px 8px;text-align:center;font:inherit;font-size:14px;cursor:pointer}.chip small{display:block;color:var(--muted);font-size:12.5px}.chip.on{border-color:var(--accent);background:var(--tint)}.chip.done{border-color:var(--ok)}
+details.tech{border:1px solid var(--line);border-radius:10px;background:var(--panel);margin:40px 0 0;padding:0 20px}details.tech>summary{cursor:pointer;font-weight:600;font-size:17px;padding:14px 0}details.tech>summary span{display:block;font-weight:400;font-size:14px;color:var(--muted)}details.tech[open]{padding-bottom:16px}details.tech h3{margin-top:20px}details.tech p,details.tech li,details.tech table{font-size:14.5px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;margin:12px 0 18px;padding:0;list-style:none}.cards li{margin:0;max-width:none}.cards a{display:block;height:100%;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;color:var(--fg);text-decoration:none}.cards a:hover{border-color:var(--accent)}.cards b{display:block}.cards span{color:var(--muted);font-size:14.5px}
+.next{margin-top:28px}
+@media (max-width:640px){main{padding:18px 14px 48px}h1{font-size:25px}.lead{font-size:16.5px}.short{padding:14px 16px}input[type=range]{min-height:30px}input[type=checkbox],input[type=radio]{min-width:22px;min-height:24px}}
+/* this page */
+
+</style>
+</head>
+<body>
+<main>
+<h1>Starting up</h1>
+<p class="lead">The first time you start Zenith, a loading screen gets your graphics card ready. Later starts are much shorter.</p>
+<p class="ver">Describes Zenith 0.3.4.</p>
+
+<div class="short"><h2>In short</h2><ul>
+<li>The first start is the slow one. Let it finish if you can.</li>
+<li><strong>Skip</strong> gets you in sooner, but you may see short freezes while you play.</li>
+<li>The long screen can come back after an update, a change of renderer, or a skipped start.</li>
+<li>If Zenith won't start or draws wrongly on Windows, try the Vulkan renderer.</li>
+</ul></div>
+
+<h2>What you see in the game</h2>
+<p>A loading screen with a progress bar, the time passed, an estimate of the time left, and two buttons. The text changes as it goes: loading Zenith, preparing the display, compiling shaders, building pipelines, preparing the renderer.</p>
+<ul>
+<li><strong>Shaders</strong> are small programs that tell your graphics card how to draw things. They have to be prepared for your card before they can be used. "Pipelines" are the finished, ready-to-run form.</li>
+<li>Zenith runs this at low priority, so you can use other programs while you wait.</li>
+<li><strong>Skip</strong> first warns you about stutters and offers <strong>Wait</strong> or <strong>Skip</strong>. Press <kbd>Esc</kbd> to keep waiting.</li>
+<li><strong>Cancel</strong> closes Zenith.</li>
+</ul>
+
+<figure class="fig">
+<svg class="wide" viewBox="0 0 700 170" role="img" aria-label="A first start spends a long time preparing graphics; a later start is short">
+<text x="0" y="22">First start (example)</text>
+<rect x="0" y="32" width="70" height="30" rx="4" fill="var(--code)"/><text x="10" y="52">open</text>
+<rect x="74" y="32" width="540" height="30" rx="4" fill="var(--tint)" stroke="var(--accent)"/><text x="230" y="52">preparing graphics: the long part</text>
+<rect x="618" y="32" width="80" height="30" rx="4" fill="var(--code)"/><text x="638" y="52">menu</text>
+<text x="0" y="104">Later start (example)</text>
+<rect x="0" y="114" width="70" height="30" rx="4" fill="var(--code)"/><text x="10" y="134">open</text>
+<rect x="74" y="114" width="46" height="30" rx="4" fill="var(--tint)" stroke="var(--accent)"/>
+<rect x="124" y="114" width="80" height="30" rx="4" fill="var(--code)"/><text x="144" y="134">menu</text>
+<text class="mut" x="220" y="134">most of the work is already saved</text>
+</svg>
+<figcaption>The lengths are only an example. How long it takes depends on your computer, graphics card and renderer.</figcaption>
+</figure>
+
+<h2>How it works</h2>
+<ol>
+<li>Preparing a shader in the middle of play freezes the picture for a moment. So Zenith prepares them all before the menu opens.</li>
+<li>The results are saved on your PC. That is why the next start is quick.</li>
+<li>If you skip, the menu opens on a dark background and the work carries on behind it. A line at the bottom shows how far it is.</li>
+<li>Starting or joining a game pauses that background work. Anything still missing is prepared when you first see it, and the next start finishes the rest.</li>
+</ol>
+
+<h3>When the long screen comes back</h3>
+<ul>
+<li><strong>After every update</strong> of Zenith. Everything is prepared again, and Zenith restarts itself once first.<template data-launcher> The same happens when you change versions in the launcher.</template></li>
+<li><strong>After an add-on's update,</strong> if it changes how things are drawn. Only the changed parts are redone.</li>
+<li><strong>After you switch renderer</strong> (Direct3D 12 or Vulkan), once.</li>
+<li><strong>After you skipped or cancelled</strong> it last time.</li>
+</ul>
+
+<h2>Settings you can change</h2>
+<div class="tablewrap"><table>
+<tr><th>Setting</th><th>Where</th><th>What it does</th></tr>
+<tr><td><strong>Renderer</strong></td><td><span>Settings &gt; Graphics &gt; System &amp; cache &gt; More</span> (Windows only)</td><td>Which system draws the game: Direct3D 12 (the default) or Vulkan. Takes effect after a restart.</td></tr>
+<tr><td><strong>Render on a separate thread</strong></td><td><span>Settings &gt; Graphics &gt; System &amp; cache &gt; More</span></td><td>Draws on a second processor core. On by default. Takes effect after a restart.</td></tr>
+</table></div>
+
+<h2>If something looks wrong</h2>
+<div class="tablewrap"><table>
+<tr><th>What you see</th><th>Why, and what to do</th></tr>
+<tr><td>Black screen, crash at start, or broken graphics (Windows)</td><td>Try Vulkan. Change <strong>Renderer</strong> if you can reach the menu. If not, start once with <code>Zenith.exe --rendering-driver vulkan</code> from a terminal in Zenith's folder.</td></tr>
+<tr><td>Crash, flicker, or Zenith hangs when you quit</td><td>Turn off <strong>Render on a separate thread</strong> and restart.</td></tr>
+<tr><td>Short freezes the first time new things appear</td><td>The preparing was skipped. Close Zenith, start it again and let the screen finish.</td></tr>
+<tr><td>The long screen appears at every start</td><td>It has not finished yet. Let it run to the end once.</td></tr>
+<tr><td>Flat ground, missing icons or no sound</td><td>Zenith can't find Factorio. Set the folder in <strong>Settings &gt; Factorio install</strong>, then restart Zenith.</td></tr>
+</table></div>
+<p data-web>Still stuck? <strong>Report a bug</strong> in the main menu packs the recent logs into a zip and opens the report form. Passwords, your user name and folders, your computer's name and public internet addresses are taken out of the copies; players' names stay.</p>
+<template data-launcher><p>Still stuck? Use the launcher's <span data-go="report">Report a bug</span> page.</p></template>
+
+<details class="tech"><summary>Technical details<span>Boot screen, shader caches, engine and switches, for people working on Zenith</span></summary>
+<h3>Order of a start</h3>
+<ol>
+<li><code>client/scenes/boot.tscn</code> with <code>client/scripts/menu/boot.gd</code> runs <code>shader_refresh.gd</code> before any 3D shader loads.</li>
+<li><code>main.tscn</code> loads on worker threads, then the window settings apply.</li>
+<li><code>client/scripts/world/shader_warmup.gd</code> draws every shader once, hidden. <code>render_warm.gd</code> does the pipelines first needed on a click, hover or setting change.</li>
+<li><code>mark_warmed()</code> records <code>warmed=1</code> (not after a Skip), and the menu opens. After a Skip, <code>menu_warmup.gd</code> finishes behind a dark fill, 5 ms a frame.</li>
+</ol>
+<p>Headless runs and <code>--boot-screen=off</code> go straight to the main scene.</p>
+<h3>When the warm-up runs</h3>
+<p><code>needs_compile()</code> is true when the build stamp differs, <code>warmed</code> is not 1, the rendering driver differs from the recorded one, more shader versions are wanted than last time, the shader cache folder is missing, or with <code>--shader-refresh=force</code>.</p>
+<h3>When caches are deleted</h3>
+<p>Godot keys its cache on shader content, so a changed shader needs only itself recompiled. <code>restart_if_new_build()</code> deletes <code>user://shader_cache</code> and <code>user://vulkan</code> (and <code>user://d3d12</code> if present) and starts the game again only for a new engine (also when the size or date of the program file changed, so after every update), for new shaders with caches over 600 MB (<code>CACHE_CAP_BYTES</code>), or with <code>--shader-refresh=force</code>. Direct3D 12 pipeline caches belong to Windows and are not touched.</p>
+<h3>Engine and shader versions</h3>
+<ul>
+<li>Every download runs on Godot 4.8. The Windows one uses Zenith's own engine build (<code>tools/godot/build_template.ps1</code>, patches in <code>tools/godot-patches/4.8/</code>).</li>
+<li>Patch <code>0004</code> plus <code>rendering/shader_compiler/disabled_scene_variants=15</code> in <code>client/project.godot</code> leaves out LightmapGI, VoxelGI, GI-bake and SDFGI shader versions; VR versions are compiled only with <code>--xr-mode on</code>. <code>--shader-variants=all</code> brings every version back from the next start.</li>
+<li>Creating pipelines, more than compiling shaders, is most of a cold warm-up.</li>
+</ul>
+<h3>Switches worth knowing</h3>
+<div class="tablewrap"><table>
+<tr><th>Switch</th><th>Default</th><th>Effect</th></tr>
+<tr><td><code>--boot-screen=off</code></td><td>on</td><td>No boot screen</td></tr>
+<tr><td><code>--boot-skip=off</code></td><td>button shown</td><td>Hides Skip</td></tr>
+<tr><td><code>--skip-menu=live</code></td><td><code>dark</code></td><td>Live backdrop at once after Skip; shaders then compile on the main thread</td></tr>
+<tr><td><code>--warm-ahead=off</code></td><td>on</td><td>Shaders one or two at a time instead of all requested at once</td></tr>
+<tr><td><code>--warm-shaders=loaded|all|cold|off</code></td><td><code>loaded</code></td><td>Which shaders the warm-up touches</td></tr>
+<tr><td><code>--shader-refresh=force|off|clean</code></td><td>as above</td><td>Force a wipe, skip the check, or the older wipe on any new stamp</td></tr>
+<tr><td><code>--rendering-driver d3d12|vulkan</code></td><td><code>d3d12</code> on Windows</td><td>Renderer for one start (before the <code>--</code>)</td></tr>
+</table></div>
+<p>All switches are in <code>docs/SWITCHES.md</code>.</p>
+</details>
+
+<p class="next"><strong>Read next:</strong> <a href="play.html">Set up and play</a> · <a href="rendering.html">Frame rate and smoothness</a> · <a href="settings.html">Settings</a></p>
+</main>
+<script>
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]'),f=a&&a.getAttribute('href');if(!f||parent===window||!/^[a-z0-9-]+\.html$/.test(f))return;e.preventDefault();parent.postMessage({zenithDoc:f},'*')});
+</script>
+</body>
+</html>

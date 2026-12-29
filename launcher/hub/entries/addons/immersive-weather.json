@@ -1,0 +1,30 @@
+{
+  "id": "immersive-weather",
+  "kind": "addon",
+  "name": "Immersive Weather",
+  "author": "Zenith",
+  "team": true,
+  "summary": "Rain, storms, wind and lightning over Nauvis.",
+  "description": "Weather for Nauvis that changes by itself, from open skies to severe thunderstorms.\n\n- Rain with splashes, wet ground, puddles and ripples\n- Thunderstorms with 3D lightning, and thunder that arrives when it should\n- Wind you can hear, stronger as a storm builds\n- A control panel (Alt+F9) to look at the weather or choose it\n\nLightning does no damage; nothing here changes the game. Its wind, rain and thunder recordings are by Helton Yan (Weather Elements, CC BY 4.0).",
+  "licence": "GPL-3.0, sounds CC BY 4.0",
+  "homepage": "https://github.com/Zenith-3D-Team/Zenith-Immersive-Weather",
+  "source": "https://github.com/Zenith-3D-Team/Zenith-Immersive-Weather",
+  "tags": [
+    "weather",
+    "sound",
+    "effects"
+  ],
+  "pictures": [],
+  "versions": [
+    {
+      "version": "0.3.6",
+      "url": "https://github.com/Zenith-3D-Team/Zenith-Immersive-Weather/releases/download/v0.3.6/immersive-weather_0.3.6.zip",
+      "sha256": "0ff382fd5c8d9be283c8dec56311a8be7cc1e00238ead1eb1fcb067b6f4e2df8",
+      "size": 2951603,
+      "released": "2026-12-19",
+      "zenith_min": "0.3.3",
+      "api": 1.98,
+      "changes": "Sounds, puddles and lightning now run in Zenith's C++ library; a puddle's splash plays once each time you enter it. Needs Zenith 0.3.3 or newer."
+    }
+  ]
+}

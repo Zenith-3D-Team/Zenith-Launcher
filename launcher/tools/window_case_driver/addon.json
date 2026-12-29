@@ -1,0 +1,9 @@
+{
+	"id": "window-case-driver",
+	"name": "Window case driver",
+	"version": "1.0.0",
+	"api": 1.9,
+	"entry": "main.gd",
+	"author": "Zenith's tests",
+	"description": "Only for launcher/tools/window_case.py: presses what a player would press."
+}

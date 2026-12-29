@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alt-mode</title>
+<meta name="zenith-doc" content="group=Playing; order=204; summary=The recipe, filter and contents icons over your factory.">
+<style>
+/* shared by every page: keep the same in all of them */
+:root{--bg:#f1f3f6;--panel:#ffffff;--fg:#161a1f;--muted:#556071;--line:#dfe3e9;--accent:#2160e0;--accent2:#c2410c;--ok:#0b7a4b;--warn:#b45309;--code:#e8ecf2;--tint:#e7eefc;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1014;--panel:#161a20;--fg:#e6e9ed;--muted:#a3acb9;--line:#2a3039;--accent:#7aa5ff;--accent2:#f5a35c;--ok:#4cc38a;--warn:#f5b83d;--code:#232931;--tint:#1b2944;color-scheme:dark}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,"Segoe UI",Roboto,sans-serif}
+main{max-width:900px;margin:0 auto;padding:28px 24px 64px}
+h1{font-size:30px;line-height:1.2;margin:0 0 8px}h2{font-size:21px;line-height:1.3;margin:36px 0 10px}h3{font-size:16.5px;margin:22px 0 6px}
+p,li{max-width:70ch}p{margin:0 0 12px}ul,ol{padding-left:22px;margin:0 0 14px}li{margin:0 0 6px}a{color:var(--accent)}
+.lead{color:var(--muted);font-size:18px;line-height:1.5;margin-bottom:10px}
+.ver{font-size:13.5px;color:var(--muted);margin:0 0 20px}
+.short{background:var(--tint);border-radius:10px;padding:16px 20px;margin:0 0 8px}.short h2{font-size:16px;margin:0 0 8px}.short ul{margin:0}.short li:last-child{margin:0}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font:13.5px ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+kbd{background:var(--code);border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:1px 7px;font:600 13.5px system-ui,"Segoe UI",sans-serif;white-space:nowrap}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{border-bottom:1px solid var(--line);padding:9px 12px 9px 0;text-align:left;vertical-align:top}th{color:var(--muted);font-weight:600;font-size:13.5px}td:first-child{min-width:130px}.tablewrap{overflow-x:auto;margin:0 0 14px}
+.fig{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;margin:14px 0;overflow-x:auto}.fig figcaption{color:var(--muted);font-size:14px;margin-top:8px;max-width:75ch}
+.fig svg,.fig canvas{max-width:100%;height:auto;display:block}.fig svg.wide{min-width:680px;max-width:none;width:100%}.fig svg text{fill:var(--fg);font-size:14px}.fig svg text.mut,.fig svg text.m{fill:var(--muted)}
+.box rect,rect.box{fill:var(--panel);stroke:var(--line);stroke-width:1.5}.ln,path.a{stroke:var(--muted);stroke-width:2;fill:none}
+.controls{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:10px 0}button,select{background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:7px;padding:6px 12px;font:inherit;font-size:15px;min-height:36px;cursor:pointer}button:hover,select:hover{border-color:var(--accent)}:focus-visible{outline:2px solid var(--accent);outline-offset:2px}select,.controls label{max-width:100%}
+.callout{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin:12px 0}
+.tag{display:inline-block;font-size:12.5px;padding:1px 8px;border-radius:10px;border:1px solid var(--line);color:var(--muted)}.soon{display:inline-block;font-size:12.5px;font-weight:600;padding:1px 8px;border-radius:10px;background:var(--tint);color:var(--accent);white-space:nowrap}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:14px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.chip{flex:1 1 120px;min-height:48px;background:var(--panel);color:var(--fg);border:1.5px solid var(--line);border-radius:8px;padding:6px 8px;text-align:center;font:inherit;font-size:14px;cursor:pointer}.chip small{display:block;color:var(--muted);font-size:12.5px}.chip.on{border-color:var(--accent);background:var(--tint)}.chip.done{border-color:var(--ok)}
+details.tech{border:1px solid var(--line);border-radius:10px;background:var(--panel);margin:40px 0 0;padding:0 20px}details.tech>summary{cursor:pointer;font-weight:600;font-size:17px;padding:14px 0}details.tech>summary span{display:block;font-weight:400;font-size:14px;color:var(--muted)}details.tech[open]{padding-bottom:16px}details.tech h3{margin-top:20px}details.tech p,details.tech li,details.tech table{font-size:14.5px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;margin:12px 0 18px;padding:0;list-style:none}.cards li{margin:0;max-width:none}.cards a{display:block;height:100%;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;color:var(--fg);text-decoration:none}.cards a:hover{border-color:var(--accent)}.cards b{display:block}.cards span{color:var(--muted);font-size:14.5px}
+.next{margin-top:28px}
+@media (max-width:640px){main{padding:18px 14px 48px}h1{font-size:25px}.lead{font-size:16.5px}.short{padding:14px 16px}input[type=range]{min-height:30px}input[type=checkbox],input[type=radio]{min-width:22px;min-height:24px}}
+/* this page */
+.controls label{display:inline-flex;gap:6px;align-items:center;margin-right:8px}#say{font-size:15px;min-height:26px}
+</style>
+</head>
+<body>
+<main>
+<h1>Alt-mode</h1>
+<p class="lead">Press <kbd>Alt</kbd> and Zenith shows Factorio's icons over your factory: what each machine makes, what each chest holds and what is in each pipe.</p>
+<p class="ver">Describes Zenith 0.3.4.</p>
+
+<div class="short"><h2>In short</h2><ul>
+<li><kbd>Alt</kbd> turns it on and off. Zenith remembers your choice.</li>
+<li>Recipe and filter icons appear with the building. Chest and module icons can take a moment.</li>
+<li>Inserter, pump and machine arrows have their own switches.</li>
+</ul></div>
+
+<h2>What you see in the game</h2>
+<div class="tablewrap"><table>
+<tr><th>Over</th><th>You see</th></tr>
+<tr><td>Assemblers, furnaces, drills</td><td>The recipe and modules. A drill shows its filter, if you set one.</td></tr>
+<tr><td>Inserters, loaders, splitters</td><td>Filters and splitter priorities.</td></tr>
+<tr><td>Chests</td><td>Up to four of the things they hold most of, without counts. Logistic chests show their requests.</td></tr>
+<tr><td>Labs, turrets, cargo wagons</td><td>Science packs, ammunition, the four most plentiful kinds of cargo.</td></tr>
+<tr><td>Pipes, pumps, tanks</td><td>The fluid. Long pipe runs show it on one tile in five.</td></tr>
+<tr><td>Flying robots</td><td>What they are carrying.</td></tr>
+<tr><td>Inserters, pumps, machines</td><td>Arrows for where items and fluids go in and out.</td></tr>
+<tr><td>Train stops</td><td>Their names.</td></tr>
+<tr><td>Things above normal quality</td><td>Their quality mark.</td></tr>
+<tr><td>Combinators</td><td>Arrows for their direction and, if switched on, their signals.</td></tr>
+<tr><td>Display panels</td><td>Their message, if the panel is set to always show it in Alt-mode.</td></tr>
+</table></div>
+<p>Icons lie flat on the screen over the 3D world. They grow and shrink as you zoom, and vanish when they would be too small to read. Where two overlap, the nearer one is in front. Beacons show their modules only while you point at them.</p>
+
+<h2>How it works</h2>
+<ol>
+<li>Zenith's mod in Factorio sends each building's recipe and filters along with the building.</li>
+<li>Factorio does not announce when a chest's contents change. So the mod looks through nearby chests and machines in turns, only while Alt-mode is on.</li>
+<li>Only what the camera can see is drawn, and only the parts of the map that changed are redone.</li>
+</ol>
+
+<h3 data-web>Try it: choose what is shown</h3>
+<template data-launcher><h3>Which icon is where</h3></template>
+<figure class="fig">
+<svg id="fac" class="wide" viewBox="0 0 700 250" role="img" aria-label="A small factory with example Alt-mode icons">
+<g fill="var(--panel)" stroke="var(--line)" stroke-width="1.5"><rect x="50" y="40" width="90" height="90" rx="6"/><rect x="250" y="40" width="90" height="90" rx="6"/><rect x="470" y="140" width="70" height="70" rx="6"/><rect x="180" y="150" width="30" height="30" rx="4"/></g>
+<rect x="570" y="70" width="110" height="14" rx="7" fill="var(--line)"/>
+<text x="50" y="30">assembler</text><text x="250" y="30">assembler</text><text x="470" y="232">chest</text><text x="158" y="204">inserter</text><text x="600" y="60">pipe</text>
+<g id="L-recipe"><circle cx="95" cy="80" r="17" fill="var(--panel)" stroke="var(--accent)" stroke-width="3"/><text x="95" y="85" text-anchor="middle">gear</text><circle cx="295" cy="80" r="17" fill="var(--panel)" stroke="var(--accent)" stroke-width="3"/><text x="295" y="85" text-anchor="middle">wire</text><circle cx="195" cy="165" r="13" fill="var(--panel)" stroke="var(--accent)" stroke-width="3"/><text x="195" y="170" text-anchor="middle">Fe</text></g>
+<g id="L-mod" fill="var(--ok)"><rect x="70" y="108" width="14" height="14"/><rect x="90" y="108" width="14" height="14"/></g>
+<g id="L-chest" fill="var(--panel)" stroke="var(--accent2)" stroke-width="3"><circle cx="490" cy="160" r="11"/><circle cx="520" cy="160" r="11"/><circle cx="490" cy="190" r="11"/></g>
+<g id="L-fluid"><circle cx="625" cy="77" r="15" fill="var(--panel)" stroke="var(--warn)" stroke-width="3"/><text x="625" y="82" text-anchor="middle">oil</text></g>
+<g id="L-arrows" stroke="var(--fg)" stroke-width="2" fill="none"><path d="M150 165h24M167 159l7 6l-7 6M216 165h24M233 159l7 6l-7 6"/></g>
+</svg>
+<div class="controls" id="lay" data-web>
+<label><input type="checkbox" data-l="recipe" checked> recipes and filters</label>
+<label><input type="checkbox" data-l="mod" checked> modules</label>
+<label><input type="checkbox" data-l="chest" checked> chest contents</label>
+<label><input type="checkbox" data-l="fluid" checked> fluids</label>
+<label><input type="checkbox" data-l="arrows"> inserter arrows</label>
+</div>
+<figcaption>Made-up icons to show which is which. The game uses Factorio's own pictures. Only the arrows have their own setting.</figcaption></figure>
+
+<h2>Settings you can change</h2>
+<div class="tablewrap"><table>
+<tr><th>Setting</th><th>Where</th><th>What it does</th></tr>
+<tr><td><strong>Alt-mode</strong></td><td>Settings &gt; Interface</td><td>The same as pressing <kbd>Alt</kbd>. Off to begin with.</td></tr>
+<tr><td><strong>Show inserter arrows in "Alt-mode"</strong></td><td>Settings &gt; Interface</td><td>Where each inserter picks up and drops. Off by default.</td></tr>
+<tr><td><strong>Show pump arrows in "Alt-mode"</strong></td><td>Settings &gt; Interface</td><td>Which way each pump moves fluid. On by default.</td></tr>
+<tr><td><strong>Show machine arrows in "Alt-mode"</strong></td><td>Settings &gt; Interface</td><td>Where machines take and give fluid. On by default.</td></tr>
+<tr><td><strong>Show combinator settings in "Alt-mode"</strong></td><td>Settings &gt; Interface</td><td>What constant combinators are set to send. Off by default.</td></tr>
+<tr><td><strong>Show fluid pipeline visualization</strong></td><td>Settings &gt; Interface</td><td>With a pipe, pump or tank in your hand in Alt-mode, shows all pipelines in view.</td></tr>
+</table></div>
+
+<h2>If something looks wrong</h2>
+<div class="tablewrap"><table>
+<tr><th>What you see</th><th>Why, and what to do</th></tr>
+<tr><td>No icons at all</td><td>Press <kbd>Alt</kbd>. If you zoomed far out, zoom back in.</td></tr>
+<tr><td>A chest's icon is late</td><td>The mod takes chests in turns. It catches up in a moment.</td></tr>
+<tr><td><kbd>Alt</kbd> opened something else instead</td><td><kbd>Alt</kbd>+click opens Factoriopedia, and then Alt-mode does not switch. Tap <kbd>Alt</kbd> by itself.</td></tr>
+<tr><td>You used <kbd>Alt</kbd> with another key or the wheel</td><td>Alt-mode stays as it was.</td></tr>
+<tr><td>No arrows</td><td>Inserter arrows are off to begin with: tick <strong>Show inserter arrows in "Alt-mode"</strong> in <strong>Settings &gt; Interface</strong>. On a server you joined, its copy of Zenith's mod may be too old.</td></tr>
+</table></div>
+
+<details class="tech"><summary>Technical details<span>Messages, classes, switches and files, for people working on Zenith</span></summary>
+<h3>Where each icon comes from</h3>
+<ul>
+<li>Recipes and filters ride on the entity record (<code>extra.ai</code>) and change with <code>aiu</code>. Furnaces and wired machines send no event, so the mod watches them.</li>
+<li>Chest contents (<code>ac</code>) and machine rows (<code>am</code>) are read in rounds while the client sends <code>altc</code>.</li>
+<li>Fluids come from <code>fl</code>, carried robot items from <code>rc</code>, splitter priorities from <code>spr</code>.</li>
+<li>Icon spots and arrow positions come from <code>eprops</code>, sent in parts because with Space Age it is larger than one datagram (<code>parts_join.gd</code>).</li>
+</ul>
+<h3>Drawing</h3>
+<ul>
+<li>Caches are kept per 32x32-tile chunk; only a changed chunk is rebuilt.</li>
+<li><code>AltIconsNative</code> (C++) sorts and packs the icons; the graphics card draws them.</li>
+<li>A machine's icon is 1.2 tiles across (<code>ICON_TILES</code>); size on screen is clamped to 4 to 40 pixels and hidden under 3.</li>
+</ul>
+<h3>Switches worth knowing</h3>
+<div class="tablewrap"><table>
+<tr><th>Switch</th><th>Effect</th></tr>
+<tr><td><code>--alt-incremental=off</code></td><td>Any change rebuilds the whole map's icons.</td></tr>
+<tr><td><code>--alt-icons=cpu</code></td><td>Draw without the graphics-card path.</td></tr>
+<tr><td><code>--alt-icons-later=off</code></td><td>Read new icons on the main thread.</td></tr>
+<tr><td><code>--alt-robot-items=off</code></td><td>No icons on robots.</td></tr>
+<tr><td><code>--loco-fuel-icons=on</code></td><td>Show locomotives' fuel too.</td></tr>
+</table></div>
+<p>All switches are in <code>docs/SWITCHES.md</code>; the messages are in <code>docs/PROTOCOL.md</code>.</p>
+<h3>Files</h3>
+<ul>
+<li><code>client/scripts/ui/factorio/alt_overlay.gd</code>, <code>client/scripts/world/alt_arrows.gd</code></li>
+<li><code>client/native/belt_sim/src/alt_icons_native.cpp</code>, <code>client/shaders/alt_icons.gdshader</code></li>
+<li><code>mod/factorio-3d-bridge/scripts/alt_mode.lua</code></li>
+</ul>
+</details>
+
+<p class="next"><strong>Read next:</strong> <a href="ui.html">Windows and hotkeys</a> · <a href="inserters.html">Inserters</a> · <a href="fluids-power.html">Fluids and power</a></p>
+</main>
+<script>
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]'),f=a&&a.getAttribute('href');if(!f||parent===window||!/^[a-z0-9-]+\.html$/.test(f))return;e.preventDefault();parent.postMessage({zenithDoc:f},'*')});
+</script>
+<script>
+(function(){
+var inputs=document.querySelectorAll('#lay input');
+function apply(){for(var i=0;i<inputs.length;i++){var g=document.getElementById('L-'+inputs[i].getAttribute('data-l'));if(g)g.style.display=inputs[i].checked?'':'none'}}
+for(var i=0;i<inputs.length;i++)inputs[i].onchange=apply;apply();
+})();
+</script>
+</body>
+</html>

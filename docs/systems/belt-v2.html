@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Belts</title>
+<meta name="zenith-doc" content="group=The factory; order=401; summary=How Zenith moves items on belts, and what to do if they look wrong.">
+<style>
+/* shared by every page: keep the same in all of them */
+:root{--bg:#f1f3f6;--panel:#ffffff;--fg:#161a1f;--muted:#556071;--line:#dfe3e9;--accent:#2160e0;--accent2:#c2410c;--ok:#0b7a4b;--warn:#b45309;--code:#e8ecf2;--tint:#e7eefc;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1014;--panel:#161a20;--fg:#e6e9ed;--muted:#a3acb9;--line:#2a3039;--accent:#7aa5ff;--accent2:#f5a35c;--ok:#4cc38a;--warn:#f5b83d;--code:#232931;--tint:#1b2944;color-scheme:dark}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,"Segoe UI",Roboto,sans-serif}
+main{max-width:900px;margin:0 auto;padding:28px 24px 64px}
+h1{font-size:30px;line-height:1.2;margin:0 0 8px}h2{font-size:21px;line-height:1.3;margin:36px 0 10px}h3{font-size:16.5px;margin:22px 0 6px}
+p,li{max-width:70ch}p{margin:0 0 12px}ul,ol{padding-left:22px;margin:0 0 14px}li{margin:0 0 6px}a{color:var(--accent)}
+.lead{color:var(--muted);font-size:18px;line-height:1.5;margin-bottom:10px}
+.ver{font-size:13.5px;color:var(--muted);margin:0 0 20px}
+.short{background:var(--tint);border-radius:10px;padding:16px 20px;margin:0 0 8px}.short h2{font-size:16px;margin:0 0 8px}.short ul{margin:0}.short li:last-child{margin:0}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font:13.5px ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+kbd{background:var(--code);border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:1px 7px;font:600 13.5px system-ui,"Segoe UI",sans-serif;white-space:nowrap}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{border-bottom:1px solid var(--line);padding:9px 12px 9px 0;text-align:left;vertical-align:top}th{color:var(--muted);font-weight:600;font-size:13.5px}td:first-child{min-width:130px}.tablewrap{overflow-x:auto;margin:0 0 14px}
+.fig{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;margin:14px 0;overflow-x:auto}.fig figcaption{color:var(--muted);font-size:14px;margin-top:8px;max-width:75ch}
+.fig svg,.fig canvas{max-width:100%;height:auto;display:block}.fig svg.wide{min-width:680px;max-width:none;width:100%}.fig svg text{fill:var(--fg);font-size:14px}.fig svg text.mut,.fig svg text.m{fill:var(--muted)}
+.box rect,rect.box{fill:var(--panel);stroke:var(--line);stroke-width:1.5}.ln,path.a{stroke:var(--muted);stroke-width:2;fill:none}
+.controls{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:10px 0}button,select{background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:7px;padding:6px 12px;font:inherit;font-size:15px;min-height:36px;cursor:pointer}button:hover,select:hover{border-color:var(--accent)}:focus-visible{outline:2px solid var(--accent);outline-offset:2px}select,.controls label{max-width:100%}
+.callout{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin:12px 0}
+.tag{display:inline-block;font-size:12.5px;padding:1px 8px;border-radius:10px;border:1px solid var(--line);color:var(--muted)}.soon{display:inline-block;font-size:12.5px;font-weight:600;padding:1px 8px;border-radius:10px;background:var(--tint);color:var(--accent);white-space:nowrap}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:14px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.chip{flex:1 1 120px;min-height:48px;background:var(--panel);color:var(--fg);border:1.5px solid var(--line);border-radius:8px;padding:6px 8px;text-align:center;font:inherit;font-size:14px;cursor:pointer}.chip small{display:block;color:var(--muted);font-size:12.5px}.chip.on{border-color:var(--accent);background:var(--tint)}.chip.done{border-color:var(--ok)}
+details.tech{border:1px solid var(--line);border-radius:10px;background:var(--panel);margin:40px 0 0;padding:0 20px}details.tech>summary{cursor:pointer;font-weight:600;font-size:17px;padding:14px 0}details.tech>summary span{display:block;font-weight:400;font-size:14px;color:var(--muted)}details.tech[open]{padding-bottom:16px}details.tech h3{margin-top:20px}details.tech p,details.tech li,details.tech table{font-size:14.5px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;margin:12px 0 18px;padding:0;list-style:none}.cards li{margin:0;max-width:none}.cards a{display:block;height:100%;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;color:var(--fg);text-decoration:none}.cards a:hover{border-color:var(--accent)}.cards b{display:block}.cards span{color:var(--muted);font-size:14.5px}
+.next{margin-top:28px}
+@media (max-width:640px){main{padding:18px 14px 48px}h1{font-size:25px}.lead{font-size:16.5px}.short{padding:14px 16px}input[type=range]{min-height:30px}input[type=checkbox],input[type=radio]{min-width:22px;min-height:24px}}
+/* this page */
+.fig svg.wide text{font-size:14px}
+#readout{min-height:52px;font-size:15px}
+</style>
+</head>
+<body>
+<main>
+<h1>Belts</h1>
+<p class="lead">Zenith runs Factorio's belt rules itself, so items keep moving between the game's reports. Factorio still decides what really happens.</p>
+<p class="ver">Describes Zenith 0.3.4.</p>
+
+<div class="short"><h2>In short</h2><ul>
+<li>Your factory runs in Factorio. Zenith draws it, and corrects itself when the game says something different.</li>
+<li><strong>Belt v2</strong> is the belt engine (the part that moves the items) you get by default. It is not finished yet.</li>
+<li>Gaps that Factorio does not have close much sooner, so far fewer are open at once.</li>
+<li>Items still take small steps back, more often than in 0.3.3.</li>
+<li>Splitters, side-loading, underground belts and loaders all work with it.</li>
+<li>If belts look wrong, start <strong>Zenith (belt v1)</strong>, the launch file beside the program, and please report it.</li>
+</ul></div>
+
+<h2>What you see in the game</h2>
+<ul>
+<li><strong>Movement:</strong> items move on every frame, though the game reports on them far less often. Now and then one steps back a little.</li>
+<li><strong>Splitters</strong> follow their input and output priorities and filters. Lane splitters work too.</li>
+<li>A splitter's filter can ask for a quality. You set it in the splitter's window.</li>
+<li><strong>Side-loading</strong> puts items on one lane, as in Factorio.</li>
+<li><strong>Underground belts, linked belts and loaders</strong> carry items through.</li>
+<li><strong>Stopped belts</strong> (by a circuit, for example) stand still, and items still spoil.</li>
+<li><strong>Inserters and you</strong> put items on and take them off, and mining drills drop theirs.</li>
+</ul>
+<p>Far from you, items stop moving and become flat icons. See <a href="belt-draw.html">Belt items near and far</a>.</p>
+
+<h2>How it works</h2>
+<ol>
+<li>Zenith's mod in Factorio tells Zenith which belts are around you and what is on them.</li>
+<li>Zenith joins belts that run straight into one another into one <strong>line</strong>: straights, curves and underground belts. A splitter ends a line.</li>
+<li>Zenith moves each line itself, at the same speeds and with the same spacing between items as Factorio.</li>
+<li>Items on a line that move together are handled as one <strong>block</strong>. A full belt then costs about as little as a single item.</li>
+<li>The mod keeps looking at the real belts. Where a lane (one side of a belt) differs from Zenith's copy, Zenith asks for it again.</li>
+</ol>
+
+<figure class="fig">
+<svg class="wide" viewBox="0 0 700 150" role="img" aria-label="Belts, a curve and an underground belt form one line that ends at a splitter; each output of the splitter starts a new line">
+<path d="M20 40H180Q220 40 220 80Q220 110 260 110H300" fill="none" stroke="var(--line)" stroke-width="22"/>
+<path d="M300 110H370" fill="none" stroke="var(--muted)" stroke-width="3" stroke-dasharray="6 6"/>
+<path d="M370 110H470" fill="none" stroke="var(--line)" stroke-width="22"/>
+<path d="M20 40H180Q220 40 220 80Q220 110 260 110H470" fill="none" stroke="var(--accent)" stroke-width="3" stroke-dasharray="1 14" stroke-linecap="round"/>
+<rect x="470" y="70" width="34" height="62" rx="4" fill="var(--panel)" stroke="var(--fg)" stroke-width="1.5"/>
+<path d="M504 90H680M504 118H680" fill="none" stroke="var(--line)" stroke-width="20"/>
+<text x="30" y="20">one line: belts and a curve ...</text>
+<text x="335" y="142" text-anchor="middle">... underground ...</text>
+<text x="487" y="60" text-anchor="middle">splitter</text>
+<text x="600" y="72" text-anchor="middle">new lines</text>
+</svg>
+<figcaption>One line can be very long. It ends where something has to be decided, such as at a splitter.</figcaption></figure>
+
+<h3 data-web>Try it: one block or item by item</h3>
+<figure class="fig" data-web>
+<canvas id="cv" width="760" height="170" role="img" aria-label="The same belt moved as blocks, with the number of things to update"></canvas>
+<div class="controls">
+<button id="play">Pause</button><button id="stop">Block the end</button><button id="reset">Start again</button>
+</div>
+<div id="readout"></div>
+<figcaption>A simplified line. Each frame around a group shows one block. Block the end and watch: the items that pile up become a standing block, the rest keep moving.</figcaption></figure>
+<template data-launcher>
+<h3>One block or item by item</h3>
+<figure class="fig" data-demo="belt_blocks">
+<svg class="wide" viewBox="0 0 700 120" role="img" aria-label="A belt with one block of six moving items and one block of nine standing items at its blocked end">
+<path d="M10 50H690" fill="none" stroke="var(--line)" stroke-width="22"/>
+<g fill="var(--accent2)"><circle cx="170" cy="50" r="8"/><circle cx="196" cy="50" r="8"/><circle cx="222" cy="50" r="8"/><circle cx="248" cy="50" r="8"/><circle cx="274" cy="50" r="8"/><circle cx="300" cy="50" r="8"/><circle cx="456" cy="50" r="8"/><circle cx="482" cy="50" r="8"/><circle cx="508" cy="50" r="8"/><circle cx="534" cy="50" r="8"/><circle cx="560" cy="50" r="8"/><circle cx="586" cy="50" r="8"/><circle cx="612" cy="50" r="8"/><circle cx="638" cy="50" r="8"/><circle cx="664" cy="50" r="8"/></g>
+<g fill="none" stroke="var(--accent)" stroke-width="2"><rect x="156" y="30" width="158" height="40" rx="4"/><rect x="442" y="30" width="236" height="40" rx="4"/></g>
+<rect x="684" y="28" width="5" height="44" fill="var(--fg)"/>
+<text x="235" y="94" text-anchor="middle">one block, moving</text><text x="560" y="94" text-anchor="middle">one block, standing</text>
+</svg>
+<figcaption>A simplified belt. Each frame is one block. When the end is blocked, the items that pile up become a standing block and the rest keep moving. Zenith works out the place of each block, not of each item.</figcaption></figure>
+</template>
+
+<h2>Settings you can change</h2>
+<div class="tablewrap"><table>
+<tr><th>Setting</th><th>Where</th><th>What it does</th></tr>
+<tr><td><strong>Belt item distance</strong></td><td>Settings &gt; Graphics</td><td>How far from you items on belts move. <strong>Automatic belt distance</strong> sets it for you until you change it.</td></tr>
+<tr><td><strong>Step onto belts</strong></td><td>Settings &gt; Graphics</td><td>Your character is drawn on top of belts you walk over.</td></tr>
+</table></div>
+<p>The older engine has no setting in the menus. You pick it by starting <strong>Zenith (belt v1)</strong>. It applies only to that run.<template data-launcher> <strong>Open folder</strong> on the launcher's <span data-go="versions">Versions</span> page beside your version takes you to it. The launcher has no button that starts it.</template></p>
+
+<h2>If something looks wrong</h2>
+<div class="tablewrap"><table>
+<tr><th>What you see</th><th>Why, and what to do</th></tr>
+<tr><td>Items jump, vanish, or leave gaps that Factorio does not have</td><td>Belt v2 is not finished. Start <strong>Zenith (belt v1)</strong> to compare, then use <strong>Report a bug</strong> in the main menu or the Esc menu. Such a gap closes much sooner.</td></tr>
+<tr><td>Items on a belt step back a little</td><td>Belt v2 is not finished. Only the picture steps back; Factorio carries on as normal. These small steps happen more often than in 0.3.3.</td></tr>
+<tr><td>Items far away don't move</td><td>Normal. They are past the <strong>Belt item distance</strong>.</td></tr>
+</table></div>
+
+<details class="tech"><summary>Technical details<span>The Lines engine, its data, switches and files, for people working on Zenith</span></summary>
+<h3>Data from the bridge</h3>
+<ul>
+<li>Positions are integers in 1/256 tile. Items keep a gap of 64 (a quarter tile).</li>
+<li>Belt updates (<code>bs</code>, binary) carry lane meta, lane reads and drift checks. Each line starts from the game's items.</li>
+<li>Drill output: the bridge sends a schedule of puts (<code>/f3d-bs sched</code>, <code>sched_send</code>, <code>sched_noread</code>, all on), so steady drop belts need no polling.</li>
+<li>Edge flow (<code>edge_flow</code>, on): for lanes leaving the simulated square, short runs saying when the far end moved (<code>ef</code>).</li>
+<li>Certainty-scored check reads (<code>cert_reads</code>, on): spare budget goes to the belts Zenith is least sure of.</li>
+<li>Inserter and hand events arrive as <code>ie</code>, each with its tick.</li>
+<li>A splitter filter with a quality or comparison is sent exactly (hello <code>sf</code>), so the engine can predict it.</li>
+</ul>
+<h3>The engine (<code>BeltLinesNative</code>, C++)</h3>
+<ul>
+<li>A <code>Line</code> is made of <code>Piece</code>s (lane pieces that hand straight into one another) and holds <code>Block</code>s: items with one shared offset. A full line moving or standing updates one number; blocks split when motion differs and merge again.</li>
+<li>Line ends include a splitter input (<code>END_SPLIT</code>) and a side-load (<code>END_SIDE</code>). Where the game disagrees at a junction, a <code>Fate</code> (which output an item takes, or not before which tick) or a <code>Hold</code> is put in and replayed.</li>
+<li>Reads up to 32 ticks behind the engine are compared through a rewind window (<code>--belt-v2-window</code>).</li>
+<li>The engine runs on a worker thread (<code>--belt-v2-async</code>). The adapter makes a new engine for each surface.</li>
+<li>Built and removed belts are patched in place (<code>--belt-v2-patch=on</code>).</li>
+</ul>
+<h3>Drawing</h3>
+<p><code>BeltLinesDrawNative</code> writes item and block records only when something changes, and the vertex shader (<code>belt_lines_v2.gdshaderinc</code>) places every item from the global tables <code>f3d_v2_items</code>, <code>f3d_v2_blocks</code>, <code>f3d_v2_lines</code> and <code>f3d_v2_geo</code>. A published snapshot keeps the render path free of the simulation's locks.</p>
+<h3>Switches worth knowing</h3>
+<div class="tablewrap"><table>
+<tr><th>Switch</th><th>Default</th><th>Effect</th></tr>
+<tr><td><code>--belt-engine=v2|v1</code></td><td><code>v2</code></td><td>Read once at start. <code>v1</code> is the permanent fallback; its launch file also turns off the 0.3.3 bridge optimizations.</td></tr>
+<tr><td><code>--belt-v2-draw=gpu|cpu</code></td><td><code>gpu</code></td><td>Where item positions are worked out.</td></tr>
+<tr><td><code>--belt-v2-window=&lt;ticks&gt;</code></td><td>32</td><td>The rewind window.</td></tr>
+<tr><td><code>--belt-v2-ef-hold-obs=on|off</code></td><td><code>off</code></td><td>Waits for edge-flow data to be taken in before the next update is observed.</td></tr>
+<tr><td><code>--belt-verify-cert=off</code></td><td>on</td><td>Do not ask for certainty-scored reads.</td></tr>
+</table></div>
+<p>All switches are in <code>docs/SWITCHES.md</code>.</p>
+<h3>Files</h3>
+<ul>
+<li><code>client/native/belt_sim/src/lines_v2.cpp</code>, <code>lines_v2_wire.cpp</code>, <code>belt_lines_native.cpp</code>, <code>belt_lines_draw_gpu.cpp</code></li>
+<li><code>client/scripts/world/belt_v2_adapter.gd</code>, <code>belt_lines_draw.gd</code>, <code>belt_lines_v2_gpu.gd</code></li>
+<li><code>mod/factorio-3d-bridge/scripts/belt_sim.lua</code>, <code>belt_sim_sched.lua</code>, <code>belt_sim_edge.lua</code>, <code>belt_sim_cert.lua</code></li>
+<li>Tests: <code>client/tests/belt_lines_v2_test.gd</code>, <code>belt_v2_adapter_test.gd</code>, <code>belt_v2_conservation_test.gd</code>; the in-game test is <code>tools/belt_truth.py</code></li>
+</ul>
+<h3>Known limits</h3>
+<p>Belt v2 is the default but not finished; more belt work is planned before 0.4.0. Many <code>--belt-v2-*</code> switches are still experimental.</p>
+<p>Open gaps are fewer and close much sooner than in 0.3.3. Items step back a little more often.</p>
+</details>
+
+<p class="next"><strong>Read next:</strong> <a href="belt-draw.html">Belt items near and far</a> · <a href="belt-sim.html">The older belt engine (v1)</a> · <a href="inserters.html">Inserters</a></p>
+</main>
+<script>
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]'),f=a&&a.getAttribute('href');if(!f||parent===window||!/^[a-z0-9-]+\.html$/.test(f))return;e.preventDefault();parent.postMessage({zenithDoc:f},'*')});
+</script>
+<script>
+(function(){
+function $(i){return document.getElementById(i)}
+function col(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim()}
+var cv=$('cv'),c=cv.getContext('2d'),playing=true,blocked=false,items,last;
+var LEN=100,GAP=4,STEP=0.5;
+function reset(){items=[];for(var i=0;i<14;i++)items.push({p:10+i*GAP+(i>6?12:0),m:true});blocked=false;$('stop').textContent='Block the end';step(0);draw()}
+function step(d){
+ items.sort(function(a,b){return b.p-a.p});
+ var prev=null;
+ items.forEach(function(it){var lim=prev?prev.p-GAP:(blocked?LEN-4:1e9),n=Math.min(it.p+d,lim);it.m=d===0||n>it.p+1e-6;it.p=Math.max(it.p,n);prev=it});
+ if(!blocked){items.forEach(function(it){if(it.p>LEN){it.p=Math.min.apply(null,items.map(function(o){return o.p}))-GAP;if(it.p>0)it.p=0}})}
+}
+function draw(){
+ var W=Math.max(300,Math.floor(cv.parentNode.clientWidth-30)),H=170;if(cv.width!==W)cv.width=W;
+ function X(p){return 10+p/LEN*(W-20)}
+ c.clearRect(0,0,W,H);c.strokeStyle=col('--line');c.lineWidth=20;c.beginPath();c.moveTo(10,80);c.lineTo(W-10,80);c.stroke();
+ var s=items.slice().sort(function(a,b){return b.p-a.p}),blocks=[],b=null;
+ s.forEach(function(it){if(it.p<0)return;if(b&&b.m===it.m&&b.lo-it.p<=GAP+0.6){b.lo=it.p;b.n++}else{b={hi:it.p,lo:it.p,m:it.m,n:1};blocks.push(b)}});
+ var r=Math.max(3,Math.min(8,(W-20)*GAP/LEN/2-1));
+ s.forEach(function(it){if(it.p<0)return;c.fillStyle=col('--accent2');c.beginPath();c.arc(X(it.p),80,r,0,6.3);c.fill()});
+ c.lineWidth=2;c.font='13px sans-serif';
+ blocks.forEach(function(k,i){c.strokeStyle=col('--accent');c.strokeRect(X(k.lo)-r-2,62,X(k.hi)-X(k.lo)+2*r+4,36);c.fillStyle=col('--fg');c.fillText(k.m?'moving':'standing',X(k.lo)-r,i%2?136:116)});
+ if(blocked){c.fillStyle=col('--fg');c.fillRect(X(LEN-4)+r+4,58,4,44)}
+ var shown=s.filter(function(i){return i.p>=0}).length;
+ c.fillStyle=col('--muted');c.fillText('items move to the right',10,30);
+ $('readout').textContent='Item by item: '+shown+' positions to work out. As blocks: '+blocks.length+'.';
+}
+$('play').onclick=function(){playing=!playing;this.textContent=playing?'Pause':'Play'};
+$('stop').onclick=function(){blocked=!blocked;this.textContent=blocked?'Unblock the end':'Block the end';if(!playing){step(STEP);draw()}};
+$('reset').onclick=reset;
+window.addEventListener('resize',draw);
+reset();
+setInterval(function(){if(playing){step(STEP);draw()}},60);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,3199 @@
+{
+	"addons": {
+		"cell-shaded-shaders": {
+			"settings": [
+				{
+					"choices": [
+						[
+							"Wasteland Comic",
+							"wasteland"
+						],
+						[
+							"Clean Comic",
+							"clean"
+						],
+						[
+							"Noir Ink",
+							"noir"
+						]
+					],
+					"default": "wasteland",
+					"id": "preset",
+					"label": "Preset",
+					"note": "Wasteland Comic (warm ochre + gritty hatch), Clean Comic (crisp neutral ink), or Noir Ink (graphic monochrome with fiery accents).",
+					"section": "Cell Shaded",
+					"type": "choice"
+				},
+				{
+					"default": 1.0,
+					"id": "strength",
+					"integer": false,
+					"label": "Effect strength",
+					"max": 1.35,
+					"max_label": "",
+					"min": 0.0,
+					"note": "Overall blend of the Cell Shaded comic pass.",
+					"section": "Cell Shaded",
+					"step": 0.05,
+					"type": "number",
+					"unit": ""
+				},
+				{
+					"default": 1.0,
+					"id": "outline_strength",
+					"integer": false,
+					"label": "Ink outline strength",
+					"max": 1.5,
+					"max_label": "",
+					"min": 0.0,
+					"note": "Opacity of outer silhouettes, inner creases, and close-up detail ink.",
+					"section": "Cell Shaded",
+					"step": 0.05,
+					"type": "number",
+					"unit": ""
+				},
+				{
+					"default": 1.2000000000000002,
+					"id": "outline_width",
+					"integer": false,
+					"label": "Ink outline width",
+					"max": 2.5,
+					"max_label": "",
+					"min": 0.5,
+					"note": "Thickness of silhouette and crease ink lines in pixels.",
+					"section": "Cell Shaded",
+					"step": 0.05,
+					"type": "number",
+					"unit": ""
+				},
+				{
+					"default": 0.55,
+					"id": "detail_ink",
+					"integer": false,
+					"label": "Close-up detail ink",
+					"max": 1.2,
+					"max_label": "",
+					"min": 0.0,
+					"note": "Fine luma hairline ink on nearby machines and terrain (fades out before 28 tiles).",
+					"section": "Cell Shaded",
+					"step": 0.05,
+					"type": "number",
+					"unit": ""
+				},
+				{
+					"default": 0.7000000000000001,
+					"id": "hatch_strength",
+					"integer": false,
+					"label": "Shadow cross-hatching",
+					"max": 1.2,
+					"max_label": "",
+					"min": 0.0,
+					"note": "World-locked diagonal ink hatching in mid and deep shadows.",
+					"section": "Cell Shaded",
+					"step": 0.05,
+					"type": "number",
+					"unit": ""
+				},
+				{
+					"default": 4.0,
+					"id": "cel_steps",
+					"integer": false,
+					"label": "Cel shading bands",
+					"max": 8.0,
+					"max_label": "",
+					"min": 2.0,
+					"note": "Number of stepped lighting bands before comic speculars.",
+					"section": "Cell Shaded",
+					"step": 1.0,
+					"type": "number",
+					"unit": ""
+				},
+				{
+					"default": 0.09999999999999999,
+					"id": "cel_softness",
+					"integer": false,
+					"label": "Cel band softness",
+					"max": 0.4,
+					"max_label": "",
+					"min": 0.01,
+					"note": "Transition width between stepped cel bands.",
+					"section": "Cell Shaded",
+					"step": 0.01,
+					"type": "number",
+					"unit": ""
+				},
+				{
+					"default": 0.45,
+					"id": "smooth_amount",
+					"integer": false,
+					"label": "Paint smoothing",
+					"max": 1.0,
+					"max_label": "",
+					"min": 0.0,
+					"note": "Edge-preserving 5-tap bilateral smooth before cel banding and ink.",
+					"section": "Cell Shaded",
+					"step": 0.05,
+					"type": "number",
+					"unit": ""
+				},
+				{
+					"default": 1.32,
+					"id": "saturation",
+					"integer": false,
+					"label": "Saturation",
+					"max": 2.0,
+					"max_label": "",
+					"min": 0.5,
+					"note": "Color richness for painted comic surfaces.",
+					"section": "Cell Shaded",
+					"step": 0.02,
+					"type": "number",
+					"unit": ""
+				},
+				{
+					"default": 0.03,
+					"id": "grain",
+					"integer": false,
+					"label": "Paper tooth grain",
+					"max": 0.15,
+					"max_label": "",
+					"min": 0.0,
+					"note": "Subtle comic paper grain (skipped automatically under FSR 2).",
+					"section": "Cell Shaded",
+					"step": 0.005,
+					"type": "number",
+					"unit": ""
+				},
+				{
+					"default": true,
+					"id": "ao",
+					"label": "Contact shadows",
+					"note": "Tight dark grounding pools directly beneath machines, trees, and items.",
+					"section": "Lighting",
+					"type": "bool"
+				},
+				{
+					"default": 0.75,
+					"id": "sunset",
+					"integer": false,
+					"label": "Sunrise and sunset",
+					"max": 1.0,
+					"max_label": "",
+					"min": 0.0,
+					"note": "How warm and dramatic dawn and dusk get.",
+					"section": "Lighting",
+					"step": 0.05,
+					"type": "number",
+					"unit": ""
+				}
+			],
+			"version": "0.1.0"
+		},
+		"cinematic-camera": {
+			"more_options": true,
+			"settings": [
+				{
+					"default": false,
+					"id": "screenshot_mode",
+					"label": "Screenshot mode",
+					"note": "While on, chunks the camera leaves stay loaded, so a screenshot after a long flight shows everything flown over (Zenith caps it by memory)",
+					"section": "Screenshots",
+					"type": "bool"
+				},
+				{
+					"choices": [
+						[
+							"The window's size",
+							0,
+							"int"
+						],
+						[
+							"1080p (1920 × 1080)",
+							1080,
+							"int"
+						],
+						[
+							"1440p (2560 × 1440)",
+							1440,
+							"int"
+						],
+						[
+							"4K (3840 × 2160)",
+							2160,
+							"int"
+						],
+						[
+							"5K (5120 × 2880)",
+							2880,
+							"int"
+						],
+						[
+							"8K (7680 × 4320)",
+							4320,
+							"int"
+						]
+					],
+					"default": 0,
+					"id": "screenshot_resolution",
+					"label": "Screenshot resolution",
+					"note": "Drawn again off screen at that size with the window's look, the window's height framed",
+					"section": "Screenshots",
+					"type": "choice"
+				},
+				{
+					"default": "",
+					"id": "screenshot_folder",
+					"label": "Screenshots folder",
+					"note": "",
+					"placeholder": "Zenith's screenshots folder",
+					"section": "Screenshots",
+					"type": "text"
+				},
+				{
+					"choices": [
+						[
+							"A player",
+							"player"
+						],
+						[
+							"Stay on a spot",
+							"spot"
+						]
+					],
+					"default": "player",
+					"id": "rec_follow",
+					"label": "Follow",
+					"note": "",
+					"section": "Camera mode and recording",
+					"type": "choice"
+				},
+				{
+					"default": "",
+					"id": "rec_player",
+					"label": "Player to follow (empty: you)",
+					"note": "",
+					"placeholder": "you",
+					"section": "Camera mode and recording",
+					"type": "text"
+				},
+				{
+					"default": 60.0,
+					"id": "rec_distance",
+					"integer": false,
+					"label": "Distance",
+					"max": 300.0,
+					"max_label": "",
+					"min": 10.0,
+					"note": "",
+					"section": "Camera mode and recording",
+					"step": 1.0,
+					"type": "number",
+					"unit": "tiles"
+				},
+				{
+					"default": 45.0,
+					"id": "rec_tilt",
+					"integer": false,
+					"label": "Tilt",
+					"max": 89.0,
+					"max_label": "",
+					"min": 15.0,
+					"note": "",
+					"section": "Camera mode and recording",
+					"step": 1.0,
+					"type": "number",
+					"unit": "°"
+				},
+				{
+					"default": 3.0,
+					"id": "rec_spin",
+					"integer": false,
+					"label": "Spin speed",
+					"max": 30.0,
+					"max_label": "",
+					"min": 0.0,
+					"note": "",
+					"section": "Camera mode and recording",
+					"step": 0.5,
+					"type": "number",
+					"unit": "°/s"
+				},
+				{
+					"default": true,
+					"id": "rec_combat",
+					"label": "Combat zoom (circle fights close up)",
+					"note": "",
+					"section": "Camera mode and recording",
+					"type": "bool"
+				},
+				{
+					"default": 28.0,
+					"id": "rec_combat_distance",
+					"integer": false,
+					"label": "Combat zoom distance",
+					"max": 120.0,
+					"max_label": "",
+					"min": 8.0,
+					"note": "",
+					"section": "Camera mode and recording",
+					"step": 1.0,
+					"type": "number",
+					"unit": "tiles"
+				},
+				{
+					"default": 4.0,
+					"id": "rec_combat_spin",
+					"integer": false,
+					"label": "Combat zoom spin",
+					"max": 20.0,
+					"max_label": "",
+					"min": 0.0,
+					"note": "",
+					"section": "Camera mode and recording",
+					"step": 0.5,
+					"type": "number",
+					"unit": "°/s"
+				},
+				{
+					"default": false,
+					"id": "rec_swaps",
+					"label": "Periodic angle swaps",
+					"note": "",
+					"section": "Camera mode and recording",
+					"type": "bool"
+				},
+				{
+					"default": 20.0,
+					"id": "rec_swap_every",
+					"integer": false,
+					"label": "A new angle every",
+					"max": 180.0,
+					"max_label": "",
+					"min": 5.0,
+					"note": "",
+					"section": "Camera mode and recording",
+					"step": 1.0,
+					"type": "number",
+					"unit": "s"
+				},
+				{
+					"default": false,
+					"id": "rec_timelapse",
+					"label": "Timelapse (a frame every few seconds)",
+					"note": "",
+					"section": "Camera mode and recording",
+					"type": "bool"
+				},
+				{
+					"default": 2.0,
+					"id": "rec_every",
+					"integer": false,
+					"label": "Timelapse: a frame every",
+					"max": 60.0,
+					"max_label": "",
+					"min": 0.5,
+					"note": "",
+					"section": "Camera mode and recording",
+					"step": 0.5,
+					"type": "number",
+					"unit": "s"
+				},
+				{
+					"choices": [
+						[
+							"24 frames a second",
+							24,
+							"int"
+						],
+						[
+							"30 frames a second",
+							30,
+							"int"
+						],
+						[
+							"60 frames a second",
+							60,
+							"int"
+						]
+					],
+					"default": 30,
+					"id": "rec_play_rate",
+					"label": "Timelapse video plays at",
+					"note": "",
+					"section": "Camera mode and recording",
+					"type": "choice"
+				},
+				{
+					"choices": [
+						[
+							"PNG images",
+							"png"
+						],
+						[
+							"JPEG images",
+							"jpg"
+						],
+						[
+							"Video (.avi, Motion-JPEG)",
+							"avi"
+						]
+					],
+					"default": "avi",
+					"id": "rec_format",
+					"label": "Record as",
+					"note": "",
+					"section": "Camera mode and recording",
+					"type": "choice"
+				},
+				{
+					"choices": [
+						[
+							"720p (1280 × 720)",
+							720,
+							"int"
+						],
+						[
+							"1080p (1920 × 1080)",
+							1080,
+							"int"
+						],
+						[
+							"1440p (2560 × 1440)",
+							1440,
+							"int"
+						],
+						[
+							"2160p (3840 × 2160)",
+							2160,
+							"int"
+						],
+						[
+							"The window's size",
+							0,
+							"int"
+						]
+					],
+					"default": 1080,
+					"id": "rec_height",
+					"label": "Resolution",
+					"note": "",
+					"section": "Camera mode and recording",
+					"type": "choice"
+				},
+				{
+					"choices": [
+						[
+							"10 frames a second",
+							10,
+							"int"
+						],
+						[
+							"15 frames a second",
+							15,
+							"int"
+						],
+						[
+							"24 frames a second",
+							24,
+							"int"
+						],
+						[
+							"30 frames a second",
+							30,
+							"int"
+						],
+						[
+							"60 frames a second",
+							60,
+							"int"
+						]
+					],
+					"default": 30,
+					"id": "rec_rate",
+					"label": "Frame rate",
+					"note": "",
+					"section": "Camera mode and recording",
+					"type": "choice"
+				},
+				{
+					"default": "",
+					"id": "rec_folder",
+					"label": "Recordings folder",
+					"note": "",
+					"placeholder": "Zenith's add-on data folder",
+					"section": "Camera mode and recording",
+					"type": "text"
+				},
+				{
+					"choices": [
+						[
+							"0.5 tiles/s",
+							0,
+							"int"
+						],
+						[
+							"1 tiles/s",
+							1,
+							"int"
+						],
+						[
+							"2 tiles/s",
+							2,
+							"int"
+						],
+						[
+							"4 tiles/s",
+							3,
+							"int"
+						],
+						[
+							"8 tiles/s",
+							4,
+							"int"
+						],
+						[
+							"16 tiles/s",
+							5,
+							"int"
+						],
+						[
+							"32 tiles/s",
+							6,
+							"int"
+						],
+						[
+							"64 tiles/s",
+							7,
+							"int"
+						],
+						[
+							"128 tiles/s",
+							8,
+							"int"
+						]
+					],
+					"default": 4,
+					"id": "speed",
+					"label": "Free camera speed",
+					"note": "",
+					"section": "Free camera",
+					"type": "choice"
+				},
+				{
+					"choices": [
+						[
+							"1°/s",
+							0,
+							"int"
+						],
+						[
+							"2°/s",
+							1,
+							"int"
+						],
+						[
+							"3°/s",
+							2,
+							"int"
+						],
+						[
+							"5°/s",
+							3,
+							"int"
+						],
+						[
+							"8°/s",
+							4,
+							"int"
+						],
+						[
+							"12°/s",
+							5,
+							"int"
+						],
+						[
+							"20°/s",
+							6,
+							"int"
+						],
+						[
+							"30°/s",
+							7,
+							"int"
+						]
+					],
+					"default": 3,
+					"id": "orbit_speed",
+					"label": "Orbit speed",
+					"note": "",
+					"section": "Free camera",
+					"type": "choice"
+				},
+				{
+					"default": 1.0,
+					"id": "mouse_sensitivity",
+					"integer": false,
+					"label": "Mouse look",
+					"max": 3.0,
+					"max_label": "",
+					"min": 0.2,
+					"note": "",
+					"section": "Free camera",
+					"step": 0.05,
+					"type": "number",
+					"unit": "×"
+				},
+				{
+					"default": true,
+					"id": "glide_back",
+					"label": "Glide back to my camera at the end",
+					"note": "",
+					"section": "Free camera",
+					"type": "bool"
+				},
+				{
+					"default": 0.0,
+					"id": "idle_after",
+					"integer": false,
+					"label": "Idle mode by itself after",
+					"max": 30.0,
+					"max_label": "",
+					"min": 0.0,
+					"note": "0: never",
+					"section": "Idle mode",
+					"step": 1.0,
+					"type": "number",
+					"unit": "min"
+				},
+				{
+					"default": 25.0,
+					"id": "idle_shot",
+					"integer": false,
+					"label": "Idle mode: each shot",
+					"max": 90.0,
+					"max_label": "",
+					"min": 8.0,
+					"note": "",
+					"section": "Idle mode",
+					"step": 1.0,
+					"type": "number",
+					"unit": "s"
+				},
+				{
+					"choices": [
+						[
+							"Orbit",
+							"orbit"
+						],
+						[
+							"Fly-over",
+							"flyover"
+						],
+						[
+							"Dolly",
+							"dolly"
+						],
+						[
+							"Crane up",
+							"crane"
+						],
+						[
+							"Push in",
+							"push_in"
+						],
+						[
+							"Pull out",
+							"pull_out"
+						]
+					],
+					"default": "orbit",
+					"id": "move_kind",
+					"label": "Preset move",
+					"note": "",
+					"section": "Moves and paths",
+					"type": "choice"
+				},
+				{
+					"default": 6.0,
+					"id": "move_speed",
+					"integer": false,
+					"label": "Move speed",
+					"max": 40.0,
+					"max_label": "",
+					"min": 1.0,
+					"note": "",
+					"section": "Moves and paths",
+					"step": 0.5,
+					"type": "number",
+					"unit": ""
+				},
+				{
+					"default": 60.0,
+					"id": "move_length",
+					"integer": false,
+					"label": "Move length",
+					"max": 400.0,
+					"max_label": "",
+					"min": 10.0,
+					"note": "",
+					"section": "Moves and paths",
+					"step": 5.0,
+					"type": "number",
+					"unit": ""
+				},
+				{
+					"default": false,
+					"id": "move_loop",
+					"label": "Loop moves",
+					"note": "",
+					"section": "Moves and paths",
+					"type": "bool"
+				},
+				{
+					"default": 8.0,
+					"id": "path_speed",
+					"integer": false,
+					"label": "Path speed",
+					"max": 60.0,
+					"max_label": "",
+					"min": 1.0,
+					"note": "",
+					"section": "Moves and paths",
+					"step": 0.5,
+					"type": "number",
+					"unit": "tiles/s"
+				},
+				{
+					"default": false,
+					"id": "path_loop",
+					"label": "Loop paths",
+					"note": "",
+					"section": "Moves and paths",
+					"type": "bool"
+				},
+				{
+					"default": 5.0,
+					"id": "timelapse_every",
+					"integer": false,
+					"label": "Overhead timelapse: a frame every",
+					"max": 60.0,
+					"max_label": "",
+					"min": 0.0,
+					"note": "",
+					"section": "Overhead timelapse",
+					"step": 0.5,
+					"type": "number",
+					"unit": "s"
+				},
+				{
+					"default": 160.0,
+					"id": "timelapse_height",
+					"integer": false,
+					"label": "Height",
+					"max": 600.0,
+					"max_label": "",
+					"min": 30.0,
+					"note": "",
+					"section": "Overhead timelapse",
+					"step": 5.0,
+					"type": "number",
+					"unit": "tiles"
+				},
+				{
+					"choices": [
+						[
+							"Straight down",
+							"down"
+						],
+						[
+							"At Factorio's angle",
+							"factorio"
+						]
+					],
+					"default": "down",
+					"id": "timelapse_angle",
+					"label": "Looking",
+					"note": "",
+					"section": "Overhead timelapse",
+					"type": "choice"
+				},
+				{
+					"choices": [
+						[
+							"Let it run",
+							"run"
+						],
+						[
+							"Hold at noon",
+							"0.0"
+						],
+						[
+							"Hold at evening",
+							"0.2"
+						],
+						[
+							"Hold at night",
+							"0.5"
+						],
+						[
+							"Hold at morning",
+							"0.8"
+						]
+					],
+					"default": "run",
+					"id": "timelapse_daytime",
+					"label": "Time of day",
+					"note": "",
+					"section": "Overhead timelapse",
+					"type": "choice"
+				},
+				{
+					"choices": [
+						[
+							"The window's size",
+							0,
+							"int"
+						],
+						[
+							"1280 wide",
+							1280,
+							"int"
+						],
+						[
+							"1920 wide",
+							1920,
+							"int"
+						],
+						[
+							"2560 wide",
+							2560,
+							"int"
+						],
+						[
+							"3840 wide",
+							3840,
+							"int"
+						]
+					],
+					"default": 1920,
+					"id": "timelapse_width",
+					"label": "Background frames",
+					"note": "",
+					"section": "Overhead timelapse",
+					"type": "choice"
+				},
+				{
+					"default": false,
+					"id": "timelapse_ortho",
+					"label": "Orthographic",
+					"note": "",
+					"section": "Overhead timelapse",
+					"type": "bool"
+				},
+				{
+					"default": true,
+					"id": "timelapse_lighter",
+					"label": "Ask Zenith for lighter updates",
+					"note": "",
+					"section": "Overhead timelapse",
+					"type": "bool"
+				},
+				{
+					"default": true,
+					"id": "timelapse_clean",
+					"label": "Hide the interface for frames on screen",
+					"note": "",
+					"section": "Overhead timelapse",
+					"type": "bool"
+				},
+				{
+					"default": "",
+					"id": "frames_folder",
+					"label": "Timelapse frames folder",
+					"note": "",
+					"placeholder": "Zenith's add-on data folder",
+					"section": "Overhead timelapse",
+					"type": "text"
+				},
+				{
+					"default": 50.0,
+					"id": "fov",
+					"integer": false,
+					"label": "Field of view",
+					"max": 100.0,
+					"max_label": "",
+					"min": 15.0,
+					"note": "",
+					"section": "Shot",
+					"step": 1.0,
+					"type": "number",
+					"unit": "°"
+				},
+				{
+					"default": false,
+					"id": "dof",
+					"label": "Depth of field",
+					"note": "",
+					"section": "Shot",
+					"type": "bool"
+				},
+				{
+					"default": 0.5,
+					"id": "dof_amount",
+					"integer": false,
+					"label": "Blur",
+					"max": 1.0,
+					"max_label": "",
+					"min": 0.05,
+					"note": "",
+					"section": "Shot",
+					"step": 0.05,
+					"type": "number",
+					"unit": ""
+				},
+				{
+					"default": false,
+					"id": "letterbox",
+					"label": "Letterbox bars while filming",
+					"note": "",
+					"section": "Shot",
+					"type": "bool"
+				},
+				{
+					"default": 1.5,
+					"id": "min_height",
+					"integer": false,
+					"label": "Lowest height",
+					"max": 20.0,
+					"max_label": "",
+					"min": 0.5,
+					"note": "",
+					"section": "Shot",
+					"step": 0.5,
+					"type": "number",
+					"unit": "tiles"
+				},
+				{
+					"default": 400.0,
+					"id": "max_height",
+					"integer": false,
+					"label": "Highest",
+					"max": 800.0,
+					"max_label": "",
+					"min": 40.0,
+					"note": "",
+					"section": "Shot",
+					"step": 10.0,
+					"type": "number",
+					"unit": "tiles"
+				},
+				{
+					"default": 89.0,
+					"id": "max_tilt_down",
+					"integer": false,
+					"label": "Tilt down at most",
+					"max": 89.0,
+					"max_label": "",
+					"min": 10.0,
+					"note": "",
+					"section": "Shot",
+					"step": 1.0,
+					"type": "number",
+					"unit": "°"
+				},
+				{
+					"default": 40.0,
+					"id": "max_tilt_up",
+					"integer": false,
+					"label": "Tilt up at most",
+					"max": 89.0,
+					"max_label": "",
+					"min": 0.0,
+					"note": "",
+					"section": "Shot",
+					"step": 1.0,
+					"type": "number",
+					"unit": "°"
+				}
+			],
+			"version": "0.3.4"
+		},
+		"cinematic-shaders": {
+			"settings": [
+				{
+					"default": 1.0,
+					"id": "grade",
+					"integer": false,
+					"label": "Grade strength",
+					"max": 1.5,
+					"max_label": "",
+					"min": 0.0,
+					"note": "Local contrast, sharpening, colour and split toning together.",
+					"section": "Picture",
+					"step": 0.05,
+					"type": "number",
+					"unit": ""
+				},
+				{
+					"default": 0.6000000000000001,
+					"id": "bloom",
+					"integer": false,
+					"label": "Bloom",
+					"max": 1.5,
+					"max_label": "",
+					"min": 0.0,
+					"note": "How much lamps, fire and lasers glow.",
+					"section": "Picture",
+					"step": 0.05,
+					"type": "number",
+					"unit": ""
+				},
+				{
+					"default": 0.5,
+					"id": "haze",
+					"integer": false,
+					"label": "Depth haze",
+					"max": 1.5,
+					"max_label": "",
+					"min": 0.0,
+					"note": "Haze in the sun's colour that grows with distance (most visible in the angled and first-person views).",
+					"section": "Picture",
+					"step": 0.05,
+					"type": "number",
+					"unit": ""
+				},
+				{
+					"default": 0.5,
+					"id": "soften",
+					"integer": false,
+					"label": "Soften the far distance",
+					"max": 1.0,
+					"max_label": "",
+					"min": 0.0,
+					"note": "Far beyond what the camera looks at, the picture is softened a little, as a lens focused on the factory would.",
+					"section": "Picture",
+					"step": 0.05,
+					"type": "number",
+					"unit": ""
+				},
+				{
+					"default": 1.0,
+					"id": "clouds",
+					"integer": false,
+					"label": "Clouds",
+					"max": 1.0,
+					"max_label": "",
+					"min": 0.0,
+					"note": "Soft, shaded clouds in the sky and their shadows drifting over the ground (in place of Zenith's own clouds while this look is on).",
+					"section": "Picture",
+					"step": 0.05,
+					"type": "number",
+					"unit": ""
+				},
+				{
+					"default": 0.6,
+					"id": "cloud_cover",
+					"integer": false,
+					"label": "Cloud cover",
+					"max": 0.9,
+					"max_label": "",
+					"min": 0.1,
+					"note": "",
+					"section": "Picture",
+					"step": 0.05,
+					"type": "number",
+					"unit": ""
+				},
+				{
+					"default": true,
+					"id": "volumetric_clouds",
+					"label": "Volumetric clouds",
+					"note": "3D sculpted cumulus clouds with billowing tops, eroded edges, sunlit silver linings, and curved-horizon depth. Off keeps the lighter flat layer from 0.5.3.",
+					"section": "Picture",
+					"type": "bool"
+				},
+				{
+					"choices": [
+						[
+							"Low",
+							"low"
+						],
+						[
+							"Medium",
+							"medium"
+						],
+						[
+							"High",
+							"high"
+						]
+					],
+					"default": "high",
+					"id": "cloud_quality",
+					"label": "Cloud quality",
+					"note": "Raymarch steps for volumetric clouds (18 / 28 / 40 steps with empty-space skipping). Lower saves GPU time when the sky fills the screen.",
+					"section": "Picture",
+					"type": "choice"
+				},
+				{
+					"default": 0.35000000000000003,
+					"id": "vignette",
+					"integer": false,
+					"label": "Vignette",
+					"max": 1.0,
+					"max_label": "",
+					"min": 0.0,
+					"note": "",
+					"section": "Picture",
+					"step": 0.05,
+					"type": "number",
+					"unit": ""
+				},
+				{
+					"default": 0.02,
+					"id": "grain",
+					"integer": false,
+					"label": "Film grain",
+					"max": 0.15,
+					"max_label": "",
+					"min": 0.0,
+					"note": "",
+					"section": "Picture",
+					"step": 0.005,
+					"type": "number",
+					"unit": ""
+				},
+				{
+					"default": false,
+					"id": "taa",
+					"label": "Temporal anti-aliasing",
+					"note": "Steadier far detail as the camera moves, but it softens moving belts and makes other moving parts (inserter arms) smear or flicker: Godot doesn't know they move. For a sharp picture leave this off and pick SMAA in Settings > Graphics > Anti-aliasing. Your own anti-aliasing setting comes back when the add-on is off.",
+					"section": "Picture",
+					"type": "bool"
+				},
+				{
+					"default": true,
+					"id": "ao",
+					"label": "Ambient occlusion",
+					"note": "SSAO: shading in corners and under machines. About 1-1.5 ms of GPU a frame on a desktop graphics card at a busy base.",
+					"section": "Lighting",
+					"type": "bool"
+				},
+				{
+					"default": false,
+					"id": "ao_sun",
+					"label": "Occlusion in sunlight too",
+					"note": "Ambient occlusion darkens the sunlit sides as well, not only the shade.",
+					"section": "Lighting",
+					"type": "bool"
+				},
+				{
+					"default": false,
+					"id": "ssil",
+					"label": "Bounce light",
+					"note": "SSIL: light bounced off the ground into the shade. Costs about as much again as ambient occlusion: for Ultra-class graphics cards.",
+					"section": "Lighting",
+					"type": "bool"
+				},
+				{
+					"default": true,
+					"id": "soft_shadows",
+					"label": "Soft shadows",
+					"note": "Wider, even shadow edges.",
+					"section": "Lighting",
+					"type": "bool"
+				},
+				{
+					"default": false,
+					"id": "pcss",
+					"label": "Shadows soften with distance",
+					"note": "Sharp where things touch the ground, softer further off (the sun's size). Costs more and looks grainy below Shadows: High; smoothest with temporal anti-aliasing.",
+					"section": "Lighting",
+					"type": "bool"
+				},
+				{
+					"default": 0.5,
+					"id": "sun_size",
+					"integer": false,
+					"label": "Sun size",
+					"max": 1.4,
+					"max_label": "",
+					"min": 0.1,
+					"note": "In degrees, when shadows soften with distance: bigger is softer (0.5 is the real sun's; 1.4 was this look's before 0.5.0).",
+					"section": "Lighting",
+					"step": 0.1,
+					"type": "number",
+					"unit": ""
+				},
+				{
+					"default": true,
+					"id": "sun_moves",
+					"label": "The sun crosses the sky",
+					"note": "Off: the sun stays where Factorio's shadows fall, as in the Factorio look.",
+					"section": "Lighting",
+					"type": "bool"
+				},
+				{
+					"default": true,
+					"id": "sun_side",
+					"label": "Noon sun from the north-west",
+					"note": "Lights models from Factorio's side, so they show a lit side and a shaded one. Off: the noon sun high behind the view, as before 0.5.1 (every side the camera sees lit, models flat).",
+					"section": "Lighting",
+					"type": "bool"
+				},
+				{
+					"default": 1.0,
+					"id": "sunset",
+					"integer": false,
+					"label": "Sunrise and sunset",
+					"max": 1.0,
+					"max_label": "",
+					"min": 0.0,
+					"note": "How warm and dramatic dawn and dusk get. 0: a sun that fades without setting, as Zenith's others.",
+					"section": "Lighting",
+					"step": 0.05,
+					"type": "number",
+					"unit": ""
+				}
+			],
+			"version": "0.6.3"
+		},
+		"cozy-shaders": {
+			"settings": [
+				{
+					"choices": [
+						[
+							"Cozy Pastel",
+							"natural"
+						],
+						[
+							"Sakura",
+							"sakura"
+						],
+						[
+							"Warm Storybook",
+							"warm"
+						],
+						[
+							"Airy Sky",
+							"cool"
+						],
+						[
+							"Vibrant Cartoon",
+							"cartoon"
+						]
+					],
+					"default": "natural",
+					"id": "palette",
+					"label": "Preset",
+					"note": "Chooses the overall mood and resets Cozy sliders to match; fine-tune anything below.",
+					"section": "Style",
+					"type": "choice"
+				},
+				{
+					"default": 1.0,
+					"id": "strength",
+					"integer": false,
+					"label": "Effect strength",
+					"max": 1.35,
+					"max_label": "",
+					"min": 0.0,
+					"note": "Overall blend of the Cozy pass.",
+					"section": "Style",
+					"step": 0.05,
+					"type": "number",
+					"unit": ""
+				},
+				{
+					"default": 0.4,
+					"id": "contour_strength",
+					"integer": false,
+					"label": "Soft contours",
+					"max": 1.0,
+					"max_label": "",
+					"min": 0.0,
+					"note": "Thin depth contours around machines, belts and items.",
+					"section": "Style",
+					"step": 0.05,
+					"type": "number",
+					"unit": ""
+				},
+				{
+					"default": 0.0,
+					"id": "rim_strength",
+					"integer": false,
+					"label": "Sky rim light",
+					"max": 1.0,
+					"max_label": "",
+					"min": 0.0,
+					"note": "Soft sky-coloured grazing rim glow on beveled 3D edges.",
+					"section": "Style",
+					"step": 0.05,
+					"type": "number",
+					"unit": ""
+				},
+				{
+					"default": 0.0,
+					"id": "smooth_amount",
+					"integer": false,
+					"label": "Optional fine smoothing",
+					"max": 1.0,
+					"max_label": "",
+					"min": 0.0,
+					"note": "Off (0.0) keeps ground sharp; raise slightly for a softer 1px painted finish.",
+					"section": "Style",
+					"step": 0.05,
+					"type": "number",
+					"unit": ""
+				},
+				{
+					"default": 1.04,
+					"id": "brightness",
+					"integer": false,
+					"label": "Brightness",
+					"max": 1.35,
+					"max_label": "",
+					"min": 0.8,
+					"note": "Gentle daylight lift while keeping shadows grounded.",
+					"section": "Colour & Atmosphere",
+					"step": 0.02,
+					"type": "number",
+					"unit": ""
+				},
+				{
+					"default": 1.0,
+					"id": "contrast",
+					"integer": false,
+					"label": "Contrast",
+					"max": 1.4,
+					"max_label": "",
+					"min": 0.8,
+					"note": "Smooth midtone S-curve keeping shadows rich and highlights crisp.",
+					"section": "Colour & Atmosphere",
+					"step": 0.02,
+					"type": "number",
+					"unit": ""
+				},
+				{
+					"default": 1.14,
+					"id": "saturation",
+					"integer": false,
+					"label": "Saturation",
+					"max": 1.7,
+					"max_label": "",
+					"min": 0.7,
+					"note": "Clean colour richness without clipping.",
+					"section": "Colour & Atmosphere",
+					"step": 0.04,
+					"type": "number",
+					"unit": ""
+				},
+				{
+					"default": 0.0,
+					"id": "warm_sun",
+					"integer": false,
+					"label": "Warm sunlight tint",
+					"max": 0.8,
+					"max_label": "",
+					"min": 0.0,
+					"note": "Golden sunlight warmth across lit surfaces and highlights.",
+					"section": "Colour & Atmosphere",
+					"step": 0.05,
+					"type": "number",
+					"unit": ""
+				},
+				{
+					"default": 0.0,
+					"id": "cool_shadow",
+					"integer": false,
+					"label": "Cool cobalt shadows",
+					"max": 0.8,
+					"max_label": "",
+					"min": 0.0,
+					"note": "Crisp sky-blue / cobalt tint in shaded areas.",
+					"section": "Colour & Atmosphere",
+					"step": 0.05,
+					"type": "number",
+					"unit": ""
+				},
+				{
+					"default": 0.0,
+					"id": "bloom",
+					"integer": false,
+					"label": "Soft glow",
+					"max": 1.5,
+					"max_label": "",
+					"min": 0.0,
+					"note": "Gentle glow on lamps, fire, lasers and bright specular glints.",
+					"section": "Colour & Atmosphere",
+					"step": 0.05,
+					"type": "number",
+					"unit": ""
+				},
+				{
+					"default": 0.0,
+					"id": "haze",
+					"integer": false,
+					"label": "Aerial haze",
+					"max": 1.5,
+					"max_label": "",
+					"min": 0.0,
+					"note": "Clean sky-blue aerial perspective across the far horizon.",
+					"section": "Colour & Atmosphere",
+					"step": 0.05,
+					"type": "number",
+					"unit": ""
+				},
+				{
+					"default": true,
+					"id": "skybox",
+					"label": "Cozy skybox",
+					"note": "Painterly daytime clouds and twinkling starry night skies with shooting stars.",
+					"section": "Colour & Atmosphere",
+					"type": "bool"
+				},
+				{
+					"default": 1.0,
+					"id": "particles",
+					"integer": false,
+					"label": "Ambient petals & fireflies",
+					"max": 1.5,
+					"max_label": "",
+					"min": 0.0,
+					"note": "Drifting blossoms/pollen by day and glowing fireflies at night.",
+					"section": "Colour & Atmosphere",
+					"step": 0.05,
+					"type": "number",
+					"unit": ""
+				},
+				{
+					"choices": [
+						[
+							"Soft daylight (Cozy)",
+							"soft"
+						],
+						[
+							"Angled sun & sunset (Cartoon)",
+							"angled"
+						],
+						[
+							"Overhead contact (minimal shadows)",
+							"overhead_flat"
+						]
+					],
+					"default": "soft",
+					"id": "lighting_mode",
+					"label": "Sun & shadow style",
+					"note": "Soft daylight casts clean, gentle shadows across buildings and trees; Angled casts richer comic-style daylight shadows with sunset; Overhead hides cast shadows directly under objects.",
+					"section": "Lighting",
+					"type": "choice"
+				},
+				{
+					"default": 0.0,
+					"id": "sunset",
+					"integer": false,
+					"label": "Sunrise and sunset",
+					"max": 1.0,
+					"max_label": "",
+					"min": 0.0,
+					"note": "Warm golden-hour transitions at dawn and dusk.",
+					"section": "Lighting",
+					"step": 0.05,
+					"type": "number",
+					"unit": ""
+				},
+				{
+					"default": true,
+					"id": "ao",
+					"label": "Ambient occlusion",
+					"note": "Soft ambient occlusion and contact shadows in crevices and beneath machines, belts, and trees.",
+					"section": "Lighting",
+					"type": "bool"
+				}
+			],
+			"version": "0.8.1"
+		},
+		"grim-industrial": {
+			"settings": [
+				{
+					"choices": [
+						[
+							"Dynamic by pollution",
+							"dynamic"
+						],
+						[
+							"Always full grim (static)",
+							"static"
+						]
+					],
+					"default": "dynamic",
+					"id": "pollution_mode",
+					"label": "Pollution mode",
+					"note": "Dynamic: the world starts natural and turns choked, scorched, and grim where Factorio pollution spreads. Static: scorched ground, withered plants, smog and grime everywhere, polluted or not.",
+					"section": "Pollution",
+					"type": "choice"
+				},
+				{
+					"default": 1.15,
+					"id": "pollution_sensitivity",
+					"integer": false,
+					"label": "Pollution sensitivity",
+					"max": 2.5,
+					"max_label": "",
+					"min": 0.35,
+					"note": "How quickly rising factory pollution drags the sky, ground, smoke plumes, and ash into full grim decay.",
+					"section": "Pollution",
+					"step": 0.05,
+					"type": "number",
+					"unit": ""
+				},
+				{
+					"default": 0.0,
+					"id": "pollution_floor",
+					"integer": false,
+					"label": "Clean-air grim floor",
+					"max": 0.6,
+					"max_label": "",
+					"min": 0.0,
+					"note": "0.0 keeps unpolluted wilderness natural and bright; raise for a baseline grim mood everywhere.",
+					"section": "Pollution",
+					"step": 0.05,
+					"type": "number",
+					"unit": ""
+				},
+				{
+					"default": 1.0,
+					"id": "foliage_wilt",
+					"integer": false,
+					"label": "Grass & foliage wilt",
+					"max": 1.5,
+					"max_label": "",
+					"min": 0.0,
+					"note": "Wilts, droops, and browns grass and ground plants (follows pollution in Dynamic mode; 0 leaves plants healthy).",
+					"section": "Pollution",
+					"step": 0.05,
+					"type": "number",
+					"unit": ""
+				},
+				{
+					"choices": [
+						[
+							"Choking Smog",
+							"smog"
+						],
+						[
+							"Rustbelt Decay",
+							"rustbelt"
+						],
+						[
+							"Bleak Ashfall",
+							"ashfall"
+						],
+						[
+							"Ember Forge",
+							"forge"
+						]
+					],
+					"default": "smog",
+					"id": "palette",
+					"label": "Mood preset",
+					"note": "Sets the industrial atmosphere and updates sliders below.",
+					"section": "Style",
+					"type": "choice"
+				},
+				{
+					"default": 1.0,
+					"id": "strength",
+					"integer": false,
+					"label": "Effect strength",
+					"max": 1.35,
+					"max_label": "",
+					"min": 0.0,
+					"note": "Overall blend of the Grim Industrial grade and overcast sky.",
+					"section": "Style",
+					"step": 0.05,
+					"type": "number",
+					"unit": ""
+				},
+				{
+					"default": 1.1400000000000001,
+					"id": "grime_contrast",
+					"integer": false,
+					"label": "Heavy contrast",
+					"max": 1.45,
+					"max_label": "",
+					"min": 0.9,
+					"note": "",
+					"section": "Style",
+					"step": 0.02,
+					"type": "number",
+					"unit": ""
+				},
+				{
+					"default": 0.6699999999999999,
+					"id": "saturation",
+					"integer": false,
+					"label": "Bleached saturation",
+					"max": 1.0,
+					"max_label": "",
+					"min": 0.25,
+					"note": "Drains life out of terrain and flora while preserving furnace fires.",
+					"section": "Style",
+					"step": 0.03,
+					"type": "number",
+					"unit": ""
+				},
+				{
+					"default": 0.36,
+					"id": "rust_warmth",
+					"integer": false,
+					"label": "Rust & iron patina",
+					"max": 0.9,
+					"max_label": "",
+					"min": 0.0,
+					"note": "",
+					"section": "Style",
+					"step": 0.04,
+					"type": "number",
+					"unit": ""
+				},
+				{
+					"default": 0.04,
+					"id": "grime_grain",
+					"integer": false,
+					"label": "Soot & film grain",
+					"max": 0.12,
+					"max_label": "",
+					"min": 0.0,
+					"note": "",
+					"section": "Style",
+					"step": 0.005,
+					"type": "number",
+					"unit": ""
+				},
+				{
+					"default": 0.5,
+					"id": "vignette",
+					"integer": false,
+					"label": "Oppressive vignette",
+					"max": 1.0,
+					"max_label": "",
+					"min": 0.0,
+					"note": "",
+					"section": "Style",
+					"step": 0.05,
+					"type": "number",
+					"unit": ""
+				},
+				{
+					"default": true,
+					"id": "smoke_cat_realistic",
+					"label": "Smoke: Furnaces, boilers & refineries",
+					"note": "Heavy combustion stacks and refineries (stone/steel furnaces, boilers, burner drills, oil refineries, chem plants, foundries, rocket silos).",
+					"section": "Building Smoke",
+					"type": "bool"
+				},
+				{
+					"default": true,
+					"id": "smoke_cat_steam",
+					"label": "Smoke: Steam engines & turbines",
+					"note": "Steam engines, steam turbines, reactors, and heating towers.",
+					"section": "Building Smoke",
+					"type": "bool"
+				},
+				{
+					"default": false,
+					"id": "smoke_cat_drills",
+					"label": "Smoke: Mining drills & pumpjacks",
+					"note": "Mining drills always emit ground dust while active; enabling this adds pumpjack exhaust and thickens drill dust.",
+					"section": "Building Smoke",
+					"type": "bool"
+				},
+				{
+					"default": false,
+					"id": "smoke_cat_electric_furnaces",
+					"label": "Smoke: Electric furnaces",
+					"note": "Electric furnaces venting residual slag fumes.",
+					"section": "Building Smoke",
+					"type": "bool"
+				},
+				{
+					"default": false,
+					"id": "smoke_cat_assemblers",
+					"label": "Smoke: Assemblers & general factories",
+					"note": "Assembling machines, crushers, recyclers, and other industrial machinery.",
+					"section": "Building Smoke",
+					"type": "bool"
+				},
+				{
+					"default": 200,
+					"id": "smoke_max_buildings",
+					"integer": true,
+					"label": "Max smoking buildings",
+					"max": 200.0,
+					"max_label": "All",
+					"min": 0.0,
+					"note": "Maximum number of buildings rendered with smoke plumes at once (largest and nearest chimneys first). Drag all the way right (All) to draw every matching building in range.",
+					"section": "Building Smoke",
+					"step": 1.0,
+					"type": "number",
+					"unit": ""
+				},
+				{
+					"default": true,
+					"id": "smoke_only_working",
+					"label": "Active machines only",
+					"note": "When on, plumes fizzle out when machines stop; when off, idle chimneys still vent a faint smolder.",
+					"section": "Building Smoke",
+					"type": "bool"
+				},
+				{
+					"default": 1.05,
+					"id": "plume_height_scale",
+					"integer": false,
+					"label": "Plume height",
+					"max": 2.2,
+					"max_label": "",
+					"min": 0.25,
+					"note": "Controls how high smoke plumes climb into the sky.",
+					"section": "Building Smoke",
+					"step": 0.05,
+					"type": "number",
+					"unit": ""
+				},
+				{
+					"default": 1.05,
+					"id": "plume_scale",
+					"integer": false,
+					"label": "Plume width & billow",
+					"max": 2.0,
+					"max_label": "",
+					"min": 0.3,
+					"note": "Controls how wide each rising smoke column billows out.",
+					"section": "Building Smoke",
+					"step": 0.05,
+					"type": "number",
+					"unit": ""
+				},
+				{
+					"default": 1.05,
+					"id": "plume_density",
+					"integer": false,
+					"label": "Smoke opacity & thickness",
+					"max": 1.6,
+					"max_label": "",
+					"min": 0.0,
+					"note": "0 turns building smoke off completely.",
+					"section": "Building Smoke",
+					"step": 0.05,
+					"type": "number",
+					"unit": ""
+				},
+				{
+					"default": 1.0,
+					"id": "smoke_rise_speed",
+					"integer": false,
+					"label": "Smoke rise speed",
+					"max": 2.2,
+					"max_label": "",
+					"min": 0.3,
+					"note": "",
+					"section": "Building Smoke",
+					"step": 0.05,
+					"type": "number",
+					"unit": ""
+				},
+				{
+					"default": 1.0,
+					"id": "smoke_wind_bend",
+					"integer": false,
+					"label": "Wind drift & bend",
+					"max": 2.0,
+					"max_label": "",
+					"min": 0.0,
+					"note": "0 rises straight up; higher values shear plumes harder across the sky.",
+					"section": "Building Smoke",
+					"step": 0.05,
+					"type": "number",
+					"unit": ""
+				},
+				{
+					"choices": [
+						[
+							"Match mood preset",
+							"preset"
+						],
+						[
+							"Pitch-black coal soot",
+							"coal"
+						],
+						[
+							"Heavy ash grey",
+							"ash"
+						],
+						[
+							"Rust & sulphur brown",
+							"rust"
+						],
+						[
+							"Pale industrial steam",
+							"steam"
+						]
+					],
+					"default": "preset",
+					"id": "smoke_color_style",
+					"label": "Smoke tint",
+					"note": "",
+					"section": "Building Smoke",
+					"type": "choice"
+				},
+				{
+					"default": 0.75,
+					"id": "smoke_ember_glow",
+					"integer": false,
+					"label": "Chimney ember glow",
+					"max": 2.0,
+					"max_label": "",
+					"min": 0.0,
+					"note": "Warm furnace hearth glow illuminating the base of chimney smoke.",
+					"section": "Building Smoke",
+					"step": 0.05,
+					"type": "number",
+					"unit": ""
+				},
+				{
+					"default": 320,
+					"id": "smoke_range",
+					"integer": true,
+					"label": "Smoke draw distance",
+					"max": 320.0,
+					"max_label": "Render distance",
+					"min": 40.0,
+					"note": "Maximum distance for building smoke plumes. Drag all the way right (Render distance) to scan all loaded chunks up to render distance.",
+					"section": "Building Smoke",
+					"step": 10.0,
+					"type": "number",
+					"unit": "tiles"
+				},
+				{
+					"default": 1.0,
+					"id": "ash_density",
+					"integer": false,
+					"label": "Ashfall & rising embers",
+					"max": 1.5,
+					"max_label": "",
+					"min": 0.0,
+					"note": "",
+					"section": "Atmosphere & Lighting",
+					"step": 0.05,
+					"type": "number",
+					"unit": ""
+				},
+				{
+					"default": 0.9,
+					"id": "smog_haze",
+					"integer": false,
+					"label": "Choking smog haze",
+					"max": 1.5,
+					"max_label": "",
+					"min": 0.0,
+					"note": "",
+					"section": "Atmosphere & Lighting",
+					"step": 0.05,
+					"type": "number",
+					"unit": ""
+				},
+				{
+					"default": 0.7000000000000001,
+					"id": "bloom",
+					"integer": false,
+					"label": "Furnace & spark glow",
+					"max": 1.5,
+					"max_label": "",
+					"min": 0.0,
+					"note": "",
+					"section": "Atmosphere & Lighting",
+					"step": 0.05,
+					"type": "number",
+					"unit": ""
+				},
+				{
+					"default": true,
+					"id": "overcast_sky",
+					"label": "Smog overcast skybox",
+					"note": "",
+					"section": "Atmosphere & Lighting",
+					"type": "bool"
+				},
+				{
+					"default": true,
+					"id": "ao",
+					"label": "Heavy contact occlusion",
+					"note": "",
+					"section": "Atmosphere & Lighting",
+					"type": "bool"
+				},
+				{
+					"default": 0.7000000000000001,
+					"id": "sunset",
+					"integer": false,
+					"label": "Polluted twilight sky",
+					"max": 1.0,
+					"max_label": "",
+					"min": 0.0,
+					"note": "",
+					"section": "Atmosphere & Lighting",
+					"step": 0.05,
+					"type": "number",
+					"unit": ""
+				}
+			],
+			"version": "0.2.0"
+		},
+		"immersive-enemies": {
+			"more_options": true,
+			"settings": [
+				{
+					"default": true,
+					"id": "ragdolls",
+					"label": "Enemy ragdolls",
+					"note": "Replace standard biter, spitter, worm, nest, and Gleba pentapod / egg-raft death collapses with 3D rigid-body ragdolls, spring/articulated legs, and burning-to-ash corpses.",
+					"section": "Ragdolls",
+					"type": "bool"
+				},
+				{
+					"default": 1.0,
+					"id": "ragdoll_force",
+					"integer": false,
+					"label": "Launch force",
+					"max": 2.0,
+					"max_label": "",
+					"min": 0.5,
+					"note": "Multiplier on weapon launch impulse and tumble spin when an enemy dies.",
+					"section": "Ragdolls",
+					"step": 0.05,
+					"type": "number",
+					"unit": ""
+				},
+				{
+					"default": true,
+					"id": "spread_deaths",
+					"label": "Spread death effects over frames",
+					"note": "When many enemies die in the same frame (explosives into a horde), draw the first two at once and the rest over the next few frames, nearest and biggest first, with simpler bodies for a big crowd, so the game doesn't stutter. Off draws every death at once, as before (--enemies-burst=old).",
+					"section": "Ragdolls",
+					"type": "bool"
+				},
+				{
+					"default": 32,
+					"id": "max_ragdolls",
+					"integer": true,
+					"label": "Max active ragdolls",
+					"max": 64.0,
+					"max_label": "",
+					"min": 8.0,
+					"note": "Maximum simultaneously simulated ragdolls (excess deaths fall back cleanly to Zenith's default corpse).",
+					"section": "Ragdolls",
+					"step": 1.0,
+					"type": "number",
+					"unit": ""
+				},
+				{
+					"default": true,
+					"id": "gore",
+					"label": "Blood & splatter",
+					"note": "Directional ichor/hemolymph spray on hit/death for Nauvis & Gleba enemies, live & corpse wounds, ground splatter decals, and ragdoll bounce smears.",
+					"section": "Blood & Gore",
+					"type": "bool"
+				},
+				{
+					"default": true,
+					"id": "gibs",
+					"label": "Explosive gibs",
+					"note": "Split biters, spitters, worms, nests, wrigglers, strafers, and egg rafts on explosive/overkill kills, detach legs/egg sacs by damage intensity, and spawn 3D bouncing chitin and gore shards.",
+					"section": "Blood & Gore",
+					"type": "bool"
+				},
+				{
+					"choices": [
+						[
+							"Low",
+							"low"
+						],
+						[
+							"Standard",
+							"standard"
+						],
+						[
+							"High",
+							"high"
+						]
+					],
+					"default": "standard",
+					"id": "gore_level",
+					"label": "Gore level",
+					"note": "Scales droplet, splatter, and gib counts.",
+					"section": "Blood & Gore",
+					"type": "choice"
+				},
+				{
+					"default": 1.0,
+					"id": "blood_amount",
+					"integer": false,
+					"label": "Blood amount",
+					"max": 2.0,
+					"max_label": "",
+					"min": 0.0,
+					"note": "Scales blood coverage on enemies, ragdolls, puddles, droplets, and ground splatters (0 disables blood).",
+					"section": "Blood & Gore",
+					"step": 0.05,
+					"type": "number",
+					"unit": ""
+				},
+				{
+					"default": true,
+					"id": "acid_goo",
+					"label": "Slimy acid goo",
+					"note": "Replace flat spitter, worm & stomper acid particles with 3D wobbling slime globs, splash crowns, and bubbling swamp-green ground pools.",
+					"section": "Acid & Fluids",
+					"type": "bool"
+				},
+				{
+					"default": true,
+					"id": "animations",
+					"label": "Reworked enemy animations",
+					"note": "Tier-weighted gait speed, turn banking, acceleration/lunge pitch, attack boost, and directional hit-flinch for biters, spitters, and Gleba wrigglers.",
+					"section": "Animations",
+					"type": "bool"
+				},
+				{
+					"default": true,
+					"id": "use_reworked_biters",
+					"label": "Reworked enemy models",
+					"note": "Use Zenith's reworked watertight Placeholders models for biters, spitters, worms, nests, and ragdolls.",
+					"section": "Models",
+					"type": "bool"
+				}
+			],
+			"version": "0.1.4"
+		},
+		"immersive-weather": {
+			"more_options": true,
+			"settings": [
+				{
+					"choices": [
+						[
+							"Dynamic",
+							"dynamic"
+						],
+						[
+							"Locked",
+							"locked"
+						]
+					],
+					"default": "dynamic",
+					"id": "mode",
+					"label": "Weather cycle",
+					"note": "Dynamic evolves through Nauvis weather over time; Locked holds one chosen weather.",
+					"section": "Weather Cycle",
+					"type": "choice"
+				},
+				{
+					"choices": [
+						[
+							"Open Skies",
+							"open_skies"
+						],
+						[
+							"Sunny",
+							"sunny"
+						],
+						[
+							"Fair",
+							"fair"
+						],
+						[
+							"Partly Cloudy",
+							"partly_cloudy"
+						],
+						[
+							"Hazy Sun",
+							"hazy_sun"
+						],
+						[
+							"Overcast",
+							"overcast"
+						],
+						[
+							"Heavy Overcast",
+							"heavy_overcast"
+						],
+						[
+							"Light Drizzle",
+							"light_drizzle"
+						],
+						[
+							"Steady Rain",
+							"steady_rain"
+						],
+						[
+							"Heavy Downpour",
+							"heavy_downpour"
+						],
+						[
+							"Thunderstorm",
+							"thunderstorm"
+						],
+						[
+							"Severe Thunderstorm",
+							"severe_thunderstorm"
+						]
+					],
+					"default": "fair",
+					"id": "locked_weather",
+					"label": "Locked weather",
+					"note": "Weather held when Weather cycle is set to Locked.",
+					"section": "Weather Cycle",
+					"type": "choice"
+				},
+				{
+					"default": 8.0,
+					"id": "cycle_minutes",
+					"integer": false,
+					"label": "Weather duration",
+					"max": 30.0,
+					"max_label": "",
+					"min": 1.0,
+					"note": "Average time spent in each weather state before shifting.",
+					"section": "Weather Cycle",
+					"step": 1.0,
+					"type": "number",
+					"unit": "min"
+				},
+				{
+					"default": 30.0,
+					"id": "transition_seconds",
+					"integer": false,
+					"label": "Transition time",
+					"max": 120.0,
+					"max_label": "",
+					"min": 2.0,
+					"note": "Seconds to smoothly blend from one weather state to the next.",
+					"section": "Weather Cycle",
+					"step": 2.0,
+					"type": "number",
+					"unit": "s"
+				},
+				{
+					"default": true,
+					"id": "allow_hazy",
+					"label": "Allow hazy sun",
+					"note": "Include warm Hazy Sun weather in the dynamic cycle.",
+					"section": "Weather Cycle",
+					"type": "bool"
+				},
+				{
+					"default": true,
+					"id": "allow_overcast",
+					"label": "Allow overcast skies",
+					"note": "Include Overcast and Heavy Overcast skies in the dynamic cycle.",
+					"section": "Weather Cycle",
+					"type": "bool"
+				},
+				{
+					"default": true,
+					"id": "allow_rain",
+					"label": "Allow rain",
+					"note": "Include Light Drizzle, Steady Rain, and Heavy Downpour in the dynamic cycle.",
+					"section": "Weather Cycle",
+					"type": "bool"
+				},
+				{
+					"default": true,
+					"id": "allow_storms",
+					"label": "Allow thunderstorms",
+					"note": "Include Thunderstorm and Severe Thunderstorm in the dynamic cycle.",
+					"section": "Weather Cycle",
+					"type": "bool"
+				},
+				{
+					"default": 4.0,
+					"id": "dry_minutes",
+					"integer": false,
+					"label": "Drying time",
+					"max": 20.0,
+					"max_label": "",
+					"min": 0.5,
+					"note": "Minutes for wet surfaces to dry in full sun once rain stops (puddles linger longer, dim skies dry slower).",
+					"section": "Weather Cycle",
+					"step": 0.5,
+					"type": "number",
+					"unit": "min"
+				},
+				{
+					"default": 1.0,
+					"id": "cloud_strength",
+					"integer": false,
+					"label": "Cloud strength",
+					"max": 1.5,
+					"max_label": "",
+					"min": 0.0,
+					"note": "Strength of weather cloud density and cloud shadows (0 hides weather clouds).",
+					"section": "Sky & Atmosphere",
+					"step": 0.05,
+					"type": "number",
+					"unit": ""
+				},
+				{
+					"default": 1.0,
+					"id": "mood_strength",
+					"integer": false,
+					"label": "Lighting mood",
+					"max": 1.5,
+					"max_label": "",
+					"min": 0.0,
+					"note": "How strongly sun dimming, sky tints, and shadow softness follow the weather.",
+					"section": "Sky & Atmosphere",
+					"step": 0.05,
+					"type": "number",
+					"unit": ""
+				},
+				{
+					"default": 1.0,
+					"id": "fog_strength",
+					"integer": false,
+					"label": "Fog & mist",
+					"max": 2.0,
+					"max_label": "",
+					"min": 0.0,
+					"note": "Multiplier on atmospheric mist and distance fog added by overcast and hazy weather.",
+					"section": "Sky & Atmosphere",
+					"step": 0.05,
+					"type": "number",
+					"unit": ""
+				},
+				{
+					"default": 1.0,
+					"id": "wind_strength",
+					"integer": false,
+					"label": "Wind strength",
+					"max": 2.0,
+					"max_label": "",
+					"min": 0.0,
+					"note": "Multiplier on cloud drift speed and 3D grass wind sway.",
+					"section": "Sky & Atmosphere",
+					"step": 0.05,
+					"type": "number",
+					"unit": ""
+				},
+				{
+					"default": true,
+					"id": "rain_enabled",
+					"label": "Rain",
+					"note": "Show 3D rainfall (also gates splashes and ripples) during rainy weather.",
+					"section": "Rain Effects",
+					"type": "bool"
+				},
+				{
+					"default": 1.0,
+					"id": "rain_density",
+					"integer": false,
+					"label": "Rain density",
+					"max": 2.0,
+					"max_label": "",
+					"min": 0.25,
+					"note": "Multiplier on the number of falling raindrops.",
+					"section": "Rain Effects",
+					"step": 0.05,
+					"type": "number",
+					"unit": ""
+				},
+				{
+					"default": 1.0,
+					"id": "rain_visibility",
+					"integer": false,
+					"label": "Rain visibility",
+					"max": 2.0,
+					"max_label": "",
+					"min": 0.25,
+					"note": "Multiplier on how bright and opaque the raindrop streaks look.",
+					"section": "Rain Effects",
+					"step": 0.05,
+					"type": "number",
+					"unit": ""
+				},
+				{
+					"default": true,
+					"id": "splashes_enabled",
+					"label": "Ground splashes",
+					"note": "Draw small splashes where raindrops hit the ground.",
+					"section": "Rain Effects",
+					"type": "bool"
+				},
+				{
+					"default": 1.0,
+					"id": "splash_density",
+					"integer": false,
+					"label": "Splash density",
+					"max": 2.0,
+					"max_label": "",
+					"min": 0.25,
+					"note": "Multiplier on the number of ground splashes.",
+					"section": "Rain Effects",
+					"step": 0.05,
+					"type": "number",
+					"unit": ""
+				},
+				{
+					"default": true,
+					"id": "ground_wetness_enabled",
+					"label": "Wet ground",
+					"note": "Darken and gloss terrain while it is wet from rain.",
+					"section": "Wet Surfaces & Puddles",
+					"type": "bool"
+				},
+				{
+					"default": true,
+					"id": "model_wetness_enabled",
+					"label": "Wet buildings & objects",
+					"note": "Darken and gloss entity models, trees, and the character while wet.",
+					"section": "Wet Surfaces & Puddles",
+					"type": "bool"
+				},
+				{
+					"default": 1.0,
+					"id": "wetness_strength",
+					"integer": false,
+					"label": "Wetness strength",
+					"max": 1.5,
+					"max_label": "",
+					"min": 0.0,
+					"note": "Multiplier on how wet surfaces get.",
+					"section": "Wet Surfaces & Puddles",
+					"step": 0.05,
+					"type": "number",
+					"unit": ""
+				},
+				{
+					"default": 0.45,
+					"id": "wet_darken",
+					"integer": false,
+					"label": "Wet darkening",
+					"max": 1.0,
+					"max_label": "",
+					"min": 0.0,
+					"note": "How much wet surfaces darken.",
+					"section": "Wet Surfaces & Puddles",
+					"step": 0.05,
+					"type": "number",
+					"unit": ""
+				},
+				{
+					"default": true,
+					"id": "ground_puddles_enabled",
+					"label": "Ground puddles",
+					"note": "Reflective puddles collect on flat terrain after sustained rain and linger as it dries.",
+					"section": "Wet Surfaces & Puddles",
+					"type": "bool"
+				},
+				{
+					"default": 1.0,
+					"id": "puddle_amount",
+					"integer": false,
+					"label": "Puddle amount",
+					"max": 1.5,
+					"max_label": "",
+					"min": 0.0,
+					"note": "Multiplier on how much of the ground puddles cover.",
+					"section": "Wet Surfaces & Puddles",
+					"step": 0.05,
+					"type": "number",
+					"unit": ""
+				},
+				{
+					"default": 0.12,
+					"id": "puddle_scale",
+					"integer": false,
+					"label": "Puddle size",
+					"max": 0.3,
+					"max_label": "",
+					"min": 0.04,
+					"note": "Noise scale of puddle shapes (lower makes larger, broader puddles).",
+					"section": "Wet Surfaces & Puddles",
+					"step": 0.01,
+					"type": "number",
+					"unit": ""
+				},
+				{
+					"default": 0.8500000000000001,
+					"id": "puddle_reflect",
+					"integer": false,
+					"label": "Puddle reflectivity",
+					"max": 1.5,
+					"max_label": "",
+					"min": 0.0,
+					"note": "How mirror-like puddle surfaces look.",
+					"section": "Wet Surfaces & Puddles",
+					"step": 0.05,
+					"type": "number",
+					"unit": ""
+				},
+				{
+					"default": true,
+					"id": "model_puddles_enabled",
+					"label": "Puddles on models",
+					"note": "Water pools on flat tops of buildings and objects.",
+					"section": "Wet Surfaces & Puddles",
+					"type": "bool"
+				},
+				{
+					"default": 1.0,
+					"id": "model_puddles_strength",
+					"integer": false,
+					"label": "Model puddle strength",
+					"max": 1.5,
+					"max_label": "",
+					"min": 0.0,
+					"note": "",
+					"section": "Wet Surfaces & Puddles",
+					"step": 0.05,
+					"type": "number",
+					"unit": ""
+				},
+				{
+					"default": true,
+					"id": "rain_ripples_enabled",
+					"label": "Rain ripples",
+					"note": "Concentric ripples from raindrops landing in puddles and wet surfaces while it rains.",
+					"section": "Wet Surfaces & Puddles",
+					"type": "bool"
+				},
+				{
+					"default": 1.0,
+					"id": "rain_ripples_strength",
+					"integer": false,
+					"label": "Ripple strength",
+					"max": 1.5,
+					"max_label": "",
+					"min": 0.0,
+					"note": "",
+					"section": "Wet Surfaces & Puddles",
+					"step": 0.05,
+					"type": "number",
+					"unit": ""
+				},
+				{
+					"default": true,
+					"id": "vehicle_puddle_splashes_enabled",
+					"label": "Vehicle puddle splashes",
+					"note": "Show 3D splashes and terrain puddle ripples when vehicles drive through puddles.",
+					"section": "Wet Surfaces & Puddles",
+					"type": "bool"
+				},
+				{
+					"default": 1.0,
+					"id": "vehicle_puddle_splash_strength",
+					"integer": false,
+					"label": "Vehicle splash strength",
+					"max": 2.0,
+					"max_label": "",
+					"min": 0.0,
+					"note": "",
+					"section": "Wet Surfaces & Puddles",
+					"step": 0.05,
+					"type": "number",
+					"unit": ""
+				},
+				{
+					"default": true,
+					"id": "vehicle_puddle_rumble_enabled",
+					"label": "Vehicle puddle impact shudder",
+					"note": "Subtle driver-seat shudder when hitting a puddle at speed.",
+					"section": "Wet Surfaces & Puddles",
+					"type": "bool"
+				},
+				{
+					"default": true,
+					"id": "lightning_enabled",
+					"label": "Lightning",
+					"note": "Allow cloud-to-cloud flashes, 3D bolts, and thunder during thunderstorms.",
+					"section": "Thunderstorms & Lightning",
+					"type": "bool"
+				},
+				{
+					"default": true,
+					"id": "lightning_bolts_enabled",
+					"label": "3D lightning bolts",
+					"note": "Draw jagged 3D lightning bolts down from storm clouds (visual only, zero game damage).",
+					"section": "Thunderstorms & Lightning",
+					"type": "bool"
+				},
+				{
+					"default": 1.0,
+					"id": "lightning_frequency",
+					"integer": false,
+					"label": "Strike frequency",
+					"max": 2.0,
+					"max_label": "",
+					"min": 0.25,
+					"note": "Multiplier on how often lightning strikes during storms.",
+					"section": "Thunderstorms & Lightning",
+					"step": 0.05,
+					"type": "number",
+					"unit": ""
+				},
+				{
+					"default": 0.75,
+					"id": "flash_brightness",
+					"integer": false,
+					"label": "Flash brightness",
+					"max": 1.5,
+					"max_label": "",
+					"min": 0.0,
+					"note": "Brightness of full-sky/cloud lightning flashes (0 disables full-sky flashes for photosensitivity).",
+					"section": "Thunderstorms & Lightning",
+					"step": 0.05,
+					"type": "number",
+					"unit": ""
+				},
+				{
+					"default": true,
+					"id": "camera_rumble_enabled",
+					"label": "Thunder camera rumble",
+					"note": "Subtle temporary camera shake when close thunder hits.",
+					"section": "Thunderstorms & Lightning",
+					"type": "bool"
+				},
+				{
+					"default": 0.45,
+					"id": "camera_rumble_strength",
+					"integer": false,
+					"label": "Rumble strength",
+					"max": 1.5,
+					"max_label": "",
+					"min": 0.0,
+					"note": "",
+					"section": "Thunderstorms & Lightning",
+					"step": 0.05,
+					"type": "number",
+					"unit": ""
+				},
+				{
+					"default": "",
+					"id": "strike_list",
+					"label": "Strike list (file)",
+					"note": "Timed strikes for a filmed scene: a JSON file (README, \"Timed strikes\"), from the add-on's folder unless a full path. They fire on the game's tick from --cue-tick, the same every run; random strikes are off while a list is loaded. --weather-strikes=<file> wins over this.",
+					"placeholder": "strikes.json",
+					"section": "Thunderstorms & Lightning",
+					"type": "text"
+				},
+				{
+					"default": true,
+					"id": "audio_enabled",
+					"label": "Weather audio",
+					"note": "Play ambient wind, rain, and thunder audio on Nauvis (follows Zenith's Ambient volume slider).",
+					"section": "Audio",
+					"type": "bool"
+				},
+				{
+					"default": 0.55,
+					"id": "audio_volume",
+					"integer": false,
+					"label": "Master weather volume",
+					"max": 1.0,
+					"max_label": "",
+					"min": 0.0,
+					"note": "",
+					"section": "Audio",
+					"step": 0.05,
+					"type": "number",
+					"unit": ""
+				},
+				{
+					"default": 0.7000000000000001,
+					"id": "wind_volume",
+					"integer": false,
+					"label": "Wind volume",
+					"max": 1.0,
+					"max_label": "",
+					"min": 0.0,
+					"note": "",
+					"section": "Audio",
+					"step": 0.05,
+					"type": "number",
+					"unit": ""
+				},
+				{
+					"choices": [
+						[
+							"New (roar with gusts)",
+							"new"
+						],
+						[
+							"Classic (whistle loop)",
+							"classic"
+						]
+					],
+					"default": "new",
+					"id": "storm_wind",
+					"label": "Storm wind",
+					"note": "New: a broad roar made at start, with gusts that never repeat the same way. Classic: the 0.3.1 whistle loop. --weather-wind=old forces Classic.",
+					"section": "Audio",
+					"type": "choice"
+				},
+				{
+					"choices": [
+						[
+							"Soft (tilted down, more headroom)",
+							"soft"
+						],
+						[
+							"Original (Weather Elements as recorded)",
+							"original"
+						]
+					],
+					"default": "soft",
+					"id": "sound_tone",
+					"label": "Rain and wind tone",
+					"note": "Soft: the rain and wind loops with their top end eased and the loudest peaks 5 dB lower. Original: the files as first bundled. --weather-sounds=original forces Original.",
+					"section": "Audio",
+					"type": "choice"
+				},
+				{
+					"default": 0.8,
+					"id": "rain_volume",
+					"integer": false,
+					"label": "Rain volume",
+					"max": 1.0,
+					"max_label": "",
+					"min": 0.0,
+					"note": "",
+					"section": "Audio",
+					"step": 0.05,
+					"type": "number",
+					"unit": ""
+				},
+				{
+					"default": 0.8500000000000001,
+					"id": "thunder_volume",
+					"integer": false,
+					"label": "Thunder volume",
+					"max": 1.0,
+					"max_label": "",
+					"min": 0.0,
+					"note": "",
+					"section": "Audio",
+					"step": 0.05,
+					"type": "number",
+					"unit": ""
+				},
+				{
+					"default": false,
+					"id": "use_factorio_audio",
+					"label": "Use Factorio rain & thunder audio",
+					"note": "Use Factorio Space Age's rain and thunder sounds from your own install when present; falls back to the bundled Weather Elements audio automatically.",
+					"section": "Audio",
+					"type": "bool"
+				},
+				{
+					"default": true,
+					"id": "vehicle_puddle_audio_enabled",
+					"label": "Vehicle puddle audio",
+					"note": "Play wet spray and puddle impact sounds on the Effects bus.",
+					"section": "Audio",
+					"type": "bool"
+				},
+				{
+					"choices": [
+						[
+							"Entering a puddle",
+							"entries"
+						],
+						[
+							"Every wheel and track (0.3.5)",
+							"every"
+						]
+					],
+					"default": "entries",
+					"id": "vehicle_puddle_impacts",
+					"label": "Puddle impact sounds",
+					"note": "Entering a puddle: a car or tank thumps when it drives into a puddle from dry ground, at most once a second or so. Every wheel and track: each wheel's or track's entry thumps, which over small puddles sounds like footsteps. --weather-impacts=every forces it.",
+					"section": "Audio",
+					"type": "choice"
+				}
+			],
+			"version": "0.3.6"
+		},
+		"terrain-elevation": {
+			"settings": [
+				{
+					"default": true,
+					"id": "enabled",
+					"label": "Hills",
+					"note": "Draws hills under the factory. Factorio itself stays flat.",
+					"section": "Terrain",
+					"type": "bool"
+				},
+				{
+					"default": 6.0,
+					"id": "height",
+					"integer": false,
+					"label": "Hill height",
+					"max": 16.0,
+					"max_label": "",
+					"min": 0.0,
+					"note": "The highest the hills rise. Keep it low for belts and rails to look right on slopes.",
+					"section": "Terrain",
+					"step": 0.5,
+					"type": "number",
+					"unit": "tiles"
+				},
+				{
+					"default": 192.0,
+					"id": "hill_size",
+					"integer": false,
+					"label": "Hill size",
+					"max": 480.0,
+					"max_label": "",
+					"min": 48.0,
+					"note": "How wide a hill is. Wider hills are gentler slopes.",
+					"section": "Terrain",
+					"step": 8.0,
+					"type": "number",
+					"unit": "tiles"
+				},
+				{
+					"default": 1.0,
+					"id": "detail",
+					"integer": false,
+					"label": "Small bumps",
+					"max": 1.0,
+					"max_label": "",
+					"min": 0.0,
+					"note": "Little rises and dips on top of the hills.",
+					"section": "Terrain",
+					"step": 0.05,
+					"type": "number",
+					"unit": ""
+				},
+				{
+					"default": 28.0,
+					"id": "shore",
+					"integer": false,
+					"label": "Flat ground by water",
+					"max": 96.0,
+					"max_label": "",
+					"min": 0.0,
+					"note": "How far from lakes and the sea the ground slopes down to the water's level.",
+					"section": "Terrain",
+					"step": 4.0,
+					"type": "number",
+					"unit": "tiles"
+				},
+				{
+					"default": 2.0,
+					"id": "cliff_height",
+					"integer": false,
+					"label": "Cliff height",
+					"max": 8.0,
+					"max_label": "",
+					"min": 0.0,
+					"note": "How much higher the ground is on a cliff's high side. 0: cliffs on the hills as they are.",
+					"section": "Cliffs",
+					"step": 0.5,
+					"type": "number",
+					"unit": "tiles"
+				},
+				{
+					"default": true,
+					"id": "cliff_seat",
+					"label": "Step on the cliff's line",
+					"note": "The ground steps up right at the cliff's line, so the rock's whole face shows. Off: the step under the rock's front, as before 0.1.7 (a south-facing cliff's face half buried).",
+					"section": "Cliffs",
+					"type": "bool"
+				},
+				{
+					"default": true,
+					"id": "cliff_trace",
+					"label": "Step follows the rock",
+					"note": "The step follows each cliff's own rock, round its corners and to a chain's end, and only the cliff beside it decides which side the ground is on. Off: as 0.1.7 (a groove a tile or two in front of the rock, where the cliffs round it lifted the ground; corners' steps off their rock).",
+					"section": "Cliffs",
+					"type": "bool"
+				},
+				{
+					"default": true,
+					"id": "cliff_ground",
+					"label": "Bare ground by cliffs",
+					"note": "The ground at a cliff's foot and along its top drawn as bare rock and dirt, as Factorio's cliffs' scree. Needs a Zenith that reads it (0.2.3); its own switch: --cliff-ground-tint=off.",
+					"section": "Cliffs",
+					"type": "bool"
+				},
+				{
+					"default": true,
+					"id": "responsive",
+					"label": "Hills arrive with the chunks",
+					"note": "Works out the hills at once when the view moves to new ground, ahead of the way it moves. Off: as before, once the chunks' reading settles (up to 8 s while moving).",
+					"section": "Terrain",
+					"type": "bool"
+				},
+				{
+					"default": 0.6000000000000001,
+					"id": "fade_in",
+					"integer": false,
+					"label": "Fade new hills in",
+					"max": 2.0,
+					"max_label": "",
+					"min": 0.0,
+					"note": "New hills rise over this time instead of popping up. 0: at once, as before.",
+					"section": "Terrain",
+					"step": 0.1,
+					"type": "number",
+					"unit": "s"
+				},
+				{
+					"default": true,
+					"id": "level_buildings",
+					"label": "Level the ground under buildings",
+					"note": "Flattens the hills under every building, belts, rails and pipes included, blending back into them around it.",
+					"section": "Terrain",
+					"type": "bool"
+				},
+				{
+					"default": true,
+					"id": "patch_buildings",
+					"label": "Quick building updates",
+					"note": "A building placed or removed redoes only the ground round it, and nothing is sent when no height changed. Off: the whole field again, faded in, as before 0.1.9.",
+					"section": "Terrain",
+					"type": "bool"
+				},
+				{
+					"default": true,
+					"id": "batch_changes",
+					"label": "Calm redraws",
+					"note": "Cliffs and water found while exploring are gathered into one new field when you stop, not one every few seconds. Off: as before 0.1.9.",
+					"section": "Terrain",
+					"type": "bool"
+				},
+				{
+					"default": true,
+					"id": "disk_cache",
+					"label": "Keep hills on disk",
+					"note": "Finished hills are kept in Zenith's user data (addons-data/terrain-elevation/fields), so a start or a return to a place shows them at once, and only what changed there is worked out again. Off: as before 0.1.10.",
+					"section": "Speed",
+					"type": "bool"
+				},
+				{
+					"default": 512.0,
+					"id": "disk_cache_mb",
+					"integer": false,
+					"label": "Disk space for hills",
+					"max": 4096.0,
+					"max_label": "",
+					"min": 64.0,
+					"note": "The most the kept hills take on disk (about 10-20 MB a place); the oldest go first.",
+					"section": "Speed",
+					"step": 64.0,
+					"type": "number",
+					"unit": "MB"
+				},
+				{
+					"default": true,
+					"id": "memory_cache",
+					"label": "Keep places in memory",
+					"note": "The last few places' hills, cliffs and water kept in memory (about 14 MB each), so going back works out only what changed. Off: as before 0.1.10.",
+					"section": "Speed",
+					"type": "bool"
+				},
+				{
+					"default": true,
+					"id": "quick_start",
+					"label": "Hills at once on start",
+					"note": "With no hills kept for the place, the hills alone are drawn as soon as the game starts, and cliffs, water and buildings follow once the ground near you is read. Off: as before 0.1.10 (the first hills wait up to a second for it).",
+					"section": "Speed",
+					"type": "bool"
+				},
+				{
+					"default": false,
+					"id": "field_notes",
+					"label": "Note each field in the log",
+					"note": "A line in Zenith's log for every new field (where, its cliffs, water and buildings, how long it took). Off: only the first, as Zenith's log can be slow to write (a log on a hard disk froze the picture for a tenth of a second to a second each time). On: as before 0.1.12.",
+					"section": "Speed",
+					"type": "bool"
+				},
+				{
+					"default": true,
+					"id": "zenith_jobs",
+					"label": "Work on Zenith's job threads",
+					"note": "Works the hills out and keeps them on Zenith's own job threads, which never hold up drawing (a Zenith with add-on API 1.96). Off, or on an older Zenith: Godot's shared threads, as before 0.1.13.",
+					"section": "Speed",
+					"type": "bool"
+				},
+				{
+					"default": true,
+					"id": "window_redo",
+					"label": "Redo only round changes",
+					"note": "Cliffs or water found in a few chunks work out only the ground round those chunks again (the same heights). Off: the whole field's cliffs and water, as before 0.1.13.",
+					"section": "Speed",
+					"type": "bool"
+				},
+				{
+					"default": true,
+					"id": "quick_terraces",
+					"label": "Terraces with their cliffs",
+					"note": "With 'Redo only round changes', cliffs and water found close together are drawn within about 2 s, even while moving. Off: once things are calm (up to 15 s), as before 0.1.13.",
+					"section": "Terrain",
+					"type": "bool"
+				},
+				{
+					"default": true,
+					"id": "pad_cache",
+					"label": "Buildings kept per chunk",
+					"note": "Each chunk's buildings kept in a compact list, so a new field gathers them quickly. Off: as before 0.1.13.",
+					"section": "Speed",
+					"type": "bool"
+				},
+				{
+					"default": true,
+					"id": "disk_overlap",
+					"label": "Fewer kept places on disk",
+					"note": "A place isn't written to disk when one written this session covers three quarters of it or more. Off: every place written, as before 0.1.13.",
+					"section": "Speed",
+					"type": "bool"
+				}
+			],
+			"version": "0.1.14"
+		},
+		"tooltips": {
+			"settings": [
+				{
+					"default": 100,
+					"id": "size_pct",
+					"integer": true,
+					"label": "Tooltip size",
+					"max": 150.0,
+					"max_label": "",
+					"min": 75.0,
+					"note": "",
+					"section": "Cursor",
+					"step": 5.0,
+					"type": "number",
+					"unit": "%"
+				},
+				{
+					"default": 18,
+					"id": "offset",
+					"integer": true,
+					"label": "Distance from pointer",
+					"max": 48.0,
+					"max_label": "",
+					"min": 4.0,
+					"note": "",
+					"section": "Cursor",
+					"step": 1.0,
+					"type": "number",
+					"unit": "px"
+				},
+				{
+					"default": true,
+					"id": "machines",
+					"label": "Show machine tooltip",
+					"note": "",
+					"section": "Machine cursor",
+					"type": "bool"
+				},
+				{
+					"default": true,
+					"id": "buildings",
+					"label": "Buildings, chests, belts & trains",
+					"note": "",
+					"section": "Machine cursor",
+					"type": "bool"
+				},
+				{
+					"default": false,
+					"id": "belts",
+					"label": "Transport belt tooltip",
+					"note": "",
+					"section": "Machine cursor",
+					"type": "bool"
+				},
+				{
+					"default": true,
+					"id": "inputs",
+					"label": "Ingredient / input icons",
+					"note": "",
+					"section": "Machine cursor",
+					"type": "bool"
+				},
+				{
+					"default": true,
+					"id": "input_counts",
+					"label": "Input quantities",
+					"note": "",
+					"section": "Machine cursor",
+					"type": "bool"
+				},
+				{
+					"default": true,
+					"id": "output_counts",
+					"label": "Output / metric quantities",
+					"note": "",
+					"section": "Machine cursor",
+					"type": "bool"
+				},
+				{
+					"default": true,
+					"id": "speed",
+					"label": "Speed",
+					"note": "",
+					"section": "Machine cursor",
+					"type": "bool"
+				},
+				{
+					"default": true,
+					"id": "progress",
+					"label": "Progress bar",
+					"note": "",
+					"section": "Machine cursor",
+					"type": "bool"
+				},
+				{
+					"default": true,
+					"id": "time",
+					"label": "Bar label",
+					"note": "",
+					"section": "Machine cursor",
+					"type": "bool"
+				},
+				{
+					"default": true,
+					"id": "percent",
+					"label": "Progress percentage",
+					"note": "",
+					"section": "Machine cursor",
+					"type": "bool"
+				},
+				{
+					"default": true,
+					"id": "fluids",
+					"label": "Compact fluid tooltip",
+					"note": "",
+					"section": "Fluids",
+					"type": "bool"
+				},
+				{
+					"default": true,
+					"id": "capacity",
+					"label": "Fluid capacity",
+					"note": "",
+					"section": "Fluids",
+					"type": "bool"
+				},
+				{
+					"default": false,
+					"id": "temperature",
+					"label": "Fluid temperature",
+					"note": "",
+					"section": "Fluids",
+					"type": "bool"
+				},
+				{
+					"default": true,
+					"id": "details",
+					"label": "Use detailed panel",
+					"note": "",
+					"section": "Machine side panel",
+					"type": "bool"
+				},
+				{
+					"default": true,
+					"id": "owners",
+					"label": "Mod names",
+					"note": "",
+					"section": "Machine side panel",
+					"type": "bool"
+				},
+				{
+					"default": true,
+					"id": "status",
+					"label": "Machine status",
+					"note": "",
+					"section": "Machine side panel",
+					"type": "bool"
+				},
+				{
+					"default": true,
+					"id": "panel_speed",
+					"label": "Speed",
+					"note": "",
+					"section": "Machine side panel",
+					"type": "bool"
+				},
+				{
+					"default": true,
+					"id": "rates",
+					"label": "Production rates",
+					"note": "",
+					"section": "Machine side panel",
+					"type": "bool"
+				},
+				{
+					"default": true,
+					"id": "quality",
+					"label": "Quality",
+					"note": "",
+					"section": "Machine side panel",
+					"type": "bool"
+				},
+				{
+					"default": true,
+					"id": "pollution",
+					"label": "Pollution",
+					"note": "",
+					"section": "Machine side panel",
+					"type": "bool"
+				},
+				{
+					"default": true,
+					"id": "finished",
+					"label": "Products / kills",
+					"note": "",
+					"section": "Machine side panel",
+					"type": "bool"
+				},
+				{
+					"default": true,
+					"id": "contents",
+					"label": "Inventory",
+					"note": "",
+					"section": "Machine side panel",
+					"type": "bool"
+				},
+				{
+					"default": true,
+					"id": "last",
+					"label": "Last user",
+					"note": "",
+					"section": "Machine side panel",
+					"type": "bool"
+				},
+				{
+					"default": true,
+					"id": "health",
+					"label": "Health",
+					"note": "",
+					"section": "Machine side panel",
+					"type": "bool"
+				},
+				{
+					"default": true,
+					"id": "electricity",
+					"label": "Energy",
+					"note": "",
+					"section": "Machine side panel",
+					"type": "bool"
+				}
+			],
+			"version": "0.1.0"
+		}
+	},
+	"format": 1
+}

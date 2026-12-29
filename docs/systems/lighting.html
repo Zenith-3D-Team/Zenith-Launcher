@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Light, sky and weather</title>
+<meta name="zenith-doc" content="group=World and graphics; order=502; summary=Day and night, shadows, lamps, clouds and rain.">
+<style>
+/* shared by every page: keep the same in all of them */
+:root{--bg:#f1f3f6;--panel:#ffffff;--fg:#161a1f;--muted:#556071;--line:#dfe3e9;--accent:#2160e0;--accent2:#c2410c;--ok:#0b7a4b;--warn:#b45309;--code:#e8ecf2;--tint:#e7eefc;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1014;--panel:#161a20;--fg:#e6e9ed;--muted:#a3acb9;--line:#2a3039;--accent:#7aa5ff;--accent2:#f5a35c;--ok:#4cc38a;--warn:#f5b83d;--code:#232931;--tint:#1b2944;color-scheme:dark}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,"Segoe UI",Roboto,sans-serif}
+main{max-width:900px;margin:0 auto;padding:28px 24px 64px}
+h1{font-size:30px;line-height:1.2;margin:0 0 8px}h2{font-size:21px;line-height:1.3;margin:36px 0 10px}h3{font-size:16.5px;margin:22px 0 6px}
+p,li{max-width:70ch}p{margin:0 0 12px}ul,ol{padding-left:22px;margin:0 0 14px}li{margin:0 0 6px}a{color:var(--accent)}
+.lead{color:var(--muted);font-size:18px;line-height:1.5;margin-bottom:10px}
+.ver{font-size:13.5px;color:var(--muted);margin:0 0 20px}
+.short{background:var(--tint);border-radius:10px;padding:16px 20px;margin:0 0 8px}.short h2{font-size:16px;margin:0 0 8px}.short ul{margin:0}.short li:last-child{margin:0}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font:13.5px ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+kbd{background:var(--code);border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:1px 7px;font:600 13.5px system-ui,"Segoe UI",sans-serif;white-space:nowrap}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{border-bottom:1px solid var(--line);padding:9px 12px 9px 0;text-align:left;vertical-align:top}th{color:var(--muted);font-weight:600;font-size:13.5px}td:first-child{min-width:130px}.tablewrap{overflow-x:auto;margin:0 0 14px}
+.fig{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;margin:14px 0;overflow-x:auto}.fig figcaption{color:var(--muted);font-size:14px;margin-top:8px;max-width:75ch}
+.fig svg,.fig canvas{max-width:100%;height:auto;display:block}.fig svg.wide{min-width:680px;max-width:none;width:100%}.fig svg text{fill:var(--fg);font-size:14px}.fig svg text.mut,.fig svg text.m{fill:var(--muted)}
+.box rect,rect.box{fill:var(--panel);stroke:var(--line);stroke-width:1.5}.ln,path.a{stroke:var(--muted);stroke-width:2;fill:none}
+.controls{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:10px 0}button,select{background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:7px;padding:6px 12px;font:inherit;font-size:15px;min-height:36px;cursor:pointer}button:hover,select:hover{border-color:var(--accent)}:focus-visible{outline:2px solid var(--accent);outline-offset:2px}select,.controls label{max-width:100%}
+.callout{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin:12px 0}
+.tag{display:inline-block;font-size:12.5px;padding:1px 8px;border-radius:10px;border:1px solid var(--line);color:var(--muted)}.soon{display:inline-block;font-size:12.5px;font-weight:600;padding:1px 8px;border-radius:10px;background:var(--tint);color:var(--accent);white-space:nowrap}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:14px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.chip{flex:1 1 120px;min-height:48px;background:var(--panel);color:var(--fg);border:1.5px solid var(--line);border-radius:8px;padding:6px 8px;text-align:center;font:inherit;font-size:14px;cursor:pointer}.chip small{display:block;color:var(--muted);font-size:12.5px}.chip.on{border-color:var(--accent);background:var(--tint)}.chip.done{border-color:var(--ok)}
+details.tech{border:1px solid var(--line);border-radius:10px;background:var(--panel);margin:40px 0 0;padding:0 20px}details.tech>summary{cursor:pointer;font-weight:600;font-size:17px;padding:14px 0}details.tech>summary span{display:block;font-weight:400;font-size:14px;color:var(--muted)}details.tech[open]{padding-bottom:16px}details.tech h3{margin-top:20px}details.tech p,details.tech li,details.tech table{font-size:14.5px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;margin:12px 0 18px;padding:0;list-style:none}.cards li{margin:0;max-width:none}.cards a{display:block;height:100%;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;color:var(--fg);text-decoration:none}.cards a:hover{border-color:var(--accent)}.cards b{display:block}.cards span{color:var(--muted);font-size:14.5px}
+.next{margin-top:28px}
+@media (max-width:640px){main{padding:18px 14px 48px}h1{font-size:25px}.lead{font-size:16.5px}.short{padding:14px 16px}input[type=range]{min-height:30px}input[type=checkbox],input[type=radio]{min-width:22px;min-height:24px}}
+/* this page */
+#sky{height:130px;border-radius:8px;border:1px solid var(--line);margin:8px 0;position:relative}
+#lamps{display:flex;gap:10px;justify-content:space-around;position:absolute;left:0;right:0;bottom:12px}
+#lamps i{width:16px;height:16px;border-radius:50%;background:var(--line);border:1px solid var(--muted)}
+#lamps i.on{background:var(--warn);box-shadow:0 0 16px 6px var(--warn)}
+#info{min-height:26px;font-size:15px}
+</style>
+</head>
+<body>
+<main>
+<h1>Light, sky and weather</h1>
+<p class="lead">Days and nights follow your Factorio game. Zenith adds a sky, shadows, glowing lamps and clouds, and the Immersive Weather add-on adds rain and storms.</p>
+<p class="ver">Describes Zenith 0.3.4.</p>
+
+<div class="short"><h2>In short</h2><ul>
+<li>The time of day and darkness come from Factorio, so night falls when the game says so.</li>
+<li>The <strong>Look</strong> setting changes how everything is lit and coloured. It changes only what you see, never the game.</li>
+<li>Rain and storms come from the <strong>Immersive Weather</strong> add-on, on Nauvis only. To turn weather off, switch it off in <strong>Add-ons</strong>.</li>
+<li>A new install starts with the look of the <strong>Cinematic shaders</strong> add-on. For a picture close to Factorio's, pick <strong>Factorio</strong>.</li>
+</ul></div>
+
+<h2>What you see in the game</h2>
+<ul>
+<li><strong>Sky:</strong> blue by day, stars at night, clouds with shadows drifting over the ground. Each planet has its own colours.</li>
+<li><strong>Shadows</strong> from buildings, trees and you.</li>
+<li><strong>Lamps</strong> come on one by one at dusk, in their circuit colour. They stay dark without power and glow dimmer when power is low.</li>
+<li>A lamp with no circuit colour shines white, as in Factorio. So does your own light.</li>
+<li><strong>Night vision</strong> equipment brightens the night, with a green tint at the screen edges.</li>
+<li><strong>Weather (add-on):</strong> clear to overcast skies, drizzle, downpours, thunderstorms, wet ground and puddles. Its lightning is for show and does no damage.</li>
+</ul>
+
+<h2>Looks</h2>
+<ul>
+<li><strong>Factorio:</strong> lit and coloured like Factorio's own graphics. The light stays at one angle, so shadows fall the same way all day.</li>
+<li>The Factorio look takes its night and day colours from Factorio on every planet. Its lamps light even circles, as Factorio's do.</li>
+<li>Classic Zenith is gone from the list. If you had it picked, you get Factorio.</li>
+<li><strong>Add-on looks:</strong> Cinematic (glow, soft shadows, haze, sunrise and sunset), Cozy, Cell Shaded and Grim Industrial.</li>
+<li>Cozy Look, Cell Shaded and Grim Industrial are optional. Install them from the launcher's Add-ons page, or from GitHub: <a href="https://github.com/Zenith-3D-Team/Zenith-Cozy-Shaders/releases/latest">Cozy Look</a>, <a href="https://github.com/Zenith-3D-Team/Zenith-Cell-Shaded-Shaders/releases/latest">Cell Shaded shaders</a> and <a href="https://github.com/Zenith-3D-Team/Zenith-Grim-Industrial/releases/latest">Grim Industrial</a>.</li>
+</ul>
+<p>Nauvis's new trees, rocks and cliffs show in every look but Cozy, which has its own.</p>
+
+<h3 data-web>Try it: from noon to midnight</h3>
+<figure class="fig" data-web>
+<div id="sky" role="img" aria-label="A sketch of the sky and eight lamps"><div id="lamps"></div></div>
+<div class="controls"><button type="button" id="play">Play a day</button><label>Time of day <input type="range" id="t" min="0" max="1" step="0.002" value="0"></label></div>
+<div id="info"></div>
+<figcaption>A sketch for Nauvis: the slider starts at noon, with midnight in the middle. Lamps switch on at slightly different moments, as in Factorio.</figcaption></figure>
+<template data-launcher>
+<h3>From noon to midnight</h3>
+<figure class="fig">
+<svg class="wide" viewBox="0 0 700 152" role="img" aria-label="The sky over a row of eight lamps at noon, at dusk and at midnight; at dusk some lamps are on, at midnight all">
+<rect x="0" y="0.0" width="220" height="10.9" fill="#4678c2"/>
+<rect x="0" y="10.3" width="220" height="10.9" fill="#5080c5"/>
+<rect x="0" y="20.7" width="220" height="10.9" fill="#5a87c7"/>
+<rect x="0" y="31.0" width="220" height="10.9" fill="#648fca"/>
+<rect x="0" y="41.3" width="220" height="10.9" fill="#6e97cd"/>
+<rect x="0" y="51.7" width="220" height="10.9" fill="#789ed0"/>
+<rect x="0" y="62.0" width="220" height="10.9" fill="#81a6d2"/>
+<rect x="0" y="72.3" width="220" height="10.9" fill="#8badd5"/>
+<rect x="0" y="82.7" width="220" height="10.9" fill="#95b5d8"/>
+<rect x="0" y="93.0" width="220" height="10.9" fill="#9fbddb"/>
+<rect x="0" y="103.3" width="220" height="10.9" fill="#a9c4dd"/>
+<rect x="0" y="113.7" width="220" height="10.9" fill="#b3cce0"/>
+<circle cx="24.0" cy="104" r="7" fill="var(--line)" stroke="var(--muted)"/>
+<circle cx="48.5" cy="104" r="7" fill="var(--line)" stroke="var(--muted)"/>
+<circle cx="73.0" cy="104" r="7" fill="var(--line)" stroke="var(--muted)"/>
+<circle cx="97.5" cy="104" r="7" fill="var(--line)" stroke="var(--muted)"/>
+<circle cx="122.0" cy="104" r="7" fill="var(--line)" stroke="var(--muted)"/>
+<circle cx="146.5" cy="104" r="7" fill="var(--line)" stroke="var(--muted)"/>
+<circle cx="171.0" cy="104" r="7" fill="var(--line)" stroke="var(--muted)"/>
+<circle cx="195.5" cy="104" r="7" fill="var(--line)" stroke="var(--muted)"/>
+<text x="110" y="144" text-anchor="middle">Noon</text>
+<rect x="240" y="0.0" width="220" height="10.9" fill="#253f69"/>
+<rect x="240" y="10.3" width="220" height="10.9" fill="#2a446b"/>
+<rect x="240" y="20.7" width="220" height="10.9" fill="#30486d"/>
+<rect x="240" y="31.0" width="220" height="10.9" fill="#354d6f"/>
+<rect x="240" y="41.3" width="220" height="10.9" fill="#3b5171"/>
+<rect x="240" y="51.7" width="220" height="10.9" fill="#405574"/>
+<rect x="240" y="62.0" width="220" height="10.9" fill="#465a76"/>
+<rect x="240" y="72.3" width="220" height="10.9" fill="#4b5e78"/>
+<rect x="240" y="82.7" width="220" height="10.9" fill="#51637a"/>
+<rect x="240" y="93.0" width="220" height="10.9" fill="#56677c"/>
+<rect x="240" y="103.3" width="220" height="10.9" fill="#5c6c7e"/>
+<rect x="240" y="113.7" width="220" height="10.9" fill="#617081"/>
+<circle cx="264.0" cy="104" r="7" fill="var(--line)" stroke="var(--muted)"/>
+<circle cx="288.5" cy="104" r="7" fill="var(--warn)" stroke="var(--muted)"/>
+<circle cx="313.0" cy="104" r="7" fill="var(--line)" stroke="var(--muted)"/>
+<circle cx="337.5" cy="104" r="7" fill="var(--warn)" stroke="var(--muted)"/>
+<circle cx="362.0" cy="104" r="7" fill="var(--warn)" stroke="var(--muted)"/>
+<circle cx="386.5" cy="104" r="7" fill="var(--line)" stroke="var(--muted)"/>
+<circle cx="411.0" cy="104" r="7" fill="var(--warn)" stroke="var(--muted)"/>
+<circle cx="435.5" cy="104" r="7" fill="var(--line)" stroke="var(--muted)"/>
+<text x="350" y="144" text-anchor="middle">Dusk</text>
+<rect x="480" y="0.0" width="220" height="10.9" fill="#03050d"/>
+<rect x="480" y="10.3" width="220" height="10.9" fill="#04060f"/>
+<rect x="480" y="20.7" width="220" height="10.9" fill="#050710"/>
+<rect x="480" y="31.0" width="220" height="10.9" fill="#060912"/>
+<rect x="480" y="41.3" width="220" height="10.9" fill="#070a14"/>
+<rect x="480" y="51.7" width="220" height="10.9" fill="#080b15"/>
+<rect x="480" y="62.0" width="220" height="10.9" fill="#080c17"/>
+<rect x="480" y="72.3" width="220" height="10.9" fill="#090d18"/>
+<rect x="480" y="82.7" width="220" height="10.9" fill="#0a0e1a"/>
+<rect x="480" y="93.0" width="220" height="10.9" fill="#0b101c"/>
+<rect x="480" y="103.3" width="220" height="10.9" fill="#0c111d"/>
+<rect x="480" y="113.7" width="220" height="10.9" fill="#0d121f"/>
+<circle cx="504.0" cy="104" r="7" fill="var(--warn)" stroke="var(--muted)"/>
+<circle cx="528.5" cy="104" r="7" fill="var(--warn)" stroke="var(--muted)"/>
+<circle cx="553.0" cy="104" r="7" fill="var(--warn)" stroke="var(--muted)"/>
+<circle cx="577.5" cy="104" r="7" fill="var(--warn)" stroke="var(--muted)"/>
+<circle cx="602.0" cy="104" r="7" fill="var(--warn)" stroke="var(--muted)"/>
+<circle cx="626.5" cy="104" r="7" fill="var(--warn)" stroke="var(--muted)"/>
+<circle cx="651.0" cy="104" r="7" fill="var(--warn)" stroke="var(--muted)"/>
+<circle cx="675.5" cy="104" r="7" fill="var(--warn)" stroke="var(--muted)"/>
+<text x="590" y="144" text-anchor="middle">Midnight</text>
+</svg>
+<figcaption>A sketch for Nauvis. Lamps switch on at slightly different moments, as in Factorio: at dusk some are on, at midnight all.</figcaption></figure>
+</template>
+
+<h2>Settings you can change</h2>
+<div class="tablewrap"><table>
+<tr><th>Setting</th><th>Where</th><th>What it does</th></tr>
+<tr><td><strong>Look</strong></td><td>Settings &gt; Graphics</td><td>The lighting and colour style.</td></tr>
+<tr><td><strong>Shadows</strong></td><td>Settings &gt; Graphics</td><td>Off, Low, Medium, High or Ultra. Higher is sharper and reaches further.</td></tr>
+<tr><td><strong>Shadow distance</strong></td><td>Settings &gt; Graphics</td><td>How far away shadows are drawn.</td></tr>
+<tr><td><strong>Far lamp lighting</strong></td><td>Settings &gt; Graphics</td><td>Keeps distant lamps lighting the ground cheaply.</td></tr>
+<tr><td><strong>Clouds</strong></td><td>Settings &gt; Graphics</td><td>Clouds, cloud shadows and haze.</td></tr>
+<tr><td><strong>God rays</strong></td><td>Settings &gt; Graphics</td><td>Sunbeams through clouds and trees.</td></tr>
+<tr><td><strong>Ambient occlusion</strong></td><td>Settings &gt; Graphics</td><td>Soft shading in tight corners.</td></tr>
+<tr><td><strong>Brightness</strong></td><td>Settings &gt; Graphics</td><td>Makes the whole picture lighter or darker.</td></tr>
+<tr><td><strong>Night vision screen edge</strong></td><td>Settings &gt; Interface</td><td>The green edge while night vision is on.</td></tr>
+</table></div>
+<p>A look can grey out some of these because it sets them itself. Cinematic shaders and Immersive Weather have more settings in the <strong>Add-ons</strong> menu. Press <kbd>Alt</kbd>+<kbd>F9</kbd> for the weather panel.</p>
+
+<h2>If something looks wrong</h2>
+<div class="tablewrap"><table>
+<tr><th>What you see</th><th>Why, and what to do</th></tr>
+<tr><td>Colours or light differ a lot from Factorio</td><td>Set <strong>Look</strong> to <strong>Factorio</strong>.</td></tr>
+<tr><td>Nights are too dark</td><td>Raise <strong>Brightness</strong>.</td></tr>
+<tr><td>Anti-aliasing option greyed out</td><td>Some looks can't use it and use another smoothing instead.</td></tr>
+<tr><td>Lightning flashes are uncomfortable</td><td>Untick <strong>Lightning</strong> in the Immersive Weather settings. <strong>Flash brightness</strong> at 0 stops only the flashes in the sky. To stop all lightning flashes, Fulgora's too, untick <strong>Show fullscreen flash</strong> in <strong>Settings &gt; Graphics</strong>. The bolts stay.</td></tr>
+<tr><td>Low frame rate</td><td>Lower <strong>Shadows</strong>, or choose the <strong>Factorio</strong> look. If <strong>Ambient occlusion</strong> and <strong>Clouds</strong> are grey, turn them down in the look's own settings.</td></tr>
+</table></div>
+
+<details class="tech"><summary>Technical details<span>Messages, sun, shadows, switches and files, for people working on Zenith</span></summary>
+<h3>Data</h3>
+<p><code>sky.lua</code> sends <code>sky</code> once a second: daytime <code>d</code> (0 noon, 500 midnight) and darkness <code>n</code> (about 850 at night), in thousandths. <code>main.gd</code> eases both and calls <code>sky.gd</code> <code>apply()</code>. Darkness is 0 until daytime 0.25, 0.85 from 0.45 to 0.55, and 0 again from 0.75.</p>
+<h3>Sun and shadows</h3>
+<ul>
+<li>The Factorio look holds the light at pitch -42, yaw -112. Looks with <code>twilight</code> drive the sun from its elevation (<code>sun_model()</code>).</li>
+<li><code>sun_shadows.gd</code> fits one shadow map to the ground in view; Godot's cascades take over only for far views. Atlas and reach: Low 2048 / 80 tiles, Medium 4096 / 110, High 4096 / 150, Ultra 8192 / 200.</li>
+<li>Platforms have their own sky (<code>space_sky.gdshader</code>) and 0.65 of the planet's ambient light.</li>
+</ul>
+<h3>Lamps and weather</h3>
+<p><code>lamp_lights.gd</code> reads the raw darkness: each lamp switches on between 0.3 and 0.5. The nearest lit lamps get real lights; distant ones go into a lightmap. Weather add-ons work through <code>api.weather</code> (<code>weather_state.gd</code>). This release bundles Immersive Weather 0.3.6 and Cinematic shaders 0.6.3, each in its own repo.</p>
+<h3>Switches worth knowing</h3>
+<div class="tablewrap"><table>
+<tr><th>Switch</th><th>Effect</th></tr>
+<tr><td><code>--ortho-shadows=old</code></td><td>Older shadow splits in orthographic views</td></tr>
+<tr><td><code>--lamp-light=warm</code></td><td>Yellow-orange lamps, as before</td></tr>
+<tr><td><code>--lamp-circle=old</code></td><td>The Factorio look without even lamp circles</td></tr>
+<tr><td><code>--tree-impostor=off</code></td><td>No simple crown shadows or far tree level</td></tr>
+<tr><td><code>--far-lights=old</code></td><td>A fixed number of lamp lights, no lightmap</td></tr>
+<tr><td><code>--space-ambient=&lt;0-4&gt;</code></td><td>Light in the shade on platforms</td></tr>
+<tr><td><code>--addon-weather=off</code></td><td>Ignore add-ons' sky and wetness changes</td></tr>
+</table></div>
+<p>All switches are in <code>docs/SWITCHES.md</code>.</p>
+</details>
+
+<p class="next"><strong>Read next:</strong> <a href="settings.html">Settings</a> · <a href="addons.html">Add-ons</a> · <a href="rendering.html">Frame rate and smoothness</a></p>
+</main>
+<script>
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]'),f=a&&a.getAttribute('href');if(!f||parent===window||!/^[a-z0-9-]+\.html$/.test(f))return;e.preventDefault();parent.postMessage({zenithDoc:f},'*')});
+</script>
+<script>
+(function(){
+function $(i){return document.getElementById(i)}
+var lamps=[];for(var u=1;u<=8;u++){var e=document.createElement('i');$('lamps').appendChild(e);lamps.push({e:e,at:0.3+0.2*((u*0.618)%1)})}
+function dark(d){if(d<=.25||d>=.75)return 0;if(d<.45)return .85*(d-.25)/.2;if(d<=.55)return .85;return .85*(.75-d)/.2}
+function mix(a,b,t){return 'rgb('+[0,1,2].map(function(i){return Math.round(a[i]+(b[i]-a[i])*t)}).join(',')+')'}
+var timer=null;
+function draw(){
+ var d=+$('t').value,k=dark(d),n=k/.85,lit=0;
+ $('sky').style.background='linear-gradient(to bottom,'+mix([70,120,194],[3,5,13],n)+','+mix([179,204,224],[13,18,31],n)+')';
+ lamps.forEach(function(l){var on=k>=l.at;l.e.className=on?'on':'';if(on)lit++});
+ var part=k===0?'Daylight':n>=1?'Night':(d<.5?'Dusk':'Dawn');
+ $('info').textContent=part+'. Lamps on: '+lit+' of 8.'}
+$('t').oninput=draw;
+$('play').onclick=function(){
+ if(timer){clearInterval(timer);timer=null;this.textContent='Play a day';return}
+ this.textContent='Pause';timer=setInterval(function(){$('t').value=(+$('t').value+0.004)%1;draw()},50)};
+draw();
+})();
+</script>
+</body>
+</html>

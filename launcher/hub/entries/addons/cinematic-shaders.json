@@ -1,0 +1,28 @@
+{
+  "id": "cinematic-shaders",
+  "kind": "addon",
+  "name": "Cinematic shaders",
+  "author": "Zenith",
+  "team": true,
+  "summary": "A filmic look: soft shadows, bloom, haze and a real sunrise and sunset.",
+  "description": "A look that trades Factorio's flat, even picture for one with more depth and detail.\n\n- Filmic colour and contrast: bright spots roll off instead of clipping\n- Bloom on lamps, fire, lasers and molten metal\n- Soft shadows from a sun that crosses the sky, with a real sunrise and sunset\n- Shade in corners and under machines, and haze that grows with distance\n- 3D clouds that drift their shadows over the factory\n\nSwitched on, it is the look; switched off, Zenith's Factorio look comes back. It asks more of the graphics card than Zenith's own look.",
+  "licence": "GPL-3.0",
+  "homepage": "https://github.com/Zenith-3D-Team/Zenith-Cinematic-Shaders",
+  "source": "https://github.com/Zenith-3D-Team/Zenith-Cinematic-Shaders",
+  "tags": [
+    "look"
+  ],
+  "pictures": [],
+  "versions": [
+    {
+      "version": "0.6.3",
+      "url": "https://github.com/Zenith-3D-Team/Zenith-Cinematic-Shaders/releases/download/v0.6.3/cinematic-shaders_0.6.3.zip",
+      "sha256": "02bf2ea86e5411355899ddb874af54d2e301ac0634a91c32f3f53c29ef3bdc48",
+      "size": 36480,
+      "released": "2026-12-03",
+      "zenith_min": "0.3.0",
+      "api": 1.7,
+      "changes": "First release in its own repository."
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+ "playlist": "PLIeMD8ucrkUA",
+ "asked": 1797999294,
+ "videos": [
+  {
+   "id": "3dLY30hqlPM",
+   "title": "Belt sim V2, New Models and more in Zenith Update 0.3.3",
+   "published": 1797801926,
+   "about": "available now for download at https://github.com/Zenith-3D-Team/Zenith/releases#release-v0.3.3.\n\nMajor changes:\nReworked belt logic: Belt V2 simulates whole belt lines inside Zenith and is the new default. If you hit issues, the Zenith belt v1 launcher in the download brings the old engine back.\nNew models from Vasillo: Assembler 1, gun turret, and light/heavy armor. Support his work: https://www.patreon.com/cw/Vasillo\nLots of bug fixes: close to 80+ smaller fixes since 0.3.2, across belts, trains, inserters, building, the map and multiplayer, tested up to 4 players!.\nNew Tooltips add-on: concise cursor tooltips for every Factorio 2.1 and Space Age machine and building. It's bundled but off by default; turn it on in Add-ons/Tooltips.\nGodot 4.8: with screenspace contact shadows and faster shader warm up."
+  },
+  {
+   "id": "s9D3-M7V5ok",
+   "title": "New Character, Smoke, 4 Shaders & 3D Ground in Zenith 0.3.2 #factorio   #zenith #godotengine",
+   "published": 1796776056,
+   "about": "** Download Zenith - https://github.com/Zenith-3D-Team/Zenith/releases **"
+  },
+  {
+   "id": "k7EGeAIgfn0",
+   "title": "Burning Biters | Factorio 3D Mod",
+   "published": 1795665982,
+   "about": "** Download Zenith - https://github.com/Zenith-3D-Team/Zenith/releases **"
+  },
+  {
+   "id": "zZMJpj2sxgw",
+   "title": "Burning Biters | Zenith 0.3.0: Factorio Mod Update Trailer",
+   "published": 1795589053,
+   "about": "Hi all, I'm super excited to release Zenith 0.3.0 I've spent the last 2 days working on this trailer and you are watching iteration 147 so hopefully it came out well. \n\n** Download Zenith - https://github.com/Zenith-3D-Team/Zenith/releases/tag/v0.3.0 **\nZenith 0.3.0 introduces:\n1. New models to the official Zenith model set(walls and items)\n2. Two new official add-ons: immersive biters and immersive weather\n3. Performance increases\n4. Distant chunk rendering can now show hundreds of chunks\n5. Further Mega base optimization and support\n6. Improved lighting and shaders\n7. PBR for all placeholder models\n8. Much More!\n\nUser Guide - https://github.com/Zenith-3D-Team/Zenith/blob/main/docs/USER-GUIDE.md \nDiscord - https://discord.gg/C4QPqxa4z \nSupport Vasillo, our 3D modeller - https://www.patreon.com/cw/Vasillo\n\nZenith is a free, open-source fan project. It is not made by or affiliated with Wube Software. Factorio and all its assets belong to Wube. Nothing from Factorio is redistributed: Zenith reads the art and sounds from your own install.\n\nThanks for all the support much more to come! stay tuned.\n\n#Factorio #FactorioSpaceAge #Factorio21 #Zenith #Factorio3D #Godot #GameDev #Modding #FactoryGame #Automation #ProjectZenith"
+  },
+  {
+   "id": "uGAbtoeDvAs",
+   "title": "3D Factorio Mega Base Stress Test | Zenith 0.3.0 (Outdated)",
+   "published": 1795305535,
+   "about": "Hi all, Just a stress test of the upcoming zenith 0.3.0 update on a mega base on ultra settings. I've been working away behind the scenes to make zenith playable on larger bases. After adding the recent lighting and model update giving them and items on belts pbr the performance dropped significantly. I've been hard at work optimizing since so thought I'd show off a quick video of where I'm at for the upcoming updates.\n\nDownload Zenith - https://github.com/Zenith-3D-Team/Zenith/releases \nUser Guide - https://github.com/Zenith-3D-Team/Zenith/blob/main/docs/USER-GUIDE.md \nDiscord - https://discord.gg/C4QPqxa4z \nSupport Vasillo, our 3D modeller - https://www.patreon.com/cw/Vasillo\n\nZenith is a free, open-source fan project. It is not made by or affiliated with Wube Software. Factorio and all its assets belong to Wube. Nothing from Factorio is redistributed: Zenith reads the art and sounds from your own install.\n\nThanks for watching!\n\n#Factorio #FactorioSpaceAge #Factorio21 #Zenith #Factorio3D #Godot #GameDev #Modding #FactoryGame #Automation"
+  },
+  {
+   "id": "8YhprkX66Xs",
+   "title": "Zenith 0.2.2 Model Packs Coming Soon",
+   "published": 1794893908,
+   "about": "Follow through our discord for updates when 0.2.2 releases\nhttps://discord.gg/2UvuRvcMB"
+  },
+  {
+   "id": "UJy1dVqBY4Q",
+   "title": "Playtest Zenith 0.2.1 With The Dev",
+   "published": 1794796635,
+   "about": "Hi all, I appreciate all the support I've gotten lately on Zenith and I thought it would be fun to bring you guys along for a playtest in the new 0.2.1 update. Enjoy :)\n\nDownload Zenith - https://github.com/Zenith-3D-Team/Zenith/releases \nUser Guide - https://github.com/Zenith-3D-Team/Zenith/blob/main/docs/USER-GUIDE.md \nDiscord - https://discord.gg/C4QPqxa4z \nSupport Vasillo, our 3D modeller - https://www.patreon.com/cw/Vasillo\n\n⏱ TIMESTAMPS \n0:00 Intro\n0:27 Downloading Zenith\n1:26 Starting a new world\n3:39 Free camera and the first night\n7:50 Vasillo's models\n10:49 Second world\n12:47 Factorio look\n13:45 Pumpjacks and pipes\n16:02 How Zenith simulates belts\n19:07 Oil refinery and the idle camera\n21:33 Pipe debugging with hybrid mode\n23:59 A big Space Age base and screenshots\n26:15 Modded worlds in hybrid mode\n27:40 Outro\n\nZenith is a free, open-source fan project. It is not made by or affiliated with Wube Software. Factorio and all its assets belong to Wube. Nothing from Factorio is redistributed: Zenith reads the art and sounds from your own install.\n\nThanks for watching!\n\n#Factorio #FactorioSpaceAge #Factorio21 #Zenith #Factorio3D #Godot #GameDev #Modding #FactoryGame #Automation"
+  },
+  {
+   "id": "cOyQed9vu_M",
+   "title": "A New Way to Play Factorio | Meet Zenith",
+   "published": 1794608166,
+   "about": "Zenith 0.2.0 is out! This is a proper introduction to the project: what Zenith is, how it works, how it keeps your game at 60 UPS, where the models come from, our 3D modeller Vasillo, add-ons, playing with other mods and what's coming next. Enjoy :)\n\nDownload Zenith - https://github.com/Zenith-3D-Team/Zenith/releases \nUser Guide - https://github.com/Zenith-3D-Team/Zenith/blob/main/docs/USER-GUIDE.md \nDiscord - https://discord.gg/C4QPqxa4z \nSupport Vasillo, our 3D modeller - https://www.patreon.com/cw/Vasillo\n\n⏱ TIMESTAMPS \n0:00 - Intro \n1:11 - How does it work? \n2:09 - Optimizations\n4:42 - The models \n6:39 - Vasillo, our 3D modeller \n9:14 - Add-ons \n10:14 - Playing with other mods \n10:51 - What's next \n11:21 - Thanks\n\nZenith is a free, open-source fan project. It is not made by or affiliated with Wube Software. Factorio and all its assets belong to Wube. Nothing from Factorio is redistributed: Zenith reads the art and sounds from your own install.\n\nMusic: from Factorio's soundtrack by Daniel James Taylor (Main Menu Theme, The Search for Iron, Turbine Dynamics, Are We Alone, Automation, The Right Tools, Expansion).\n\nThanks for watching!!\n\n** AI USE DISCLOSURE ** To be completely upfront, as I know everyone has their own level of comfort with AI. I use Claude for the coding and for Zenith's placeholder models. I have a computer science background, and I direct the project's design, architecture and what gets built, play-test it on my own saves and review every model made. Zenith's own models aren't image to 3D AI generated, they're built in Blender from code and checked against Factorio's own sprites from every angle. The textured belts, splitters, undergrounds, inserters and burner drill are modelled by Vasillo, our 3D modeller, who is replacing the placeholders one by one. FUE5's buildings (by Hurricane and Nuke) and Wube's own 3D-printable models are used where they exist, all credited here (https://github.com/Zenith-3D-Team/Zenith/blob/main/CREDITS.md). \n\n#Factorio #FactorioSpaceAge #Factorio21 #Zenith #Factorio3D #Godot #GameDev #Modding #FactoryGame #Automation"
+  },
+  {
+   "id": "N3mwEwmQOrE",
+   "title": "Zenith Just Got Early Mod Support!",
+   "published": 1794279825,
+   "about": "download and play Zenith update 0.1.3 now on Github!"
+  },
+  {
+   "id": "GP2kJs0tdng",
+   "title": "Zenith | 3D factorio mod",
+   "published": 1794009961,
+   "about": "download zenith today at https://github.com/Zenith-3D-Team/Zenith"
+  },
+  {
+   "id": "WfOE97zCZLE",
+   "title": "Zenith | 3D Factorio Mod",
+   "published": 1793587363,
+   "about": "I'm excited to release and open source Zenith! \nAvailable now on Github - https://github.com/unjustodin/Zenith/releases/tag/v0.1.0\nUser Guide - https://github.com/unjustodin/Zenith/blob/main/docs/USER-GUIDE.md\n\nWHAT IS THAT!?!?!\nZenith is Inspired by the FUE5(https://github.com/FUE5BASE/FUE5) I've been working on a 3D viewport for Factorio. Still in very early stages but you can follow the project on Github (https://github.com/unjustodin/Zenith). \n\nHow does it work?\nFactorio itself runs the game unchanged as a headless server or a full instance if you prefer and a small bridge Lua mod streams the live world to a separate Godot 4 client. You can read more about the architecture (https://github.com/unjustodin/Zenith/blob/main/ARCHITECTURE.md) Everything under the hood is the real game it is only a 3D visualizer sitting on top. Update 2.0.59(https://forums.factorio.com/viewtopic.php?t=129807) from July 2025 Wube added `helpers.send_udp` / `recv_udp` for mods which made this whole project possible. It basically gives a local way of streaming client information to other programs on your computer.\n\nWhy?\nI love Factorio and I love Factorio's unique and beautiful art style and I do not wish to take away from that (it's undoubtedly my favourite game of all time). I've always enjoyed making things and pushing limits, I’m sure lots of people who play Factorio do. I've always wondered how the engineer feels walking around the world of Lonely world of Factorio: An Infinite expanse of engineering, nuclear trains whizzing past, the ground rumbling as your rockets take off one after another, All while biters continuously rush your walls getting burnt by flamethrowers and pelted by gatling turrets. Zenith was not meant to replace Factorio or change the fundamental experience of playing Factorio. Zenith's goal is to create an immersive viewer to experience the amazing world of Factorio from a new angle.\n\n** AI USE DISCLOSURE **  \nTo be completely upfront, as I know everyone has their own level of comfort with AI. I use Claude for the coding and the 3D modelling. I have a computer science background, and I direct the projects design, architecture, what gets built, play-testing on my own saves, and reviewing every model made. The models are very placeholder and I am working with a 3D modeler to update them one by one. Nothing from Factorio is redistributed: it reads the art and sounds from your own install."
+  },
+  {
+   "id": "g4yvetXdO94",
+   "title": "Project Zenith Teaser",
+   "published": 1793425012,
+   "about": "WHAT IS THAT!?!?!\nThis is *Zenith!* Inspired by the [FUE5](https://github.com/FUE5BASE/FUE5) I've been working on a 3D viewport for Factorio. Still in *very early* stages but you can follow the project on Github [https://github.com/unjustodin/Zenith](https://github.com/unjustodin/Zenith) . Today it is just the docs but I plan on releasing and fully open sourcing the project soon. This project is *not* its own game and runs *Exclusively* alongside Factorio.\n\nHow does it work?\nFactorio itself runs the game unchanged as a headless server or a full instance if you prefer and a small bridge Lua mod streams the live world to a separate Godot 4 client. You can read more about the architecture [here](https://github.com/unjustodin/Zenith/blob/main/ARCHITECTURE.md) Everything under the hood is the real game it is only a 3D visualizer sitting on top. [Update 2.0.59](https://forums.factorio.com/viewtopic.php?t=129807) from July 2025 Wube added `helpers.send_udp` / `recv_udp` for mods which made this whole project possible. It basically gives a local way of streaming client information to other programs on your computer.\n\nWhy?\nI love Factorio and I love Factorio's unique and beautiful art style and I do not wish to take away from that (it's undoubtedly my favourite game of all time). I've always enjoyed making things and pushing limits, I’m sure lots of people who play Factorio do. I've always wondered how the engineer feels walking around the world of Lonely world of Factorio: An Infinite expanse of engineering, nuclear trains whizzing past, the ground rumbling as your rockets take off one after another, All while biters continuously rush your walls getting burnt by flamethrowers and pelted by gatling turrets. Zenith was not meant to replace Factorio or change the fundamental experience of playing Factorio. Zenith's goal is to create an immersive viewer to experience the amazing world of Factorio from a new angle.\n\n*** AI USE DISCLOSURE ***  \nTo be completely upfront, as I know everyone has their own level of comfort with AI. *I use Claude* for the coding and the 3D modelling. I have a computer science background, and I direct the projects design, architecture, what gets built, play-testing on my own saves, and reviewing every model made. The models aren’t AI-generated art. They’re built in Blender from code and checked against Factorio’s own sprites from every angle using a tilt board of the building rotations available( some are still very placeholder and may not be up to standard), and Wube’s own 3D-printable models are used where they exist and credited [here](https://github.com/unjustodin/Zenith/blob/main/CREDITS.md). Nothing from Factorio is redistributed: it reads the art and sounds from your own install."
+  }
+ ]
+}

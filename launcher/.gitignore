@@ -1,0 +1,5 @@
+app/.godot/
+out/
+hub/site/
+hub/keys/
+__pycache__/

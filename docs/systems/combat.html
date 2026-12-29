@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Combat and enemies</title>
+<meta name="zenith-doc" content="group=The factory; order=409; summary=Shots, explosions, turrets, creatures and what they leave behind.">
+<style>
+/* shared by every page: keep the same in all of them */
+:root{--bg:#f1f3f6;--panel:#ffffff;--fg:#161a1f;--muted:#556071;--line:#dfe3e9;--accent:#2160e0;--accent2:#c2410c;--ok:#0b7a4b;--warn:#b45309;--code:#e8ecf2;--tint:#e7eefc;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1014;--panel:#161a20;--fg:#e6e9ed;--muted:#a3acb9;--line:#2a3039;--accent:#7aa5ff;--accent2:#f5a35c;--ok:#4cc38a;--warn:#f5b83d;--code:#232931;--tint:#1b2944;color-scheme:dark}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,"Segoe UI",Roboto,sans-serif}
+main{max-width:900px;margin:0 auto;padding:28px 24px 64px}
+h1{font-size:30px;line-height:1.2;margin:0 0 8px}h2{font-size:21px;line-height:1.3;margin:36px 0 10px}h3{font-size:16.5px;margin:22px 0 6px}
+p,li{max-width:70ch}p{margin:0 0 12px}ul,ol{padding-left:22px;margin:0 0 14px}li{margin:0 0 6px}a{color:var(--accent)}
+.lead{color:var(--muted);font-size:18px;line-height:1.5;margin-bottom:10px}
+.ver{font-size:13.5px;color:var(--muted);margin:0 0 20px}
+.short{background:var(--tint);border-radius:10px;padding:16px 20px;margin:0 0 8px}.short h2{font-size:16px;margin:0 0 8px}.short ul{margin:0}.short li:last-child{margin:0}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font:13.5px ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+kbd{background:var(--code);border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:1px 7px;font:600 13.5px system-ui,"Segoe UI",sans-serif;white-space:nowrap}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{border-bottom:1px solid var(--line);padding:9px 12px 9px 0;text-align:left;vertical-align:top}th{color:var(--muted);font-weight:600;font-size:13.5px}td:first-child{min-width:130px}.tablewrap{overflow-x:auto;margin:0 0 14px}
+.fig{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;margin:14px 0;overflow-x:auto}.fig figcaption{color:var(--muted);font-size:14px;margin-top:8px;max-width:75ch}
+.fig svg,.fig canvas{max-width:100%;height:auto;display:block}.fig svg.wide{min-width:680px;max-width:none;width:100%}.fig svg text{fill:var(--fg);font-size:14px}.fig svg text.mut,.fig svg text.m{fill:var(--muted)}
+.box rect,rect.box{fill:var(--panel);stroke:var(--line);stroke-width:1.5}.ln,path.a{stroke:var(--muted);stroke-width:2;fill:none}
+.controls{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:10px 0}button,select{background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:7px;padding:6px 12px;font:inherit;font-size:15px;min-height:36px;cursor:pointer}button:hover,select:hover{border-color:var(--accent)}:focus-visible{outline:2px solid var(--accent);outline-offset:2px}select,.controls label{max-width:100%}
+.callout{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin:12px 0}
+.tag{display:inline-block;font-size:12.5px;padding:1px 8px;border-radius:10px;border:1px solid var(--line);color:var(--muted)}.soon{display:inline-block;font-size:12.5px;font-weight:600;padding:1px 8px;border-radius:10px;background:var(--tint);color:var(--accent);white-space:nowrap}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:14px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.chip{flex:1 1 120px;min-height:48px;background:var(--panel);color:var(--fg);border:1.5px solid var(--line);border-radius:8px;padding:6px 8px;text-align:center;font:inherit;font-size:14px;cursor:pointer}.chip small{display:block;color:var(--muted);font-size:12.5px}.chip.on{border-color:var(--accent);background:var(--tint)}.chip.done{border-color:var(--ok)}
+details.tech{border:1px solid var(--line);border-radius:10px;background:var(--panel);margin:40px 0 0;padding:0 20px}details.tech>summary{cursor:pointer;font-weight:600;font-size:17px;padding:14px 0}details.tech>summary span{display:block;font-weight:400;font-size:14px;color:var(--muted)}details.tech[open]{padding-bottom:16px}details.tech h3{margin-top:20px}details.tech p,details.tech li,details.tech table{font-size:14.5px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;margin:12px 0 18px;padding:0;list-style:none}.cards li{margin:0;max-width:none}.cards a{display:block;height:100%;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;color:var(--fg);text-decoration:none}.cards a:hover{border-color:var(--accent)}.cards b{display:block}.cards span{color:var(--muted);font-size:14.5px}
+.next{margin-top:28px}
+@media (max-width:640px){main{padding:18px 14px 48px}h1{font-size:25px}.lead{font-size:16.5px}.short{padding:14px 16px}input[type=range]{min-height:30px}input[type=checkbox],input[type=radio]{min-width:22px;min-height:24px}}
+/* this page */
+.steps{margin:8px 0}.steps li{margin:0 0 8px}
+.controls button.on{border-color:var(--accent);background:var(--tint)}
+#say{min-height:96px}
+</style>
+</head>
+<body>
+<main>
+<h1>Combat and enemies</h1>
+<p class="lead">Fights play by Factorio's rules. Zenith shows them in 3D: turrets that turn, shots and explosions that light up the ground, and enemies that fall.</p>
+<p class="ver">Describes Zenith 0.3.4.</p>
+
+<div class="short"><h2>In short</h2><ul>
+<li>Factorio decides every shot, hit and death. Zenith only draws and plays them.</li>
+<li>Turrets, weapons, health bars and explosions are part of Zenith itself.</li>
+<li>Ragdolls, gore and 3D acid come from the <strong>Immersive Enemies</strong> add-on. It comes switched on, and you can switch it off.</li>
+<li>The shot and explosion pictures and sounds are read from your own Factorio install.</li>
+</ul></div>
+
+<h2>What you see in the game</h2>
+<ul>
+<li><strong>Turrets</strong> turn to their target, rise or open when they have one, fold away when they lose it, and kick back with each shot. Tanks, artillery wagons and spidertrons aim too.</li>
+<li><strong>Weapons:</strong> muzzle flashes, bullet casings, laser beams, flame streams, rockets with smoke trails, explosions and scorch marks.</li>
+<li><strong>Turret ranges:</strong> hold a turret, or point at one, to see how far it reaches.</li>
+<li><strong>Point at a turret</strong> to read its damage or the ammo it takes. Turrets have the colour of the player who placed them.</li>
+<li><strong>Health bars</strong> appear over damaged things. The screen edges flash red when you are hurt and stay red when your health is low.</li>
+<li><strong>Enemies</strong> walk, rear up to attack and leave a corpse.</li>
+<li><strong>Your own death:</strong> your corpse stays where you fell, marked with a skull on the map.</li>
+<li><strong>Blood and pieces</strong> fly when something dies, blows up or is hit, as in Factorio.</li>
+<li><strong>Shields:</strong> a worn energy shield has its own bar, as in Factorio.</li>
+<li><strong>Capsule effects</strong>, such as slowdown, show on the creatures they stick to.</li>
+<li><strong>Burning trees</strong> char, go bare and smoke.</li>
+<li><strong>Atomic bombs</strong> brighten the whole picture for a moment, and so does lightning.</li>
+<li><strong>New enemy nests</strong> show only once your side has seen them, as in Factorio.</li>
+</ul>
+<p>To shoot, hold <kbd>Space</kbd> to fire at enemies, or <kbd>Shift</kbd>+<kbd>Space</kbd> to fire where you point. <kbd>C</kbd> changes the weapon. Zenith follows your Factorio key settings.</p>
+
+<h3>With Immersive Enemies on</h3>
+<ul>
+<li>Dead biters, spitters, worms and Gleba's enemies tumble with their legs, and explosions can blow them apart.</li>
+<li>Blood, wounds and pieces stay on the ground for a while. Enemies killed by fire burn to ash.</li>
+<li>Spitter and worm acid becomes 3D goo, and biters get livelier animations.</li>
+</ul>
+
+<h2>How it works</h2>
+<ol>
+<li>Factorio runs the fight.</li>
+<li>Zenith's mod reports what fired, what is flying and what died.</li>
+<li>Zenith plays the matching picture, light and sound. It never guesses whether something was hit.</li>
+</ol>
+
+<h3 data-web>Try it: follow one shot</h3>
+<div class="fig" data-web>
+<div class="controls" id="weapons" role="group" aria-label="Weapon"></div>
+<ol class="steps" id="say"></ol>
+</div>
+<template data-launcher id="shots"><h3>What happens in one shot</h3>
+<p><strong>Gun turret</strong></p>
+<ol><li><strong>Factorio: </strong>The turret fires. The game uses up ammo and does the damage.</li><li><strong>The mod: </strong>Zenith's mod sees the ammo go down and reports the shots and the target.</li><li><strong>On screen: </strong>The head turns, the barrels kick, and a flash, casing and hit appear.</li><li><strong>Light and sound: </strong>The muzzle flash lights the ground and you hear the gun.</li></ol>
+<p><strong>Laser turret</strong></p>
+<ol><li><strong>Factorio: </strong>The turret hits its target. The game spends power and does the damage.</li><li><strong>The mod: </strong>Zenith's mod reports the beam from the turret to the target.</li><li><strong>On screen: </strong>The head rises from its base and a red beam is drawn.</li><li><strong>Light and sound: </strong>The turret lights up and you hear the zap.</li></ol>
+<p><strong>Flamethrower</strong></p>
+<ol><li><strong>Factorio: </strong>The turret sprays fire. The game burns the target and the ground.</li><li><strong>The mod: </strong>Zenith's mod reports the streams and the fires they leave.</li><li><strong>On screen: </strong>The nozzle slides out, the stream arcs to the target and flames stay on the ground.</li><li><strong>Light and sound: </strong>The fire lights its surroundings and the roar keeps going while it fires.</li></ol>
+<p><strong>Rocket</strong></p>
+<ol><li><strong>Factorio: </strong>A rocket is launched and the game flies it to its target.</li><li><strong>The mod: </strong>Zenith's mod reports where the rocket is while it flies, and when it is gone.</li><li><strong>On screen: </strong>The rocket flies with a smoke trail. Where it ends, an explosion and scorch mark appear.</li><li><strong>Light and sound: </strong>The blast lights the area by its size and you hear it.</li></ol>
+</template>
+
+<h2>Settings you can change</h2>
+<div class="tablewrap"><table>
+<tr><th>Setting</th><th>Where</th><th>What it does</th></tr>
+<tr><td><strong>Combat light strength</strong></td><td>Settings &gt; Graphics</td><td>How brightly shots, explosions and fires light the ground. 0% turns these lights off. They are brighter than Factorio's.</td></tr>
+<tr><td><strong>Bullet tracers</strong></td><td>Settings &gt; Graphics</td><td>A short streak for each bullet and shotgun shot. Factorio has none.</td></tr>
+<tr><td><strong>Show all smoke and particles</strong></td><td>Settings &gt; Graphics</td><td>Smoke, dust, sparks and explosion particles.</td></tr>
+<tr><td><strong>Show fullscreen flash</strong></td><td>Settings &gt; Graphics</td><td>Turn it off to stop the bright flashes of bombs and lightning, and the red flash when you are hurt.</td></tr>
+<tr><td><strong>Show turret radius when blueprinting</strong></td><td>Settings &gt; Interface</td><td>Shows the ranges of the turrets in a blueprint you hold.</td></tr>
+<tr><td><strong>Weapons</strong>, <strong>Explosions</strong>, <strong>Enemies</strong></td><td>Settings &gt; Sounds</td><td>A volume slider and mute box for each.</td></tr>
+</table></div>
+<p>Immersive Enemies has its own settings in the <strong>Add-ons</strong> menu, such as ragdolls, blood amount, gore level and acid goo. To turn off blood, untick <strong>Blood &amp; splatter</strong> there.</p>
+
+<h2>If something looks wrong</h2>
+<div class="tablewrap"><table>
+<tr><th>What you see</th><th>Why, and what to do</th></tr>
+<tr><td>No muzzle flashes, explosions or shot sounds</td><td>Zenith may not have found Factorio. Check <strong>Settings &gt; Factorio install</strong>.</td></tr>
+<tr><td>No health bars</td><td>They hide while the interface is hidden. Press <kbd>F11</kbd> to show it again.</td></tr>
+<tr><td>Big fights stutter</td><td>In the Immersive Enemies settings, lower <strong>Max active ragdolls</strong> or turn off <strong>Enemy ragdolls</strong>. Or set <strong>Combat light strength</strong> to 0%: a lower value is only dimmer.</td></tr>
+</table></div>
+
+<details class="tech"><summary>Technical details<span>Messages, modules, switches and numbers, for people working on Zenith</span></summary>
+<h3>Why the client plays effects itself</h3>
+<p>A headless server does not create explosions marked "only when visible" (muzzle flashes, bullet hits, a rocket's blast). The client plays them from prototype data (<code>client/data/weapon_fx.json</code>) and sprite sheets from the player's install. Nothing of Factorio's is stored in the repo.</p>
+<h3>Mod side and messages</h3>
+<ul>
+<li><code>turrets.lua</code>: <code>ts</code> (turret states and shot counts) every 6 ticks while busy, and all of them every 120. <code>tf</code> (where a hit landed) at most every 2 ticks for bullets, 4 for lasers, 6 for flames.</li>
+<li><code>shots.lua</code>: <code>pj</code> (projectiles, streams, beams) every 2 ticks and <code>gf</code> (fires and clouds) every 15. After 60 ticks with nothing in the air or burning, both go every 60. Projectiles have no unit number, so they are known by their <code>register_on_object_destroyed</code> number.</li>
+<li><code>combat.lua</code>: the character's shooting (a shoot command lasts 30 ticks), <code>hp</code> every 10 ticks, <code>died</code>, <code>afx</code>, <code>atk</code>.</li>
+<li><code>enemy_sight.lua</code> wakes nests' idle biters for the player-less character; <code>corpses.lua</code> sends corpses and places the skull tag.</li>
+</ul>
+<h3>Client</h3>
+<p><code>turrets.gd</code>, <code>fx/weapon_fx.gd</code>, <code>world/combat.gd</code> (health bars), <code>fx/combat_lights.gd</code> (a shared pool of 32 lights), <code>fx/combat_sounds.gd</code>, <code>fx/flame_sound.gd</code>, <code>player/turret_ranges.gd</code>.</p>
+<p>Combat light shadows are cast by 1 to 3 lights, by the <strong>Shadows</strong> setting (<code>--combat-shadow-lights=6</code> for more).</p>
+<h3>Immersive Enemies (0.1.4 in this release)</h3>
+<p>Its own repo, Zenith-Immersive-Enemies. Ragdoll, gore, acid and animation maths run in the C++ library; the script copy is gone, so <code>--enemies-native=off</code> turns those effects off. Death effects of a horde are spread over several frames (<code>--enemies-burst=old</code>: all at once).</p>
+<h3>Switches worth knowing</h3>
+<div class="tablewrap"><table>
+<tr><th>Switch</th><th>Effect</th></tr>
+<tr><td><code>--combat-lights=old</code></td><td>Older, fewer lights; the strength slider is ignored</td></tr>
+<tr><td><code>--combat-shadows=off</code></td><td>No shadows from combat and turret lights</td></tr>
+<tr><td><code>--combat-sounds-extra=off</code></td><td>None of the added fight sounds</td></tr>
+<tr><td><code>--flame-sound=old</code></td><td>Repeated one-shot flamethrower sounds</td></tr>
+<tr><td><code>--health-bars=auto|always|off</code></td><td>Default auto: hidden with the interface</td></tr>
+<tr><td><code>--turret-ranges=off</code></td><td>No range tint</td></tr>
+<tr><td><code>--health-bar-style=old</code></td><td>The earlier health bars</td></tr>
+<tr><td><code>--stickers=off</code></td><td>No capsule effects on creatures</td></tr>
+<tr><td><code>--tree-state=old</code></td><td>The earlier burning trees and ground fires</td></tr>
+</table></div>
+<p>All switches are in <code>docs/SWITCHES.md</code>. Message formats are in <code>docs/PROTOCOL.md</code>.</p>
+<h3>Known limits</h3>
+<p>Combat lights are a look of Zenith's own, not Factorio's. Effects appear a few ticks after the game's event.</p>
+</details>
+
+<p class="next"><strong>Read next:</strong> <a href="addons.html">Add-ons</a> · <a href="sounds.html">Sounds and music</a> · <a href="lighting.html">Light, sky and weather</a></p>
+</main>
+<script>
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]'),f=a&&a.getAttribute('href');if(!f||parent===window||!/^[a-z0-9-]+\.html$/.test(f))return;e.preventDefault();parent.postMessage({zenithDoc:f},'*')});
+</script>
+<script>
+(function(){
+var W={},cur=0,parts=document.getElementById("shots").content;
+[].slice.call(parts.querySelectorAll("p")).forEach(function(p,i){W[i]=[p.textContent,p.nextElementSibling.innerHTML]});
+var box=document.getElementById("weapons"),say=document.getElementById("say");
+function render(){
+ box.textContent="";
+ Object.keys(W).forEach(function(k){var b=document.createElement("button");b.type="button";b.textContent=W[k][0];b.setAttribute("aria-pressed",k==cur);if(k==cur)b.className="on";b.onclick=function(){cur=k;render();box.querySelector(".on").focus()};box.appendChild(b)});
+ say.innerHTML=W[cur][1];
+}
+render();
+})();
+</script>
+</body>
+</html>

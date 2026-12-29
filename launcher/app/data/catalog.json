@@ -1,0 +1,520 @@
+{
+  "schema": 1,
+  "serial": 10,
+  "generated": "2026-12-28T00:00:00Z",
+  "launcher": {},
+  "addons": [
+    {
+      "id": "aircraft-models",
+      "kind": "addon",
+      "name": "Aircraft Models (placeholder)",
+      "author": "Zenith",
+      "team": true,
+      "summary": "The gunship, the cargo plane, the jet and the flying fortress.",
+      "description": "3D models Zenith shows for this mod's things, made by Zenith as placeholders:\n\n- The gunship, the cargo plane, the jet and the flying fortress\n- Their carbon fibre and airborne versions\n\nThey hold nothing of the mod itself: no picture, sound or code. Get the mod in Factorio or on the mod portal.",
+      "licence": "GPL-3.0",
+      "homepage": "https://github.com/Zenith-3D-Team/Zenith-Mod-Models",
+      "source": "https://github.com/Zenith-3D-Team/Zenith-Mod-Models",
+      "tags": [
+        "models"
+      ],
+      "pictures": [],
+      "made_for": [
+        {
+          "mod": "Aircraft-space-age",
+          "title": "Aircraft",
+          "author": "MeteorSwarm",
+          "licence": "MIT"
+        },
+        {
+          "mod": "Aircraft",
+          "title": "Aircraft (Old version)",
+          "author": "Thomasnotused",
+          "licence": "MIT"
+        }
+      ],
+      "versions": []
+    },
+    {
+      "id": "cargo-ships-models",
+      "kind": "addon",
+      "name": "Cargo Ships Models (placeholder)",
+      "author": "Zenith",
+      "team": true,
+      "summary": "Ships, boats, buoys, the port, ship pumps, the rail bridge, the oil rig and the floating pole.",
+      "description": "3D models Zenith shows for this mod's things, made by Zenith as placeholders:\n\n- The cargo ship, the tanker, the boats and the indicator lights\n- The port, buoys, ship pumps, the rail bridge and waterways\n- The oil rig and the floating electric pole of its companion mods\n\nThey hold nothing of the mod itself: no picture, sound or code. Get the mod in Factorio or on the mod portal.",
+      "licence": "GPL-3.0",
+      "homepage": "https://github.com/Zenith-3D-Team/Zenith-Mod-Models",
+      "source": "https://github.com/Zenith-3D-Team/Zenith-Mod-Models",
+      "tags": [
+        "models"
+      ],
+      "pictures": [],
+      "made_for": [
+        {
+          "mod": "cargo-ships",
+          "title": "Cargo Ships",
+          "author": "schnurrebutz (rude_grass)",
+          "licence": "GNU GPLv3"
+        },
+        {
+          "mod": "cargo-ships-graphics",
+          "title": "Cargo Ships Graphics",
+          "author": "schnurrebutz (rude_grass)",
+          "licence": "GNU LGPLv3"
+        },
+        {
+          "mod": "cargo-ships-oil-rig",
+          "title": "Cargo Ships: Oil Rig",
+          "author": "robot256",
+          "licence": "GNU GPLv3"
+        },
+        {
+          "mod": "cargo-ships-floating-electric-pole",
+          "title": "Cargo Ships: Floating Electric Pole",
+          "author": "robot256",
+          "licence": "GNU GPLv3"
+        }
+      ],
+      "versions": []
+    },
+    {
+      "id": "cell-shaded-shaders",
+      "kind": "addon",
+      "name": "Cell Shaded shaders",
+      "author": "Zenith",
+      "team": true,
+      "summary": "A comic-book look: ink outlines, flat bands of light, hatched shadows.",
+      "description": "A look drawn like a comic, made of shaders alone.\n\n- Ink outlines of varying weight\n- Light in flat steps instead of smooth shades\n- Shadows hatched with lines that stay on the ground as you move\n\nSwitched off, Zenith's Factorio look comes back.",
+      "licence": "GPL-3.0",
+      "homepage": "https://github.com/Zenith-3D-Team/Zenith-Cell-Shaded-Shaders",
+      "source": "https://github.com/Zenith-3D-Team/Zenith-Cell-Shaded-Shaders",
+      "tags": [
+        "look"
+      ],
+      "pictures": [],
+      "versions": [
+        {
+          "version": "0.1.0",
+          "url": "https://github.com/Zenith-3D-Team/Zenith-Cell-Shaded-Shaders/releases/download/v0.1.0/cell-shaded-shaders_0.1.0.zip",
+          "sha256": "24841fc41a638125c50044ddf0a68c29362ef20ff786c2be97a066662b79d489",
+          "size": 19638,
+          "released": "2026-12-03",
+          "zenith_min": "0.3.0",
+          "api": 1.7,
+          "changes": "First release in its own repository."
+        }
+      ]
+    },
+    {
+      "id": "cinematic-camera",
+      "kind": "addon",
+      "name": "Cinematic camera",
+      "author": "UnjustOdin",
+      "team": true,
+      "summary": "Free camera, smooth moves, tracking shots, timelapses and recording.",
+      "description": "A camera for screenshots, videos and just watching your base run.\n\n- A free camera that eases in and out of every move, and orbits a point\n- Follow a train, a vehicle, a robot, a rocket or another player, or ride along\n- Paths: drop points, then glide through them\n- Overhead timelapses that save a frame every few seconds while you play\n- A recorder camera that films you, and screenshots at full detail\n- An idle mode that finds something interesting to film\n\nIt changes only the camera, never the game.",
+      "licence": "GPL-3.0",
+      "homepage": "https://github.com/Zenith-3D-Team/Zenith-Cinematic-Camera",
+      "source": "https://github.com/Zenith-3D-Team/Zenith-Cinematic-Camera",
+      "tags": [
+        "camera",
+        "video"
+      ],
+      "pictures": [],
+      "versions": [
+        {
+          "version": "0.3.4",
+          "url": "https://github.com/Zenith-3D-Team/Zenith-Cinematic-Camera/releases/download/v0.3.4/cinematic-camera_0.3.4.zip",
+          "sha256": "55536708f7e2fe8d181fc7572c15468dbb41d24f2d706530e66f38e50ef3dc4a",
+          "size": 67763,
+          "released": "2026-12-19",
+          "zenith_min": "0.3.3",
+          "api": 1.98,
+          "changes": "Paths, tracking and the video writer now run in Zenith's C++ library. Needs Zenith 0.3.3 or newer."
+        }
+      ]
+    },
+    {
+      "id": "cinematic-shaders",
+      "kind": "addon",
+      "name": "Cinematic shaders",
+      "author": "Zenith",
+      "team": true,
+      "summary": "A filmic look: soft shadows, bloom, haze and a real sunrise and sunset.",
+      "description": "A look that trades Factorio's flat, even picture for one with more depth and detail.\n\n- Filmic colour and contrast: bright spots roll off instead of clipping\n- Bloom on lamps, fire, lasers and molten metal\n- Soft shadows from a sun that crosses the sky, with a real sunrise and sunset\n- Shade in corners and under machines, and haze that grows with distance\n- 3D clouds that drift their shadows over the factory\n\nSwitched on, it is the look; switched off, Zenith's Factorio look comes back. It asks more of the graphics card than Zenith's own look.",
+      "licence": "GPL-3.0",
+      "homepage": "https://github.com/Zenith-3D-Team/Zenith-Cinematic-Shaders",
+      "source": "https://github.com/Zenith-3D-Team/Zenith-Cinematic-Shaders",
+      "tags": [
+        "look"
+      ],
+      "pictures": [],
+      "versions": [
+        {
+          "version": "0.6.3",
+          "url": "https://github.com/Zenith-3D-Team/Zenith-Cinematic-Shaders/releases/download/v0.6.3/cinematic-shaders_0.6.3.zip",
+          "sha256": "02bf2ea86e5411355899ddb874af54d2e301ac0634a91c32f3f53c29ef3bdc48",
+          "size": 36480,
+          "released": "2026-12-03",
+          "zenith_min": "0.3.0",
+          "api": 1.7,
+          "changes": "First release in its own repository."
+        }
+      ]
+    },
+    {
+      "id": "cozy-shaders",
+      "kind": "addon",
+      "name": "Cozy Look",
+      "author": "Zenith",
+      "team": true,
+      "summary": "A soft, storybook look with pastel light, petals and fireflies.",
+      "description": "A warm look with five presets: Cozy Pastel, Sakura, Warm Storybook, Airy Sky and Vibrant Cartoon.\n\n- Its own models for buildings, creatures and items (Zenith 0.3.4 or newer)\n- Soft outlines you can adjust\n- Light from the sky along the edges of things, warm and cool tones\n- Its own sky, with petals by day and fireflies by night\n\nSwitched off, the look you had comes back.",
+      "licence": "GPL-3.0",
+      "homepage": "https://github.com/Zenith-3D-Team/Zenith-Cozy-Shaders",
+      "source": "https://github.com/Zenith-3D-Team/Zenith-Cozy-Shaders",
+      "tags": [
+        "look"
+      ],
+      "pictures": [],
+      "versions": [
+        {
+          "version": "0.8.1",
+          "url": "https://github.com/Zenith-3D-Team/Zenith-Cozy-Shaders/releases/download/v0.8.1/cozy-shaders_0.8.1.zip",
+          "sha256": "0cd3bb594285ce8f080565c51a243069f252e457ae8bdf3066281be1fcab68e9",
+          "size": 38641842,
+          "released": "2026-12-28",
+          "zenith_min": "0.3.3",
+          "api": 1.7,
+          "changes": "The add-on is now called Cozy Look (was Cozy shaders). The look itself is unchanged."
+        },
+        {
+          "version": "0.8.0",
+          "url": "https://github.com/Zenith-3D-Team/Zenith-Cozy-Shaders/releases/download/v0.8.0/cozy-shaders_0.8.0.zip",
+          "sha256": "4cf5eaf26524d79c4081665eed1c67c6557cffd9c9a0108461292316ef62d3dc",
+          "size": 38641831,
+          "released": "2026-12-27",
+          "zenith_min": "0.3.3",
+          "api": 1.7,
+          "changes": "The Cozy models are included, shown with the look (Zenith 0.3.4 or newer). Switching it on shows the look at once."
+        },
+        {
+          "version": "0.7.0",
+          "url": "https://github.com/Zenith-3D-Team/Zenith-Cozy-Shaders/releases/download/v0.7.0/cozy-shaders_0.7.0.zip",
+          "sha256": "bfdab4ea000e062a15fbb258af8ebe5ad80c930e8f045cfb4811971169de511f",
+          "size": 26531,
+          "released": "2026-12-03",
+          "zenith_min": "0.3.0",
+          "api": 1.7,
+          "changes": "First release in its own repository."
+        }
+      ]
+    },
+    {
+      "id": "flare-stack-models",
+      "kind": "addon",
+      "name": "Flare Stack Models (placeholder)",
+      "author": "Zenith",
+      "team": true,
+      "summary": "The flare stack, the incinerator and the electric incinerator.",
+      "description": "3D models Zenith shows for this mod's things, made by Zenith as placeholders:\n\n- The flare stack\n- The incinerator and the electric incinerator\n\nThey hold nothing of the mod itself: no picture, sound or code. Get the mod in Factorio or on the mod portal.",
+      "licence": "GPL-3.0",
+      "homepage": "https://github.com/Zenith-3D-Team/Zenith-Mod-Models",
+      "source": "https://github.com/Zenith-3D-Team/Zenith-Mod-Models",
+      "tags": [
+        "models"
+      ],
+      "pictures": [],
+      "made_for": [
+        {
+          "mod": "Flare Stack",
+          "title": "Flare Stack",
+          "author": "GotLag, pepoluan and others",
+          "licence": "MIT"
+        }
+      ],
+      "versions": []
+    },
+    {
+      "id": "fluid-must-flow-models",
+      "kind": "addon",
+      "name": "Fluid Must Flow Models (placeholder)",
+      "author": "Zenith",
+      "team": true,
+      "summary": "The ducts, the duct intake and exhaust, and the non-return duct.",
+      "description": "3D models Zenith shows for this mod's things, made by Zenith as placeholders:\n\n- Ducts in every length and shape\n- The duct intake and exhaust\n- The non-return duct\n\nThey hold nothing of the mod itself: no picture, sound or code. Get the mod in Factorio or on the mod portal.",
+      "licence": "GPL-3.0",
+      "homepage": "https://github.com/Zenith-3D-Team/Zenith-Mod-Models",
+      "source": "https://github.com/Zenith-3D-Team/Zenith-Mod-Models",
+      "tags": [
+        "models"
+      ],
+      "pictures": [],
+      "made_for": [
+        {
+          "mod": "FluidMustFlow",
+          "title": "Fluid Must Flow",
+          "author": "raiguard, Linver and Krastor",
+          "licence": "GNU LGPLv3"
+        }
+      ],
+      "versions": []
+    },
+    {
+      "id": "grim-industrial",
+      "kind": "addon",
+      "name": "Grim Industrial",
+      "author": "Zenith",
+      "team": true,
+      "summary": "A dying world: smoke, rust, ash and a heavy sky.",
+      "description": "An oppressive industrial look.\n\n- Large smoke plumes climbing into an overcast sky\n- Heavy shadows and rusty colours\n- Drifting coal ash and embers\n- A dark iron skin for the interface",
+      "licence": "GPL-3.0",
+      "homepage": "https://github.com/Zenith-3D-Team/Zenith-Grim-Industrial",
+      "source": "https://github.com/Zenith-3D-Team/Zenith-Grim-Industrial",
+      "tags": [
+        "look"
+      ],
+      "pictures": [],
+      "versions": [
+        {
+          "version": "0.2.0",
+          "url": "https://github.com/Zenith-3D-Team/Zenith-Grim-Industrial/releases/download/v0.2.0/grim-industrial_0.2.0.zip",
+          "sha256": "9e4bd80cf631ab133c556569e5a76c2288430eb5cc3a4ecc3d11e977e7668001",
+          "size": 38681,
+          "released": "2026-12-27",
+          "zenith_min": "0.3.3",
+          "api": 1.5,
+          "changes": "A look only: it no longer needs a model pack. Switching it on shows the look at once."
+        },
+        {
+          "version": "0.1.0",
+          "url": "https://github.com/Zenith-3D-Team/Zenith-Grim-Industrial/releases/download/v0.1.0/grim-industrial_0.1.0.zip",
+          "sha256": "626b4bcc2422c74cf85eeda3608989c9749e28e51a21a46c87de635b7e3ed546",
+          "size": 37894,
+          "released": "2026-12-03",
+          "zenith_min": "0.3.0",
+          "api": 1.5,
+          "changes": "First release in its own repository."
+        }
+      ]
+    },
+    {
+      "id": "helicopter-models",
+      "kind": "addon",
+      "name": "Helicopter Models (placeholder)",
+      "author": "Zenith",
+      "team": true,
+      "summary": "HelicopterRevival's two helicopters and the landing pad.",
+      "description": "3D models Zenith shows for this mod's things, made by Zenith as placeholders:\n\n- The two helicopters, with turning rotors\n- The landing pad\n\nThey hold nothing of the mod itself: no picture, sound or code. Get the mod in Factorio or on the mod portal.",
+      "licence": "GPL-3.0",
+      "homepage": "https://github.com/Zenith-3D-Team/Zenith-Mod-Models",
+      "source": "https://github.com/Zenith-3D-Team/Zenith-Mod-Models",
+      "tags": [
+        "models"
+      ],
+      "pictures": [],
+      "made_for": [
+        {
+          "mod": "HelicopterRevival",
+          "title": "HelicopterRevival",
+          "author": "kumpuu, twilightthepony, TheKingJo and contributors",
+          "licence": "MIT"
+        }
+      ],
+      "versions": []
+    },
+    {
+      "id": "immersive-enemies",
+      "kind": "addon",
+      "name": "Immersive Enemies",
+      "author": "Zenith",
+      "team": true,
+      "summary": "Enemies fall, burn and break apart with real weight.",
+      "description": "Physics for the enemies of Nauvis and Gleba: biters, spitters, worms, nests, wrigglers, strafers, stompers and egg rafts.\n\n- Bodies tumble over hills and walls, with springy legs\n- Explosions split them, fire burns them to ash\n- Wounds show while they live\n- Reworked walking, attacking and acid\n\nIt contains blood and gore, which its settings can turn down or off. Drawn only: fights in Factorio go as they always do.",
+      "licence": "GPL-3.0",
+      "homepage": "https://github.com/Zenith-3D-Team/Zenith-Immersive-Enemies",
+      "source": "https://github.com/Zenith-3D-Team/Zenith-Immersive-Enemies",
+      "tags": [
+        "enemies",
+        "effects"
+      ],
+      "pictures": [],
+      "versions": [
+        {
+          "version": "0.1.4",
+          "url": "https://github.com/Zenith-3D-Team/Zenith-Immersive-Enemies/releases/download/v0.1.4/immersive-enemies_0.1.4.zip",
+          "sha256": "5fb90b0881f2032e96a3557ba52dfb42c5629a3591912ffe3833a55239c2677f",
+          "size": 61327,
+          "released": "2026-12-19",
+          "zenith_min": "0.3.3",
+          "api": 1.98,
+          "changes": "The simulation now runs in Zenith's C++ library. Needs Zenith 0.3.3 or newer."
+        }
+      ]
+    },
+    {
+      "id": "immersive-weather",
+      "kind": "addon",
+      "name": "Immersive Weather",
+      "author": "Zenith",
+      "team": true,
+      "summary": "Rain, storms, wind and lightning over Nauvis.",
+      "description": "Weather for Nauvis that changes by itself, from open skies to severe thunderstorms.\n\n- Rain with splashes, wet ground, puddles and ripples\n- Thunderstorms with 3D lightning, and thunder that arrives when it should\n- Wind you can hear, stronger as a storm builds\n- A control panel (Alt+F9) to look at the weather or choose it\n\nLightning does no damage; nothing here changes the game. Its wind, rain and thunder recordings are by Helton Yan (Weather Elements, CC BY 4.0).",
+      "licence": "GPL-3.0, sounds CC BY 4.0",
+      "homepage": "https://github.com/Zenith-3D-Team/Zenith-Immersive-Weather",
+      "source": "https://github.com/Zenith-3D-Team/Zenith-Immersive-Weather",
+      "tags": [
+        "weather",
+        "sound",
+        "effects"
+      ],
+      "pictures": [],
+      "versions": [
+        {
+          "version": "0.3.6",
+          "url": "https://github.com/Zenith-3D-Team/Zenith-Immersive-Weather/releases/download/v0.3.6/immersive-weather_0.3.6.zip",
+          "sha256": "0ff382fd5c8d9be283c8dec56311a8be7cc1e00238ead1eb1fcb067b6f4e2df8",
+          "size": 2951603,
+          "released": "2026-12-19",
+          "zenith_min": "0.3.3",
+          "api": 1.98,
+          "changes": "Sounds, puddles and lightning now run in Zenith's C++ library; a puddle's splash plays once each time you enter it. Needs Zenith 0.3.3 or newer."
+        }
+      ]
+    },
+    {
+      "id": "krastorio-2-models",
+      "kind": "addon",
+      "name": "Krastorio 2 Models (placeholder)",
+      "author": "Zenith",
+      "team": true,
+      "summary": "The start of Krastorio 2: wreck, shelter and the first machines and stores.",
+      "description": "3D models Zenith shows for this mod's things, made by Zenith as placeholders:\n\n- The four pieces of the wreck and the shelter\n- The wind turbine, crusher, greenhouse and sentinel\n- The five loaders, and the strongboxes and warehouses, whose lids open for robots\n- Small ones for belts and the ground\n\nThe rest of the mod keeps its own pictures.\n\nThey hold nothing of the mod itself: no picture, sound or code. Get the mod in Factorio or on the mod portal.",
+      "licence": "GPL-3.0",
+      "homepage": "https://github.com/Zenith-3D-Team/Zenith-Mod-Models",
+      "source": "https://github.com/Zenith-3D-Team/Zenith-Mod-Models",
+      "tags": [
+        "models"
+      ],
+      "pictures": [],
+      "made_for": [
+        {
+          "mod": "Krastorio2",
+          "title": "Krastorio 2",
+          "author": "Krastor, Linver and raiguard",
+          "licence": "GNU LGPLv3"
+        }
+      ],
+      "versions": []
+    },
+    {
+      "id": "ks-power-models",
+      "kind": "addon",
+      "name": "KS Power Models (placeholder)",
+      "author": "Zenith",
+      "team": true,
+      "summary": "Its generators, the oil boiler, the big burner and the wind turbine.",
+      "description": "3D models Zenith shows for this mod's things, made by Zenith as placeholders:\n\n- The generators, the oil boiler and the big burner\n- The wind turbine, which turns\n\nThey hold nothing of the mod itself: no picture, sound or code. Get the mod in Factorio or on the mod portal.",
+      "licence": "GPL-3.0",
+      "homepage": "https://github.com/Zenith-3D-Team/Zenith-Mod-Models",
+      "source": "https://github.com/Zenith-3D-Team/Zenith-Mod-Models",
+      "tags": [
+        "models"
+      ],
+      "pictures": [],
+      "made_for": [
+        {
+          "mod": "KS_Power",
+          "title": "KS Power",
+          "author": "Klonan",
+          "licence": "GNU GPLv3"
+        }
+      ],
+      "versions": []
+    },
+    {
+      "id": "mining-drones-models",
+      "kind": "addon",
+      "name": "Mining Drones Models (placeholder)",
+      "author": "Zenith",
+      "team": true,
+      "summary": "The mining depot and its drones.",
+      "description": "3D models Zenith shows for this mod's things, made by Zenith as placeholders:\n\n- The mining depot\n- The drones\n\nThey hold nothing of the mod itself: no picture, sound or code. Get the mod in Factorio or on the mod portal.",
+      "licence": "GPL-3.0",
+      "homepage": "https://github.com/Zenith-3D-Team/Zenith-Mod-Models",
+      "source": "https://github.com/Zenith-3D-Team/Zenith-Mod-Models",
+      "tags": [
+        "models"
+      ],
+      "pictures": [],
+      "made_for": [
+        {
+          "mod": "Mining_Drones",
+          "title": "Mining Drones",
+          "author": "Klonan",
+          "licence": "GNU LGPLv3"
+        }
+      ],
+      "versions": []
+    },
+    {
+      "id": "terrain-elevation",
+      "kind": "addon",
+      "name": "Terrain Elevation",
+      "author": "UnjustOdin",
+      "team": true,
+      "summary": "Hills under the factory, and cliffs as real steps.",
+      "description": "Draws gentle rises and valleys under Factorio's flat world, the ground sloping down to lakes and the sea, and Factorio's cliffs as real steps.\n\nEverything Zenith draws is lifted by the height under it: buildings, belts and their items, wires and effects. The mouse and the camera follow the hills.\n\nDrawn only: Factorio's world stays flat, and other players see nothing of it.",
+      "licence": "GPL-3.0",
+      "homepage": "https://github.com/Zenith-3D-Team/Terrain-Elevation",
+      "source": "https://github.com/Zenith-3D-Team/Terrain-Elevation",
+      "tags": [
+        "terrain"
+      ],
+      "pictures": [],
+      "versions": [
+        {
+          "version": "0.1.14",
+          "url": "https://github.com/Zenith-3D-Team/Terrain-Elevation/releases/download/v0.1.14/terrain-elevation_0.1.14.zip",
+          "sha256": "ad301084bcf4f578d10095cedfa993f4830d228e81d8fee4ac937cfe1781e81d",
+          "size": 53845,
+          "released": "2026-12-19",
+          "zenith_min": "0.3.3",
+          "api": 1.98,
+          "changes": "The height field now runs in Zenith's C++ library. Needs Zenith 0.3.3 or newer."
+        }
+      ]
+    },
+    {
+      "id": "tooltips",
+      "kind": "addon",
+      "name": "Tooltips",
+      "author": "Zenith",
+      "team": true,
+      "summary": "A card by the cursor with what a machine holds, makes and needs.",
+      "description": "Point at a machine and a small card shows what it holds or makes, its ingredients, its speed, how far the craft is and its status. The machine's side panel gains production rates, modules, energy and more.\n\n- Works for every building in Factorio 2.1 and Space Age\n- A compact card for pipes and tanks\n- Every part has its own switch, and the card's size can be changed\n\nIt only changes what Zenith shows, never the game.",
+      "licence": "GPL-3.0",
+      "homepage": "https://github.com/Zenith-3D-Team/Zenith-Tooltips",
+      "source": "https://github.com/Zenith-3D-Team/Zenith-Tooltips",
+      "tags": [
+        "interface"
+      ],
+      "pictures": [],
+      "versions": [
+        {
+          "version": "0.1.0",
+          "url": "https://github.com/Zenith-3D-Team/Zenith-Tooltips/releases/download/v0.1.0/tooltips_0.1.0.zip",
+          "sha256": "160434bf07c09e2dbf3fa71d6737bc5088060019f218e141e213cb178fb0e789",
+          "size": 48195,
+          "released": "2026-12-20",
+          "zenith_min": "0.3.3",
+          "api": 1.98,
+          "changes": "First release in its own repository."
+        }
+      ]
+    }
+  ],
+  "packs": [],
+  "news": []
+}

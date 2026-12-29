@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inserters</title>
+<meta name="zenith-doc" content="group=The factory; order=404; summary=How inserter arms swing, and why far ones stand still.">
+<style>
+/* shared by every page: keep the same in all of them */
+:root{--bg:#f1f3f6;--panel:#ffffff;--fg:#161a1f;--muted:#556071;--line:#dfe3e9;--accent:#2160e0;--accent2:#c2410c;--ok:#0b7a4b;--warn:#b45309;--code:#e8ecf2;--tint:#e7eefc;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1014;--panel:#161a20;--fg:#e6e9ed;--muted:#a3acb9;--line:#2a3039;--accent:#7aa5ff;--accent2:#f5a35c;--ok:#4cc38a;--warn:#f5b83d;--code:#232931;--tint:#1b2944;color-scheme:dark}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,"Segoe UI",Roboto,sans-serif}
+main{max-width:900px;margin:0 auto;padding:28px 24px 64px}
+h1{font-size:30px;line-height:1.2;margin:0 0 8px}h2{font-size:21px;line-height:1.3;margin:36px 0 10px}h3{font-size:16.5px;margin:22px 0 6px}
+p,li{max-width:70ch}p{margin:0 0 12px}ul,ol{padding-left:22px;margin:0 0 14px}li{margin:0 0 6px}a{color:var(--accent)}
+.lead{color:var(--muted);font-size:18px;line-height:1.5;margin-bottom:10px}
+.ver{font-size:13.5px;color:var(--muted);margin:0 0 20px}
+.short{background:var(--tint);border-radius:10px;padding:16px 20px;margin:0 0 8px}.short h2{font-size:16px;margin:0 0 8px}.short ul{margin:0}.short li:last-child{margin:0}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font:13.5px ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+kbd{background:var(--code);border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:1px 7px;font:600 13.5px system-ui,"Segoe UI",sans-serif;white-space:nowrap}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{border-bottom:1px solid var(--line);padding:9px 12px 9px 0;text-align:left;vertical-align:top}th{color:var(--muted);font-weight:600;font-size:13.5px}td:first-child{min-width:130px}.tablewrap{overflow-x:auto;margin:0 0 14px}
+.fig{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;margin:14px 0;overflow-x:auto}.fig figcaption{color:var(--muted);font-size:14px;margin-top:8px;max-width:75ch}
+.fig svg,.fig canvas{max-width:100%;height:auto;display:block}.fig svg.wide{min-width:680px;max-width:none;width:100%}.fig svg text{fill:var(--fg);font-size:14px}.fig svg text.mut,.fig svg text.m{fill:var(--muted)}
+.box rect,rect.box{fill:var(--panel);stroke:var(--line);stroke-width:1.5}.ln,path.a{stroke:var(--muted);stroke-width:2;fill:none}
+.controls{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:10px 0}button,select{background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:7px;padding:6px 12px;font:inherit;font-size:15px;min-height:36px;cursor:pointer}button:hover,select:hover{border-color:var(--accent)}:focus-visible{outline:2px solid var(--accent);outline-offset:2px}select,.controls label{max-width:100%}
+.callout{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin:12px 0}
+.tag{display:inline-block;font-size:12.5px;padding:1px 8px;border-radius:10px;border:1px solid var(--line);color:var(--muted)}.soon{display:inline-block;font-size:12.5px;font-weight:600;padding:1px 8px;border-radius:10px;background:var(--tint);color:var(--accent);white-space:nowrap}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:14px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.chip{flex:1 1 120px;min-height:48px;background:var(--panel);color:var(--fg);border:1.5px solid var(--line);border-radius:8px;padding:6px 8px;text-align:center;font:inherit;font-size:14px;cursor:pointer}.chip small{display:block;color:var(--muted);font-size:12.5px}.chip.on{border-color:var(--accent);background:var(--tint)}.chip.done{border-color:var(--ok)}
+details.tech{border:1px solid var(--line);border-radius:10px;background:var(--panel);margin:40px 0 0;padding:0 20px}details.tech>summary{cursor:pointer;font-weight:600;font-size:17px;padding:14px 0}details.tech>summary span{display:block;font-weight:400;font-size:14px;color:var(--muted)}details.tech[open]{padding-bottom:16px}details.tech h3{margin-top:20px}details.tech p,details.tech li,details.tech table{font-size:14.5px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;margin:12px 0 18px;padding:0;list-style:none}.cards li{margin:0;max-width:none}.cards a{display:block;height:100%;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;color:var(--fg);text-decoration:none}.cards a:hover{border-color:var(--accent)}.cards b{display:block}.cards span{color:var(--muted);font-size:14.5px}
+.next{margin-top:28px}
+@media (max-width:640px){main{padding:18px 14px 48px}h1{font-size:25px}.lead{font-size:16.5px}.short{padding:14px 16px}input[type=range]{min-height:30px}input[type=checkbox],input[type=radio]{min-width:22px;min-height:24px}}
+/* this page */
+#info{min-height:26px;font-size:15px}
+</style>
+</head>
+<body>
+<main>
+<h1>Inserters</h1>
+<p class="lead">Inserters near you swing just as they do in Factorio. Ones further away stand still, so big factories stay fast.</p>
+<p class="ver">Describes Zenith 0.3.4.</p>
+
+<div class="short"><h2>In short</h2><ul>
+<li>Factorio decides what every inserter does. Zenith only draws the arm.</li>
+<li>Arms swing within <strong>24 tiles</strong> of your character, or of the place you look at in the map view. Further out they stand still, but they are still working.</li>
+<li>You can change that distance in <strong>Settings &gt; Mod settings</strong>, in a game you started from Zenith's menu.</li>
+</ul></div>
+
+<h2>What you see in the game</h2>
+<ul>
+<li><strong>Close by:</strong> the arm turns, reaches, and opens and closes its claw. The item leaves the belt as the claw closes and lands where the claw lets go.</li>
+<li><strong>Further away:</strong> the arm holds the last pose you saw. When you come back it carries on from there.</li>
+<li><strong>Several items at once:</strong> a bulk or stack inserter fills its hand one item (or one stack) at a time, as in the game.</li>
+<li>An inserter's filter can name a quality. You set it in the inserter's window.</li>
+<li><strong>Alt-mode:</strong> filters show as icons, and you can turn on arrows for where each inserter picks up and drops.</li>
+</ul>
+
+<h2>How it works</h2>
+<ol>
+<li>Zenith's mod inside Factorio reports where each nearby hand is about <strong>10 times a second</strong>.</li>
+<li>A screen shows 60 or more pictures a second, so Zenith works out the positions in between. It uses Factorio's own turning and reaching speeds, which is why the swing looks right and not like a straight slide.</li>
+<li>Arms outside the live area are drawn once and left alone. That costs almost nothing, even with thousands of them.</li>
+</ol>
+
+<h3 data-web>Try it: one swing</h3>
+<figure class="fig" data-web>
+<canvas id="cv" width="760" height="190" role="img" aria-label="An inserter arm swinging between its pickup and drop side"></canvas>
+<div class="controls">
+<button id="play">Pause</button><button id="step">One tick</button><button id="reset">Start again</button>
+<label>Inserter <select id="kind"><option value="0.014,0.035">basic</option><option value="0.02,0.05">long-handed</option><option value="0.04,0.1">fast, bulk or stack</option></select></label>
+<label>Quality <select id="q"><option value="1">normal</option><option value="1.3">uncommon</option><option value="1.6">rare</option><option value="1.9">epic</option><option value="2.5">legendary</option></select></label>
+<label><input type="checkbox" id="game" checked> show the game's reports</label>
+</div>
+<div id="info"></div>
+<figcaption>Dots: the positions the game reports. Thick arm: what Zenith draws. Thin line: a plain straight blend between two reports, which cuts the corner at each end. The pauses at both ends are only an example.</figcaption></figure>
+<template data-launcher>
+<h3>One swing</h3>
+<figure class="fig">
+<svg class="wide" viewBox="0 0 700 166" role="img" aria-label="An inserter arm half way from its pickup side to its drop side, with dots where the game reported its hand">
+<path d="M189 112H233V140H189ZM473 112H517V140H473Z" fill="none" stroke="var(--line)" stroke-width="2"/>
+<text x="189" y="156">pickup</text>
+<text x="481" y="156">drop</text>
+<path d="M233 126A120 120 0 0 1 473 126" fill="none" stroke="var(--line)" stroke-width="2" stroke-dasharray="4 4"/>
+<circle cx="233" cy="126" r="3.5" fill="var(--accent2)"/>
+<circle cx="233" cy="126" r="3.5" fill="var(--accent2)"/>
+<circle cx="237.3" cy="94.1" r="3.5" fill="var(--accent2)"/>
+<circle cx="270.1" cy="39.3" r="3.5" fill="var(--accent2)"/>
+<circle cx="326.3" cy="9" r="5" fill="var(--accent2)"/>
+<circle cx="390.1" cy="11.9" r="5" fill="var(--accent2)"/>
+<path d="M353 126L347.6 6.1" fill="none" stroke="var(--muted)" stroke-width="2"/>
+<path d="M353 126L347.6 6.1" fill="none" stroke="var(--accent)" stroke-width="5"/>
+<circle cx="347.6" cy="6.1" r="8" fill="var(--accent)"/>
+<circle cx="353" cy="126" r="10" fill="var(--fg)"/>
+</svg>
+<figcaption>Dots: the positions the game reports. Thick arm: what Zenith draws. Thin line: a plain straight blend between two reports, which cuts the corner at each end.</figcaption></figure>
+</template>
+
+<h3 data-web>Try it: which arms move</h3>
+<figure class="fig" data-web><canvas id="cv2" width="760" height="130" role="img" aria-label="The area in which arms swing, against the area the camera sees"></canvas>
+<div class="controls"><label>Live area <select id="mode"><option value="detail">24 tiles (default)</option><option value="64">64 tiles (the most)</option></select></label>
+<label>How far the camera sees <input type="range" id="zoom" min="8" max="90" value="40"></label> <span id="zinfo"></span></div>
+<figcaption>Wide band: arms swing here. Thin bar: the ground you can see. Zoomed far out, you see more ground than the live area covers.</figcaption></figure>
+<template data-launcher>
+<h3>Which arms move</h3>
+<figure class="fig">
+<svg class="wide" viewBox="0 0 700 106" role="img" aria-label="The band of 24 tiles in which arms swing, inside the wider ground the camera sees">
+<path d="M0 6H706V76H0Z" fill="var(--panel)"/>
+<path d="M0 6H706V76H0Z" fill="none" stroke="var(--line)" stroke-width="1"/>
+<path d="M268.3 6H437.7V76H268.3Z" fill="var(--accent2)" opacity="0.2"/>
+<path d="M268.3 6H437.7V76H268.3Z" fill="none" stroke="var(--accent2)" stroke-width="1"/>
+<path d="M141.2 36H564.8V46H141.2Z" fill="var(--accent)"/>
+<text x="274.3" y="24">arms swing within 24 tiles</text>
+<text x="6" y="98">outside the band: arms stand still</text>
+</svg>
+<figcaption>Wide band: arms swing here. Thin bar: the ground you can see. Zoomed far out, you see more ground than the live area covers.</figcaption></figure>
+</template>
+
+<h2>Settings you can change</h2>
+<div class="tablewrap"><table>
+<tr><th>Setting</th><th>Where</th><th>What it does</th></tr>
+<tr><td><strong>Detail radius (belt items, hands)</strong></td><td>Settings &gt; Mod settings</td><td>How far away arms still swing: 24 tiles by default, up to 64. Higher costs the game more work. The same setting covers items on the ground and some other details.</td></tr>
+<tr><td><strong>Detail update interval (ticks)</strong></td><td>Settings &gt; Mod settings</td><td>How often the game reports hands: every 6 ticks by default. Lower is only slightly smoother and costs more.</td></tr>
+<tr><td><strong>Show inserter arrows in "Alt-mode"</strong></td><td>Settings &gt; Interface</td><td>Arrows for where each inserter picks up and drops.</td></tr>
+</table></div>
+
+<h2>If something looks wrong</h2>
+<div class="tablewrap"><table>
+<tr><th>What you see</th><th>Why, and what to do</th></tr>
+<tr><td>Arms further away don't move</td><td>Normal. They are outside the live area. Raise <strong>Detail radius</strong> if you want more of them to swing.</td></tr>
+<tr><td>A modded inserter has a plain, blocky arm</td><td>No model pack has a model for it, so Zenith builds a simple arm in the inserter's own colours.</td></tr>
+<tr><td>Items jump between belt and hand</td><td>Try <strong>Zenith (belt v1)</strong>, the launch file beside the program. If that helps, please report it. See <a href="belt-v2.html">Belts</a>.</td></tr>
+</table></div>
+
+<details class="tech"><summary>Technical details<span>Messages, classes, switches and files, for people working on Zenith</span></summary>
+<h3>Data</h3>
+<ul>
+<li>The bridge (<code>scripts/inserters.lua</code>) sends <code>ih</code> (hand samples, every <code>f3d-detail-interval</code> ticks) and, when asked, <code>ie</code> (picked up, dropped, placed on belt, status changed, each with its tick).</li>
+<li>Arms are drawn on the belt clock (<code>--inserter-arms-clock=belt</code>), slightly behind the newest update, so there is a sample on both sides of the drawn moment.</li>
+<li>Speeds come from the prototype, or from the <code>SPEEDS</code> table in <code>inserter_swing.gd</code>, times the quality multiplier. Half a turn takes <code>ceil(0.5 / speed - 1)</code> ticks: 35 for a basic inserter, 12 for a fast one.</li>
+<li>Belt hand-over (<code>--inserter-handoff</code>, on) steers the hand onto the item over the 4 ticks before the grab (<code>STEER_IN</code>) and back over 3 ticks after it (<code>STEER_OUT</code>).</li>
+<li>An arm not heard from for 1200 ticks (<code>STALE_TICKS</code>) is dropped.</li>
+</ul>
+<h3>C++ classes (<code>client/native/belt_sim/src/</code>)</h3>
+<div class="tablewrap"><table>
+<tr><th>Class</th><th>What it does</th><th>Off switch</th></tr>
+<tr><td><code>InserterIngestNative</code></td><td>Applies <code>ih</code> and <code>ie</code> for arms already known</td><td><code>--native-inserter-ingest=off</code></td></tr>
+<tr><td><code>InserterPoseNative</code></td><td>Samples, events and pose of every live arm, one call a frame</td><td><code>--native-inserter-loop=off</code></td></tr>
+<tr><td><code>InserterSwingNative</code></td><td>The swing rules</td><td>None</td></tr>
+<tr><td><code>InserterArmsNative</code></td><td>Arm transforms and the batches of still arms</td><td><code>--rest-arms-job=off</code></td></tr>
+</table></div>
+<h3>Switches worth knowing</h3>
+<div class="tablewrap"><table>
+<tr><th>Switch</th><th>Default</th><th>Effect</th></tr>
+<tr><td><code>--live-inserter-radius=detail|view|64</code></td><td><code>detail</code></td><td>The map setting alone; from the camera's view (16 to 64 tiles); or a fixed 64</td></tr>
+<tr><td><code>--inserter-pick=one|old</code></td><td><code>one</code></td><td>One item or stack a tick into the hand, or both picks of one check together</td></tr>
+<tr><td><code>--inserter-rest-pose=default</code></td><td>last pose</td><td>Arms that leave the live area snap back to the pickup pose</td></tr>
+<tr><td><code>--rest-arm-basic=live|stick</code></td><td><code>live</code></td><td>Still arms without a model: the full simple arm, or a thin stick</td></tr>
+<tr><td><code>--rest-arms-region=&lt;n&gt;|off</code></td><td><code>2</code></td><td>Still arms batched by 2x2 chunks</td></tr>
+</table></div>
+<p>All inserter switches are in <code>docs/SWITCHES.md</code>.</p>
+<h3>Files</h3>
+<ul>
+<li><code>client/scripts/world/inserter_arms.gd</code>: arms, draw modes, still arms and batches</li>
+<li><code>client/scripts/world/inserter_swing.gd</code>: the swing rules (tests: <code>client/tests/inserter_swing_test.gd</code>)</li>
+<li><code>client/scripts/world/view_priority.gd</code>: the live radius sent with the focus</li>
+<li><code>mod/factorio-3d-bridge/scripts/inserters.lua</code>: what the game sends</li>
+</ul>
+</details>
+
+<p class="next"><strong>Read next:</strong> <a href="belt-v2.html">Belts</a> · <a href="altmode.html">Alt-mode</a> · <a href="lod.html">Detail at a distance</a></p>
+</main>
+<script>
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]'),f=a&&a.getAttribute('href');if(!f||parent===window||!/^[a-z0-9-]+\.html$/.test(f))return;e.preventDefault();parent.postMessage({zenithDoc:f},'*')});
+</script>
+<script>
+(function(){
+function $(i){return document.getElementById(i)}
+function col(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim()}
+function fit(cv,h){var w=Math.max(300,Math.floor(cv.parentNode.clientWidth-24));if(cv.width!==w)cv.width=w;cv.height=h;return w}
+var cv=$('cv'),c=cv.getContext('2d'),playing=true,tick=0,SAMPLE=6;
+function plan(){var v=$('kind').value.split(',').map(Number),q=+$('q').value,om=v[0]*q;return {leg:Math.max(1,Math.ceil(0.5/om-1))}}
+function pose(t,P){var L=P.leg,wait=Math.max(6,Math.round(L*0.25)),cyc=2*(L+wait),k=((t%cyc)+cyc)%cyc,a,s;
+ if(k<wait){a=Math.PI;s='picking up'}
+ else if(k<wait+L){a=Math.PI-(k-wait)/L*Math.PI;s='swinging to the drop side'}
+ else if(k<2*wait+L){a=0;s='putting down'}
+ else{a=(k-2*wait-L)/L*Math.PI;s='swinging back'}
+ return {a:a,s:s,cyc:cyc}}
+function draw(){var W=fit(cv,190),H=190,P=plan(),p=pose(tick,P),cx=W/2,cy=H-50,R=Math.min(120,W/2-70);
+ var ACC=col('--accent'),B=col('--accent2'),FG=col('--fg'),LN=col('--line'),MU=col('--muted');
+ c.clearRect(0,0,W,H);c.strokeStyle=LN;c.lineWidth=2;
+ c.strokeRect(cx-R-44,cy-14,44,28);c.strokeRect(cx+R,cy-14,44,28);
+ c.fillStyle=FG;c.font='12px sans-serif';c.fillText('pickup',cx-R-44,cy+30);c.fillText('drop',cx+R+8,cy+30);
+ c.beginPath();c.arc(cx,cy,R,Math.PI,2*Math.PI);c.setLineDash([4,4]);c.stroke();c.setLineDash([]);
+ var ts=Math.floor(tick/SAMPLE)*SAMPLE,te=ts+SAMPLE,a0=pose(ts,P).a,a1=pose(te,P).a,an=a0+(a1-a0)*(tick-ts)/SAMPLE;
+ if($('game').checked){c.fillStyle=B;
+  for(var t=Math.max(0,ts-p.cyc);t<=te;t+=SAMPLE){var q=pose(t,P);c.beginPath();c.arc(cx+R*Math.cos(q.a),cy-R*Math.sin(q.a),t===ts||t===te?5:3.5,0,6.3);c.fill();}
+  c.strokeStyle=MU;c.lineWidth=2;c.beginPath();c.moveTo(cx,cy);c.lineTo(cx+R*Math.cos(an),cy-R*Math.sin(an));c.stroke();}
+ var x=cx+R*Math.cos(p.a),y=cy-R*Math.sin(p.a);
+ c.strokeStyle=ACC;c.lineWidth=5;c.beginPath();c.moveTo(cx,cy);c.lineTo(x,y);c.stroke();
+ c.fillStyle=ACC;c.beginPath();c.arc(x,y,8,0,6.3);c.fill();
+ c.fillStyle=FG;c.beginPath();c.arc(cx,cy,10,0,6.3);c.fill();
+ var err=Math.abs(an-p.a)*180/Math.PI;
+ $('info').textContent='Now: '+p.s+'. Half a turn takes '+(P.leg/60).toFixed(2)+' seconds ('+P.leg+' game ticks).';}
+function loop(){if(playing)tick++;draw();setTimeout(loop,1000/60)}
+$('play').onclick=function(){playing=!playing;this.textContent=playing?'Pause':'Play'};
+$('step').onclick=function(){playing=false;$('play').textContent='Play';tick++;draw()};
+$('reset').onclick=function(){tick=0;draw()};
+['kind','q','game'].forEach(function(i){$(i).onchange=function(){tick=0}});
+loop();
+var cv2=$('cv2'),c2=cv2.getContext('2d'),z=$('zoom'),md=$('mode');
+function d2(){var W=fit(cv2,130),half=+z.value,m=md.value,ir,txt;
+ if(m==='64'){ir=64;txt='Always 64 tiles'}
+ else{ir=24;txt='The default: 24 tiles'}
+ var sc=W/2/100,mid=W/2;
+ c2.clearRect(0,0,W,130);c2.fillStyle=col('--panel');c2.fillRect(0,20,W,70);c2.strokeStyle=col('--line');c2.strokeRect(0,20,W,70);
+ c2.globalAlpha=.2;c2.fillStyle=col('--accent2');c2.fillRect(mid-ir*sc,20,2*ir*sc,70);c2.globalAlpha=1;
+ c2.strokeStyle=col('--accent2');c2.strokeRect(mid-ir*sc,20,2*ir*sc,70);
+ c2.fillStyle=col('--accent');c2.fillRect(mid-half*sc,50,2*half*sc,10);
+ c2.fillStyle=col('--fg');c2.font='12px sans-serif';c2.fillText('arms swing within '+ir+' tiles',Math.max(4,mid-ir*sc+6),38);c2.fillText('outside the band: arms stand still',6,112);
+ $('zinfo').textContent=txt}
+z.oninput=d2;md.onchange=d2;window.addEventListener('resize',function(){d2()});d2();
+})();
+</script>
+</body>
+</html>

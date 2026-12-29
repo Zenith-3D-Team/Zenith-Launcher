@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Robots and logistics</title>
+<meta name="zenith-doc" content="group=The factory; order=405; summary=Robot flights, roboport coverage and the logistics windows.">
+<style>
+/* shared by every page: keep the same in all of them */
+:root{--bg:#f1f3f6;--panel:#ffffff;--fg:#161a1f;--muted:#556071;--line:#dfe3e9;--accent:#2160e0;--accent2:#c2410c;--ok:#0b7a4b;--warn:#b45309;--code:#e8ecf2;--tint:#e7eefc;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1014;--panel:#161a20;--fg:#e6e9ed;--muted:#a3acb9;--line:#2a3039;--accent:#7aa5ff;--accent2:#f5a35c;--ok:#4cc38a;--warn:#f5b83d;--code:#232931;--tint:#1b2944;color-scheme:dark}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,"Segoe UI",Roboto,sans-serif}
+main{max-width:900px;margin:0 auto;padding:28px 24px 64px}
+h1{font-size:30px;line-height:1.2;margin:0 0 8px}h2{font-size:21px;line-height:1.3;margin:36px 0 10px}h3{font-size:16.5px;margin:22px 0 6px}
+p,li{max-width:70ch}p{margin:0 0 12px}ul,ol{padding-left:22px;margin:0 0 14px}li{margin:0 0 6px}a{color:var(--accent)}
+.lead{color:var(--muted);font-size:18px;line-height:1.5;margin-bottom:10px}
+.ver{font-size:13.5px;color:var(--muted);margin:0 0 20px}
+.short{background:var(--tint);border-radius:10px;padding:16px 20px;margin:0 0 8px}.short h2{font-size:16px;margin:0 0 8px}.short ul{margin:0}.short li:last-child{margin:0}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font:13.5px ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+kbd{background:var(--code);border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:1px 7px;font:600 13.5px system-ui,"Segoe UI",sans-serif;white-space:nowrap}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{border-bottom:1px solid var(--line);padding:9px 12px 9px 0;text-align:left;vertical-align:top}th{color:var(--muted);font-weight:600;font-size:13.5px}td:first-child{min-width:130px}.tablewrap{overflow-x:auto;margin:0 0 14px}
+.fig{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;margin:14px 0;overflow-x:auto}.fig figcaption{color:var(--muted);font-size:14px;margin-top:8px;max-width:75ch}
+.fig svg,.fig canvas{max-width:100%;height:auto;display:block}.fig svg.wide{min-width:680px;max-width:none;width:100%}.fig svg text{fill:var(--fg);font-size:14px}.fig svg text.mut,.fig svg text.m{fill:var(--muted)}
+.box rect,rect.box{fill:var(--panel);stroke:var(--line);stroke-width:1.5}.ln,path.a{stroke:var(--muted);stroke-width:2;fill:none}
+.controls{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:10px 0}button,select{background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:7px;padding:6px 12px;font:inherit;font-size:15px;min-height:36px;cursor:pointer}button:hover,select:hover{border-color:var(--accent)}:focus-visible{outline:2px solid var(--accent);outline-offset:2px}select,.controls label{max-width:100%}
+.callout{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin:12px 0}
+.tag{display:inline-block;font-size:12.5px;padding:1px 8px;border-radius:10px;border:1px solid var(--line);color:var(--muted)}.soon{display:inline-block;font-size:12.5px;font-weight:600;padding:1px 8px;border-radius:10px;background:var(--tint);color:var(--accent);white-space:nowrap}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:14px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.chip{flex:1 1 120px;min-height:48px;background:var(--panel);color:var(--fg);border:1.5px solid var(--line);border-radius:8px;padding:6px 8px;text-align:center;font:inherit;font-size:14px;cursor:pointer}.chip small{display:block;color:var(--muted);font-size:12.5px}.chip.on{border-color:var(--accent);background:var(--tint)}.chip.done{border-color:var(--ok)}
+details.tech{border:1px solid var(--line);border-radius:10px;background:var(--panel);margin:40px 0 0;padding:0 20px}details.tech>summary{cursor:pointer;font-weight:600;font-size:17px;padding:14px 0}details.tech>summary span{display:block;font-weight:400;font-size:14px;color:var(--muted)}details.tech[open]{padding-bottom:16px}details.tech h3{margin-top:20px}details.tech p,details.tech li,details.tech table{font-size:14.5px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;margin:12px 0 18px;padding:0;list-style:none}.cards li{margin:0;max-width:none}.cards a{display:block;height:100%;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;color:var(--fg);text-decoration:none}.cards a:hover{border-color:var(--accent)}.cards b{display:block}.cards span{color:var(--muted);font-size:14.5px}
+.next{margin-top:28px}
+@media (max-width:640px){main{padding:18px 14px 48px}h1{font-size:25px}.lead{font-size:16.5px}.short{padding:14px 16px}input[type=range]{min-height:30px}input[type=checkbox],input[type=radio]{min-width:22px;min-height:24px}}
+/* this page */
+.fig canvas.scroll{max-width:none}#info{min-height:48px;font-size:15px}
+</style>
+</head>
+<body>
+<main>
+<h1>Robots and logistics</h1>
+<p class="lead">Your robots fly, work and charge as Factorio tells them to, and the logistics windows are there in 3D too.</p>
+<p class="ver">Describes Zenith 0.3.4.</p>
+
+<div class="short"><h2>In short</h2><ul>
+<li>Factorio decides every job. Zenith draws the robots flying it.</li>
+<li>Hover or place a roboport to see how far the network reaches.</li>
+<li>Press <kbd>L</kbd> for the logistic networks window and <kbd>Alt</kbd>+<kbd>L</kbd> to switch your personal requests on or off.</li>
+<li>Thousands of robots in the air cost little to draw.</li>
+</ul></div>
+
+<h2>What you see in the game</h2>
+<ul>
+<li><strong>Flying robots:</strong> logistic and construction robots fly to their jobs and bob in the air. Near you they show what they carry.</li>
+<li><strong>Charging:</strong> a charging robot shows Factorio's electric arc and small sparks.</li>
+<li><strong>Coming home to you:</strong> a robot returning to your personal roboport hovers over you, then dives into your back.</li>
+<li><strong>Roboport coverage:</strong> hover a roboport to see the whole network's area, orange for logistics and green for construction, with lines between linked roboports. While you hold a roboport, the areas of the roboports around you are shown with it.</li>
+<li><strong>Logistic chests:</strong> hover one to see the area of the network it is in.</li>
+<li><strong>Missing network:</strong> a logistic chest outside every network shows Factorio's warning icon.</li>
+<li><strong>Sounds:</strong> robots sound as they do in Factorio.</li>
+</ul>
+
+<h2>The logistics windows</h2>
+<ul>
+<li><strong>Networks (<kbd>L</kbd>):</strong> every logistic network, with its robots, members and three tabs: <strong>Contents</strong>, <strong>Requests</strong> and <strong>In transit</strong>. You can rename a network, search it with <kbd>Ctrl</kbd>+<kbd>F</kbd>, and click an item to find it on the map.</li>
+<li><strong>Requests:</strong> set them in your character window or a requester chest, in sections, with quality comparisons such as "at least rare". Sections the game fills in itself can only be read.</li>
+<li><strong>Slot colours</strong> show how far a request has been met, counting what robots are already bringing.</li>
+</ul>
+
+<h2>How it works</h2>
+<ol>
+<li>Zenith's mod inside Factorio reports each nearby robot's current trip: where it started and where it is heading.</li>
+<li>It sends news when the trip changes, plus a regular check, not the position many times a second.</li>
+<li>Zenith flies the robot along that trip itself, so the movement stays smooth.</li>
+<li>If the next report disagrees, the robot eases across to the right place instead of jumping.</li>
+</ol>
+
+<h3 data-web>Try it: two robots at work</h3>
+<figure class="fig" data-web>
+<canvas id="cv" class="scroll" width="760" height="250" role="img" aria-label="A logistic robot and a construction robot flying from a roboport and back"></canvas>
+<div class="controls">
+<button id="play">Pause</button><button id="reset">Start again</button>
+<label>Playback speed <input type="range" id="rate" min="1" max="8" value="3"> <b id="rv"></b></label>
+<label>Robot speed research <input type="range" id="bonus" min="0" max="300" step="10" value="0"> <b id="bv"></b></label>
+</div>
+<div id="info"></div>
+<figcaption>Blue: a logistic robot moving an item between two chests. Orange: a construction robot fetching a part and building a ghost. Both go home to charge. The layout is made up.</figcaption></figure>
+<template data-launcher>
+<h3>Two robots at work</h3>
+<figure class="fig">
+<svg class="wide" viewBox="0 0 700 250" role="img" aria-label="A logistic robot carrying an item from a provider chest to a requester chest, and a construction robot on its way to fetch a part for a ghost">
+<path d="M41 115.5H85V159.5H41ZM52 126.5H74V148.5H52Z" fill="none" stroke="var(--muted)" stroke-width="2"/>
+<text x="63" y="177.5" text-anchor="middle">roboport</text>
+<path d="M341 36H359V54H341Z" fill="var(--muted)"/>
+<text x="350" y="27" text-anchor="middle">provider chest</text>
+<path d="M607 178.5H625V196.5H607Z" fill="var(--muted)"/>
+<text x="616" y="215.5" text-anchor="middle">requester chest</text>
+<path d="M407 192H433V218H407Z" fill="none" stroke="var(--accent2)" stroke-width="2" stroke-dasharray="4 3"/>
+<text x="420" y="235" text-anchor="middle">ghost</text>
+<circle cx="514.2" cy="128.2" r="8" fill="var(--accent)"/>
+<path d="M510.2 134.2H518.2V142.2H510.2Z" fill="var(--ok)"/>
+<circle cx="426" cy="197" r="8" fill="var(--accent2)"/>
+<path d="M412 185L419 191M440 185L433 191" fill="none" stroke="var(--accent2)" stroke-width="2"/>
+</svg>
+<figcaption>Blue: a logistic robot moving an item between two chests. Orange: a construction robot fetching a part, to build the ghost with. Both go home to charge.</figcaption></figure>
+</template>
+
+<h2>Settings you can change</h2>
+<div class="tablewrap"><table>
+<tr><th>Setting</th><th>Where</th><th>What it does</th></tr>
+<tr><td><strong>Robot carried items in 3D</strong></td><td>Settings &gt; Graphics</td><td>Shows what flying robots carry as small 3D models, within 48 tiles of you. On by default.</td></tr>
+<tr><td><strong>Show missing logistic network icon</strong></td><td>Settings &gt; Interface</td><td>The warning icon over logistic chests that are in no network.</td></tr>
+<tr><td><strong>Entity distance</strong></td><td>Settings &gt; Graphics</td><td>How far around you moving things, robots included, are shown: 128 tiles by default.</td></tr>
+</table></div>
+
+<h2>If something looks wrong</h2>
+<div class="tablewrap"><table>
+<tr><th>What you see</th><th>Why, and what to do</th></tr>
+<tr><td>Distant robots are missing</td><td>They are outside <strong>Entity distance</strong>. It can't go past <strong>View distance (full)</strong>, so raise that first. Both make Factorio work harder.</td></tr>
+<tr><td>Combat and capture robots look or move a little differently</td><td>Zenith flies only logistic and construction robots along their trips. The others are drawn like other moving things.</td></tr>
+</table></div>
+
+<details class="tech"><summary>Technical details<span>Messages, classes, switches and files, for people working on Zenith</span></summary>
+<h3>Flight data</h3>
+<ul>
+<li><code>scripts/robots.lua</code> sends <code>rb</code> records when a robot's leg changes, when it wakes, and on a heartbeat of 20 ticks (<code>HEARTBEAT_TICKS</code>), which the rate controller can stretch. A record is 11 integers (<code>RB_STRIDE</code>): unit, prototype, start tick, start and target in 1/256 tile, an optional second target or followed unit, orientation and flags. Removed robots arrive in a list.</li>
+<li>The low three flag bits are the state (fly to target, fly in a direction, hover, orbit, follow). The others: 8 cargo, 16 low energy, 32 has next leg, 64 next leg has cargo, 128 working, 256 charging, 512 snap, 1024 returning to the personal roboport. 2048 marks a construction robot that is repairing, for its sound.</li>
+<li>The client draws them through <code>robot_swarm.gd</code> (one MultiMesh per kind and part) and blends a correction out rather than jumping. A robot not heard from for 360 ticks is dropped.</li>
+<li>Carried items come in <code>rc</code> (read every 10 ticks, at most 1,500 robots, within twice <code>f3d-detail-radius</code>). A client that does not ask for <code>rb</code> gets per-robot <code>mv</code> positions instead.</li>
+<li>The mod's tracking tables are per client and not saved, so multiplayer stays deterministic.</li>
+</ul>
+<h3>Docking</h3>
+<p>A returning personal robot eases to a point at least 2.35 tiles up (about 0.2 s), then dives into the character's back for 0.28 s while shrinking. At most 48 animate at once, and one more than 16 tiles away does not.</p>
+<h3>Roboports and windows</h3>
+<ul>
+<li><code>roboport_links.gd</code>: a hovered roboport's links come from the game; for held previews, two roboports join when their logistic squares meet. Coverage is the union of the network's areas with a 0.35-tile border.</li>
+<li>Network window messages: <code>lnets</code>, <code>lnet</code>, <code>lnet_locs</code>. Edits go back as <code>set_requests</code>, <code>set_section</code> and <code>set_char_requests</code>.</li>
+</ul>
+<h3>Switches worth knowing</h3>
+<div class="tablewrap"><table>
+<tr><th>Switch</th><th>Effect</th></tr>
+<tr><td><code>--robot-sim=off</code></td><td>Old per-robot positions instead of trips</td></tr>
+<tr><td><code>--robot-items=off</code>, <code>--alt-robot-items=off</code></td><td>No 3D carried items; no carried item icons in Alt-mode</td></tr>
+<tr><td><code>--robot-dock-anim=off</code></td><td>No hover and dive when returning to you</td></tr>
+<tr><td><code>--robot-charge-sparks=off</code></td><td>No arcs or sparks</td></tr>
+<tr><td><code>--logistic-status=off</code></td><td>Plain request slots without fulfilment colours</td></tr>
+<tr><td><code>--roboport-coverage=own</code></td><td>Only the single roboport's area</td></tr>
+<tr><td><code>--roboport-coverage-edge=off</code></td><td>Tint without a border</td></tr>
+<tr><td><code>--chest-coverage=off</code></td><td>Hovering a logistic chest shows no area</td></tr>
+</table></div>
+<p>All switches are in <code>docs/SWITCHES.md</code>.</p>
+<h3>Files</h3>
+<ul>
+<li><code>mod/factorio-3d-bridge/scripts/robots.lua</code>, <code>logistics.lua</code>, <code>requests.lua</code></li>
+<li><code>client/scripts/world/movers.gd</code>, <code>robot_swarm.gd</code>, <code>robot_items.gd</code>, <code>roboport_links.gd</code></li>
+<li><code>client/scripts/ui/factorio/networks_window.gd</code>, <code>space_panels.gd</code></li>
+</ul>
+</details>
+
+<p class="next"><strong>Read next:</strong> <a href="movers.html">Vehicles and other movers</a> · <a href="building.html">Building and editing</a> · <a href="altmode.html">Alt-mode</a></p>
+</main>
+<script>
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]'),f=a&&a.getAttribute('href');if(!f||parent===window||!/^[a-z0-9-]+\.html$/.test(f))return;e.preventDefault();parent.postMessage({zenithDoc:f},'*')});
+</script>
+<script>
+(function(){
+function $(i){return document.getElementById(i)}
+function col(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim()}
+var cv=$('cv'),c=cv.getContext('2d');
+var RP=[0.09,0.55],PROV=[0.5,0.18],REQ=[0.88,0.75],GH=[0.6,0.82];
+var rob,play=true,H=250;
+function phases(L){var goal=L?REQ:GH;return [
+ {to:PROV,from:RP,s:'flying to the chest'},
+ {to:goal,from:PROV,s:L?'carrying the item to the requester chest':'carrying the part to the ghost',cargo:true},
+ {at:goal,secs:L?1:1.8,s:L?'dropping the item off':'building',work:!L},
+ {to:RP,from:goal,s:'flying home'},
+ {at:RP,secs:2.5,s:'charging',charge:true}]}
+function reset(){rob=[{L:true,ph:0,t:0},{L:false,ph:0,t:0,wait:1.5}];rob.forEach(function(r){r.P=phases(r.L)});draw()}
+function W(){return cv.width}
+function px(p){return [p[0]*W(),p[1]*H]}
+function dur(r){var p=r.P[r.ph];if(p.at)return p.secs;var tiles=Math.hypot((p.to[0]-p.from[0])*48,(p.to[1]-p.from[1])*16);
+ return tiles/((r.L?3:3.6)*(1+(+$('bonus').value)/100))}
+function step(dt){rob.forEach(function(r){if(r.wait>0){r.wait-=dt;return}r.t+=dt;while(r.t>=dur(r)){r.t-=dur(r);r.ph=(r.ph+1)%r.P.length}})}
+function where(r){var p=r.P[r.ph];if(p.at)return p.at;var f=r.t/dur(r);return [p.from[0]+(p.to[0]-p.from[0])*f,p.from[1]+(p.to[1]-p.from[1])*f]}
+function box(p,label,dy){var q=px(p);c.fillStyle=col('--muted');c.fillRect(q[0]-9,q[1]-9,18,18);c.fillStyle=col('--fg');c.textAlign='center';c.fillText(label,q[0],q[1]+dy)}
+function draw(){
+ var w=Math.max(620,Math.floor(cv.parentNode.clientWidth-30));if(cv.width!==w)cv.width=w;
+ var FG=col('--fg'),AC=col('--accent'),O=col('--accent2'),OK=col('--ok');
+ c.clearRect(0,0,w,H);c.font='13px sans-serif';c.textAlign='center';c.lineWidth=2;
+ var a=px(RP);c.strokeStyle=col('--muted');c.strokeRect(a[0]-22,a[1]-22,44,44);c.strokeRect(a[0]-11,a[1]-11,22,22);c.fillStyle=FG;c.fillText('roboport',a[0],a[1]+40);
+ box(PROV,'provider chest',-18);box(REQ,'requester chest',28);
+ var cr=rob[1],built=cr.ph>2;a=px(GH);c.strokeStyle=built?OK:O;c.setLineDash(built?[]:[4,3]);c.strokeRect(a[0]-13,a[1]-13,26,26);c.setLineDash([]);c.fillStyle=FG;c.fillText(built?'built':'ghost',a[0],a[1]+30);
+ rob.forEach(function(r){var p=r.P[r.ph],q=px(where(r)),x=q[0]+(r.L?-6:6),y=q[1]-8;
+  c.fillStyle=r.L?AC:O;c.beginPath();c.arc(x,y,8,0,6.3);c.fill();
+  if(p.cargo){c.fillStyle=OK;c.fillRect(x-4,y+6,8,8)}
+  c.strokeStyle=O;
+  if(p.charge&&Math.floor(r.t*6)%2===0){c.beginPath();c.moveTo(x-11,y-9);c.lineTo(x-4,y-3);c.lineTo(x+4,y-12);c.lineTo(x+12,y-5);c.stroke()}
+  if(p.work){c.beginPath();c.moveTo(x-14,y-12);c.lineTo(x-7,y-6);c.moveTo(x+14,y-12);c.lineTo(x+7,y-6);c.stroke()}});
+ $('info').textContent='Logistic robot: '+rob[0].P[rob[0].ph].s+'. Construction robot: '+(rob[1].wait>0?'waiting in the roboport':rob[1].P[rob[1].ph].s)+'.';
+ $('rv').textContent=$('rate').value+'x';$('bv').textContent='+'+$('bonus').value+'%'}
+setInterval(function(){if(play){step(+$('rate').value/30);draw()}},1000/30);
+$('play').onclick=function(){play=!play;this.textContent=play?'Pause':'Play'};
+$('reset').onclick=reset;$('bonus').oninput=draw;$('rate').oninput=draw;window.addEventListener('resize',draw);
+reset();
+})();
+</script>
+</body>
+</html>

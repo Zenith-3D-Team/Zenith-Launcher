@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Add-ons</title>
+<meta name="zenith-doc" content="group=Make it yours; order=303; summary=Weather, looks, hills, camera tools and more: what each one adds.">
+<style>
+/* shared by every page: keep the same in all of them */
+:root{--bg:#f1f3f6;--panel:#ffffff;--fg:#161a1f;--muted:#556071;--line:#dfe3e9;--accent:#2160e0;--accent2:#c2410c;--ok:#0b7a4b;--warn:#b45309;--code:#e8ecf2;--tint:#e7eefc;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1014;--panel:#161a20;--fg:#e6e9ed;--muted:#a3acb9;--line:#2a3039;--accent:#7aa5ff;--accent2:#f5a35c;--ok:#4cc38a;--warn:#f5b83d;--code:#232931;--tint:#1b2944;color-scheme:dark}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,"Segoe UI",Roboto,sans-serif}
+main{max-width:900px;margin:0 auto;padding:28px 24px 64px}
+h1{font-size:30px;line-height:1.2;margin:0 0 8px}h2{font-size:21px;line-height:1.3;margin:36px 0 10px}h3{font-size:16.5px;margin:22px 0 6px}
+p,li{max-width:70ch}p{margin:0 0 12px}ul,ol{padding-left:22px;margin:0 0 14px}li{margin:0 0 6px}a{color:var(--accent)}
+.lead{color:var(--muted);font-size:18px;line-height:1.5;margin-bottom:10px}
+.ver{font-size:13.5px;color:var(--muted);margin:0 0 20px}
+.short{background:var(--tint);border-radius:10px;padding:16px 20px;margin:0 0 8px}.short h2{font-size:16px;margin:0 0 8px}.short ul{margin:0}.short li:last-child{margin:0}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font:13.5px ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+kbd{background:var(--code);border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:1px 7px;font:600 13.5px system-ui,"Segoe UI",sans-serif;white-space:nowrap}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{border-bottom:1px solid var(--line);padding:9px 12px 9px 0;text-align:left;vertical-align:top}th{color:var(--muted);font-weight:600;font-size:13.5px}td:first-child{min-width:130px}.tablewrap{overflow-x:auto;margin:0 0 14px}
+.fig{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;margin:14px 0;overflow-x:auto}.fig figcaption{color:var(--muted);font-size:14px;margin-top:8px;max-width:75ch}
+.fig svg,.fig canvas{max-width:100%;height:auto;display:block}.fig svg.wide{min-width:680px;max-width:none;width:100%}.fig svg text{fill:var(--fg);font-size:14px}.fig svg text.mut,.fig svg text.m{fill:var(--muted)}
+.box rect,rect.box{fill:var(--panel);stroke:var(--line);stroke-width:1.5}.ln,path.a{stroke:var(--muted);stroke-width:2;fill:none}
+.controls{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:10px 0}button,select{background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:7px;padding:6px 12px;font:inherit;font-size:15px;min-height:36px;cursor:pointer}button:hover,select:hover{border-color:var(--accent)}:focus-visible{outline:2px solid var(--accent);outline-offset:2px}select,.controls label{max-width:100%}
+.callout{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin:12px 0}
+.tag{display:inline-block;font-size:12.5px;padding:1px 8px;border-radius:10px;border:1px solid var(--line);color:var(--muted)}.soon{display:inline-block;font-size:12.5px;font-weight:600;padding:1px 8px;border-radius:10px;background:var(--tint);color:var(--accent);white-space:nowrap}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:14px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.chip{flex:1 1 120px;min-height:48px;background:var(--panel);color:var(--fg);border:1.5px solid var(--line);border-radius:8px;padding:6px 8px;text-align:center;font:inherit;font-size:14px;cursor:pointer}.chip small{display:block;color:var(--muted);font-size:12.5px}.chip.on{border-color:var(--accent);background:var(--tint)}.chip.done{border-color:var(--ok)}
+details.tech{border:1px solid var(--line);border-radius:10px;background:var(--panel);margin:40px 0 0;padding:0 20px}details.tech>summary{cursor:pointer;font-weight:600;font-size:17px;padding:14px 0}details.tech>summary span{display:block;font-weight:400;font-size:14px;color:var(--muted)}details.tech[open]{padding-bottom:16px}details.tech h3{margin-top:20px}details.tech p,details.tech li,details.tech table{font-size:14.5px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;margin:12px 0 18px;padding:0;list-style:none}.cards li{margin:0;max-width:none}.cards a{display:block;height:100%;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;color:var(--fg);text-decoration:none}.cards a:hover{border-color:var(--accent)}.cards b{display:block}.cards span{color:var(--muted);font-size:14.5px}
+.next{margin-top:28px}
+@media (max-width:640px){main{padding:18px 14px 48px}h1{font-size:25px}.lead{font-size:16.5px}.short{padding:14px 16px}input[type=range]{min-height:30px}input[type=checkbox],input[type=radio]{min-width:22px;min-height:24px}}
+/* this page */
+
+</style>
+</head>
+<body>
+<main>
+<h1>Add-ons</h1>
+<p class="lead">Add-ons give Zenith extra features and looks, such as weather, hills or a free camera. Zenith comes with several, and you can switch each one on or off.</p>
+<p class="ver">Describes Zenith 0.3.4.</p>
+
+<div class="short"><h2>In short</h2><ul>
+<li>An add-on is a program that runs with your permissions: it can read and change your files.</li>
+<li>One you add yourself is off until you switch it on. Only switch on add-ons from people you trust.</li>
+<li>Zenith's own come with the download. Five are on at first, <strong>Tooltips</strong> is off. Cozy Look, Grim Industrial and Cell Shaded shaders are optional and not in the download.</li>
+<li>They change what you see in Zenith. Factorio still runs your factory.</li>
+</ul></div>
+
+<h2>The add-ons that come with Zenith</h2>
+<div class="tablewrap"><table>
+<tr><th>Add-on</th><th>What it adds</th><th>At first</th></tr>
+<tr><td><strong>Cinematic camera</strong></td><td>Free camera, camera paths, timelapses, recording and screenshots. <kbd>F8</kbd> free camera, <kbd>F11</kbd> hide the interface, <kbd>F12</kbd> screenshot.</td><td>On</td></tr>
+<tr><td><strong>Cinematic shaders</strong></td><td>A film-like look: richer colour, glow on lights and fire, soft shadows and haze. It is the look you see first.</td><td>On</td></tr>
+<tr><td><strong>Immersive Weather</strong></td><td>Weather on Nauvis: wind, rain, puddles and thunderstorms. <kbd>Alt</kbd>+<kbd>F9</kbd> opens its weather panel.</td><td>On</td></tr>
+<tr><td><strong>Immersive Enemies</strong></td><td>Enemies on Nauvis and Gleba that tumble and break apart, with gore and acid. Parts can be switched off on its page.</td><td>On</td></tr>
+<tr><td><strong>Terrain Elevation</strong></td><td>3D hills, with Factorio's cliffs as steps. Only the picture changes; the game stays flat.</td><td>On</td></tr>
+<tr><td><strong>Cozy Look</strong></td><td>A soft, colourful look with several styles. Version 0.8.0 brings its own models too.</td><td>Optional. Install it from the launcher's Add-ons page, or from the <a href="https://github.com/Zenith-3D-Team/Zenith-Cozy-Shaders/releases/latest">Cozy Look</a> release page on GitHub.</td></tr>
+<tr><td><strong>Cell Shaded shaders</strong></td><td>A comic-book look with ink outlines.</td><td>Optional. Install it from the launcher's Add-ons page, or from the <a href="https://github.com/Zenith-3D-Team/Zenith-Cell-Shaded-Shaders/releases/latest">Cell Shaded shaders</a> release page on GitHub.</td></tr>
+<tr><td><strong>Grim Industrial</strong></td><td>A dark, smoky, rusty industrial look.</td><td>Optional. Install it from the launcher's Add-ons page, or from the <a href="https://github.com/Zenith-3D-Team/Zenith-Grim-Industrial/releases/latest">Grim Industrial</a> release page on GitHub.</td></tr>
+<tr><td><strong>Tooltips</strong></td><td>More detail when you point at machines, by the cursor and in the side panel. You can switch each part on or off.</td><td>Off</td></tr>
+</table></div>
+<p>Only one look is drawn at a time. Pick it in <strong>Settings &gt; Graphics &gt; Look</strong>.</p>
+<p>The Cinematic look is renamed Zenith. The add-on keeps its name.</p>
+
+<p><strong>If you update from 0.3.3:</strong> the launcher keeps the look you were using. Without the launcher, install that look's add-on yourself, as below. Cozy Look needs version 0.8.0 or newer to bring its models.</p>
+
+<h2>Switching an add-on on or off</h2>
+<ol>
+<li>Choose <strong>Add-ons</strong> in the main menu or the <strong>Esc</strong> menu.</li>
+<li>Pick an add-on in the list. It shows <strong>on</strong> or <strong>off</strong> beside its name.</li>
+<li>Tick or untick <strong>On</strong>.</li>
+<li>With it on, the same page has its settings and keys.</li>
+<li>Switching a look add-on on shows its look. Switching it off gives back the look you had.</li>
+</ol>
+
+<h2>Adding one you downloaded</h2>
+<template data-launcher><p>The easy way is the launcher's <span data-go="addons">Add-ons</span> page:</p>
+<ul>
+<li><strong>Official</strong> has the Zenith team's add-ons. <strong>Community</strong> is for add-ons by other players, and still a work in progress.</li>
+<li>Press <strong>Install</strong> on a card. The add-on stays off until you switch it on, on the same card.</li>
+<li>Click a card to read more about it.</li>
+<li>When there is a newer version, the card says so. Press <strong>Update</strong> to get it.</li>
+<li>If the newer version needs a newer Zenith, the card says which one. Update Zenith first.</li>
+</ul>
+<p>By hand it goes like this:</p></template>
+<ol>
+<li>Put the add-on's <code>.zip</code> or folder in the <code>addons</code> folder of Zenith's user folder. On Windows that is <code>%APPDATA%\Godot\app_userdata\Zenith\addons</code>, on Linux <code>~/.local/share/godot/app_userdata/Zenith/addons</code>. It stays there when you update Zenith.</li>
+<li>Start Zenith again. You don't need to unzip it.</li>
+<li>Open <strong>Add-ons</strong>, pick it, and tick <strong>On</strong>.</li>
+</ol>
+<template data-launcher><p>To remove one, press <strong>Uninstall</strong> beside it in the launcher. It asks first, and the add-on goes to the recycle bin.</p></template>
+<p>To remove it by hand, switch it off and delete the file or folder. There is no order to set: add-ons don't stack like model packs do.</p>
+
+<h2>How it works</h2>
+<ul>
+<li>An add-on asks Zenith for what it needs, such as the camera, the sky or the sounds.</li>
+<li>Switching it off takes its changes away again.</li>
+<li>An add-on that wants to change the game itself needs its own Factorio mod.</li>
+<li>If two copies of one add-on are installed, the newer version is normally used, and the menu names the other.</li>
+</ul>
+
+<h2>Settings you can change</h2>
+<div class="tablewrap"><table>
+<tr><th>Setting</th><th>Where</th><th>What it does</th></tr>
+<tr><td><strong>Look</strong></td><td>Settings &gt; Graphics</td><td>Which look is drawn, Zenith's own Factorio look included.</td></tr>
+<tr><td><strong>Model packs follow look</strong></td><td>Settings &gt; Graphics</td><td>On: a look brings its model pack with it.</td></tr>
+</table></div>
+<p>When an add-on you have is made for a mod in your world, but off, Zenith offers to switch it on. The switch is <strong>Recommend add-ons for a world's mods</strong> in <strong>Settings &gt; Interface</strong>.</p>
+<p>Each add-on's own settings are on its page in <strong>Add-ons</strong>. Those of a look are in <strong>Settings &gt; Graphics</strong> too.<template data-launcher> The launcher's <span data-go="addons">Add-ons</span> page has them too.</template></p>
+
+<h2>If something looks wrong</h2>
+<div class="tablewrap"><table>
+<tr><th>What you see</th><th>Why, and what to do</th></tr>
+<tr><td>"can't load", needs a newer Zenith</td><td>Update Zenith, or use an older version of the add-on.</td></tr>
+<tr><td>"script error" beside its name</td><td>Switch it off. Its page has the error, with a button to copy it for the add-on's author.</td></tr>
+<tr><td>A look is on but nothing changed</td><td>Pick it in <strong>Settings &gt; Graphics &gt; Look</strong>.</td></tr>
+<tr><td>Recording stops giving frames</td><td>Don't minimise Zenith while the Cinematic camera records in the background.</td></tr>
+</table></div>
+
+<details class="tech"><summary>Technical details<span>The add-on API, loading and switches</span></summary>
+<h3>Loading</h3>
+<ul>
+<li>An add-on is a folder or zip with an <code>addon.json</code> and an entry script (GDScript, which can't be sandboxed). <code>addon_host.gd</code> calls <code>addon_start(api)</code>, and <code>addon_stop()</code> when it is switched off.</li>
+<li>An add-on may carry a model pack (<code>"model_pack"</code>), and may hold nothing else.</li>
+<li>Looked for in <code>--addons=</code> folders, <code>user://addons</code>, and <code>addons/</code> beside the program. On a duplicate id a command-line one wins, else the newer version.</li>
+<li>The API is version 1, level 1.98 in 0.3.3 and 1.99 in 0.3.4. An add-on names the level it needs in <code>"api"</code> and is refused if Zenith offers less.</li>
+<li>Areas include <code>api.camera</code>, <code>api.world</code>, <code>api.events</code>, <code>api.ui</code>, <code>api.settings</code>, <code>api.terrain</code>, <code>api.shaders</code>, <code>api.sound</code>, <code>api.weather</code>, <code>api.creatures</code>, <code>api.game</code>, <code>api.jobs</code> and <code>api.native_class</code>. <code>docs/ADDONS.md</code> is the full reference.</li>
+</ul>
+<h3>Shipping</h3>
+<p>Zenith's own add-ons each have a repository in the Zenith-3D-Team organization. <code>tools/release/package.py</code> pins their versions (<code>BUNDLED</code>) and writes <code>addons/bundled.json</code> with each one's first state.</p>
+<h3>Switches worth knowing</h3>
+<div class="tablewrap"><table>
+<tr><th>Switch</th><th>Effect</th></tr>
+<tr><td><code>--addons=&lt;folder&gt;</code></td><td>Load from that folder for this run, always on</td></tr>
+<tr><td><code>--no-addons</code></td><td>Load none</td></tr>
+<tr><td><code>--addons-default=on</code></td><td>New add-ons start on</td></tr>
+<tr><td><code>--addons-dev</code></td><td>A Reload button on each add-on's page</td></tr>
+<tr><td><code>--addon-weather=off</code></td><td>Ignore add-ons' weather changes</td></tr>
+<tr><td><code>--enemies-native=off</code></td><td>Turns off Immersive Enemies' effects that run in the C++ library</td></tr>
+</table></div>
+<p>All switches are in <code>docs/SWITCHES.md</code>.</p>
+</details>
+
+<p class="next"><strong>Read next:</strong> <a href="models.html">Model packs</a> · <a href="lighting.html">Light, sky and weather</a> · <a href="camera.html">Camera and views</a></p>
+</main>
+<script>
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]'),f=a&&a.getAttribute('href');if(!f||parent===window||!/^[a-z0-9-]+\.html$/.test(f))return;e.preventDefault();parent.postMessage({zenithDoc:f},'*')});
+</script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The C++ library</title>
+<meta name="zenith-doc" content="group=For developers; order=603; summary=What runs in native code, how it is switched off and how it is built.">
+<style>
+/* shared by every page: keep the same in all of them */
+:root{--bg:#f1f3f6;--panel:#ffffff;--fg:#161a1f;--muted:#556071;--line:#dfe3e9;--accent:#2160e0;--accent2:#c2410c;--ok:#0b7a4b;--warn:#b45309;--code:#e8ecf2;--tint:#e7eefc;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1014;--panel:#161a20;--fg:#e6e9ed;--muted:#a3acb9;--line:#2a3039;--accent:#7aa5ff;--accent2:#f5a35c;--ok:#4cc38a;--warn:#f5b83d;--code:#232931;--tint:#1b2944;color-scheme:dark}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,"Segoe UI",Roboto,sans-serif}
+main{max-width:900px;margin:0 auto;padding:28px 24px 64px}
+h1{font-size:30px;line-height:1.2;margin:0 0 8px}h2{font-size:21px;line-height:1.3;margin:36px 0 10px}h3{font-size:16.5px;margin:22px 0 6px}
+p,li{max-width:70ch}p{margin:0 0 12px}ul,ol{padding-left:22px;margin:0 0 14px}li{margin:0 0 6px}a{color:var(--accent)}
+.lead{color:var(--muted);font-size:18px;line-height:1.5;margin-bottom:10px}
+.ver{font-size:13.5px;color:var(--muted);margin:0 0 20px}
+.short{background:var(--tint);border-radius:10px;padding:16px 20px;margin:0 0 8px}.short h2{font-size:16px;margin:0 0 8px}.short ul{margin:0}.short li:last-child{margin:0}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font:13.5px ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+kbd{background:var(--code);border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:1px 7px;font:600 13.5px system-ui,"Segoe UI",sans-serif;white-space:nowrap}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{border-bottom:1px solid var(--line);padding:9px 12px 9px 0;text-align:left;vertical-align:top}th{color:var(--muted);font-weight:600;font-size:13.5px}td:first-child{min-width:130px}.tablewrap{overflow-x:auto;margin:0 0 14px}
+.fig{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;margin:14px 0;overflow-x:auto}.fig figcaption{color:var(--muted);font-size:14px;margin-top:8px;max-width:75ch}
+.fig svg,.fig canvas{max-width:100%;height:auto;display:block}.fig svg.wide{min-width:680px;max-width:none;width:100%}.fig svg text{fill:var(--fg);font-size:14px}.fig svg text.mut,.fig svg text.m{fill:var(--muted)}
+.box rect,rect.box{fill:var(--panel);stroke:var(--line);stroke-width:1.5}.ln,path.a{stroke:var(--muted);stroke-width:2;fill:none}
+.controls{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:10px 0}button,select{background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:7px;padding:6px 12px;font:inherit;font-size:15px;min-height:36px;cursor:pointer}button:hover,select:hover{border-color:var(--accent)}:focus-visible{outline:2px solid var(--accent);outline-offset:2px}select,.controls label{max-width:100%}
+.callout{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin:12px 0}
+.tag{display:inline-block;font-size:12.5px;padding:1px 8px;border-radius:10px;border:1px solid var(--line);color:var(--muted)}.soon{display:inline-block;font-size:12.5px;font-weight:600;padding:1px 8px;border-radius:10px;background:var(--tint);color:var(--accent);white-space:nowrap}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:14px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.chip{flex:1 1 120px;min-height:48px;background:var(--panel);color:var(--fg);border:1.5px solid var(--line);border-radius:8px;padding:6px 8px;text-align:center;font:inherit;font-size:14px;cursor:pointer}.chip small{display:block;color:var(--muted);font-size:12.5px}.chip.on{border-color:var(--accent);background:var(--tint)}.chip.done{border-color:var(--ok)}
+details.tech{border:1px solid var(--line);border-radius:10px;background:var(--panel);margin:40px 0 0;padding:0 20px}details.tech>summary{cursor:pointer;font-weight:600;font-size:17px;padding:14px 0}details.tech>summary span{display:block;font-weight:400;font-size:14px;color:var(--muted)}details.tech[open]{padding-bottom:16px}details.tech h3{margin-top:20px}details.tech p,details.tech li,details.tech table{font-size:14.5px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;margin:12px 0 18px;padding:0;list-style:none}.cards li{margin:0;max-width:none}.cards a{display:block;height:100%;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;color:var(--fg);text-decoration:none}.cards a:hover{border-color:var(--accent)}.cards b{display:block}.cards span{color:var(--muted);font-size:14.5px}
+.next{margin-top:28px}
+@media (max-width:640px){main{padding:18px 14px 48px}h1{font-size:25px}.lead{font-size:16.5px}.short{padding:14px 16px}input[type=range]{min-height:30px}input[type=checkbox],input[type=radio]{min-width:22px;min-height:24px}}
+/* this page */
+
+</style>
+</head>
+<body>
+<main>
+<h1>The C++ library</h1>
+<p class="lead">Most of Zenith's 3D program is written in GDScript, Godot's own language. The busiest parts are written in C++, which runs much faster.</p>
+<p class="ver">Describes Zenith 0.3.4.</p>
+
+<div class="short"><h2>In short</h2><ul>
+<li>The library keeps the frame rate up in big factories.</li>
+<li>Release downloads and the source code already include it. You only build it if you change the C++.</li>
+<li>A few parts can still be switched back to GDScript, which helps you find a bug.</li>
+</ul></div>
+
+<h2>What it does</h2>
+<p>A big factory means doing the same small sum many thousands of times each frame: moving belt items, posing inserter arms, building pieces of the world. GDScript is easy to change but slow at this. C++ does the same sums several times faster, and some of them on other processor cores.</p>
+<p>The library is a Godot <strong>GDExtension</strong>: a file, built separately, that adds new building blocks (classes) to Godot.</p>
+
+<h2>How it works</h2>
+<ol>
+<li>When Zenith starts, it looks for the library for your system and loads it if it is there.</li>
+<li>Each part of Zenith checks whether its fast class exists and is switched on.</li>
+<li>If so, C++ does the work. If not, a few parts have an older GDScript version. Most don't.</li>
+<li>The parts have tests. Some run both versions and compare, most check known answers.</li>
+</ol>
+<figure class="fig">
+<svg class="wide" viewBox="0 0 700 180" role="img" aria-label="Zenith uses the C++ version when the library is there and switched on, otherwise an older GDScript version where there is one">
+<g class="box"><rect x="10" y="50" width="160" height="80" rx="8"/><rect x="240" y="50" width="220" height="80" rx="8"/><rect x="520" y="10" width="170" height="60" rx="8"/><rect x="520" y="110" width="170" height="60" rx="8"/></g>
+<text x="90" y="95" text-anchor="middle">Work to do</text>
+<text x="350" y="84" text-anchor="middle">Library loaded and</text><text x="350" y="108" text-anchor="middle">this part switched on?</text>
+<text x="605" y="46" text-anchor="middle">C++ (fast)</text><text x="605" y="146" text-anchor="middle">GDScript, if any</text>
+<path class="ln" d="M170 90H240M460 70L520 45M460 110L520 135"/>
+<text class="m" x="478" y="42">yes</text><text class="m" x="482" y="148">no</text>
+</svg></figure>
+<p>Zenith needs the library to play: both belt engines (<a href="belt-v2.html">Belt v2</a> and the older one) and the reading of the bridge's messages exist only in C++. Every download has it.</p>
+
+<h2>How do I...</h2>
+<p><strong>Build it on Windows?</strong> You need Visual Studio's C++ build tools, Python and Git. From the project folder:</p>
+<p><code>git clone --depth 1 -b 4.5 https://github.com/godotengine/godot-cpp client/native/godot-cpp</code><br>
+<code>python -m pip install scons</code><br>
+<code>client\native\belt_sim\build.bat</code></p>
+<p>Close Zenith first, because a running game locks the file. The first build takes a while.</p>
+<p><strong>Build for Linux or macOS from a Windows PC?</strong> Do the first two steps above and install Zig. Then run <code>python client/native/belt_sim/build_cross.py</code>. It builds Windows on ARM too.</p>
+<p><strong>Turn one part off?</strong> Start the client with its switch after <code>--</code>. For example, <code>godot --path client -- --native-inserter-loop=off</code> works out part of the inserter arms in GDScript.</p>
+<p><strong>Check my change?</strong> Rebuild, then run <code>python tools/check.py</code>. To run one test: <code>python tools/check.py --name rail_height_native_test</code>. Their names end in <code>_native_test</code>.</p>
+
+<h2>Common problems</h2>
+<div class="tablewrap"><table>
+<tr><th>What you see</th><th>What to do</th></tr>
+<tr><td>The log says <code>Native library: none for</code> your system</td><td>There is no built file for it here. Build it: Zenith needs it.</td></tr>
+<tr><td>The build cannot write the file</td><td>Zenith is still running. Close it and build again.</td></tr>
+<tr><td>The build says MSVC was not found</td><td>Install Visual Studio with the C++ build tools.</td></tr>
+<tr><td>It builds on Windows but fails on Linux</td><td>Some code only Microsoft's compiler accepts. Run <code>python tools/native_portability_check.py</code>.</td></tr>
+</table></div>
+
+<details class="tech"><summary>Technical details<span>Classes, switches, build and files</span></summary>
+<h3>The classes</h3>
+<p>Registered in <code>register_types.cpp</code>. Names are shown without the ending <code>Native</code>, except <code>BeltPresentClock</code>. <code>BeltPlaybackLive</code> has no such ending either.</p>
+<div class="tablewrap"><table>
+<tr><th>Area</th><th>Classes</th></tr>
+<tr><td>Belts</td><td>BeltSim, BeltDraw, BeltItems, BeltLines, BeltLaneRouter, BeltLinesDraw, BeltLattice, BeltMv, BeltPresentClock. BeltAsks, BeltPlaybackLive</td></tr>
+<tr><td>Network and world data</td><td>UdpSocket, WireDecode, BridgeQueue, WorldBridgeHot, WorldStore, GameClock, DiskCache</td></tr>
+<tr><td>Movers and inserters</td><td>Movers, RobotSweep, InserterArms, InserterSwing, InserterPose, InserterIngest, CollectorArms, CollectorParts, Overboard</td></tr>
+<tr><td>World drawing</td><td>ChunkBuild, ChunkWalk, Decor, GroundBlocks, TerrainField, TerrainMesher, TerrainTexGen, TextureCompress, CliffWall, Wires, Environment, Weather, Pollution, LightCull, ContactShade. ScriptDraw, BuildingJoins</td></tr>
+<tr><td>Distance</td><td>DistantHorizon, FarBake, FarGather, LodMesher</td></tr>
+<tr><td>Models and effects</td><td>ModelAssets, ModelLod, Anim, CreatureMeshSlice, CharacterRig, BiterAnim, BiterGore, BiterRagdoll, AcidGoo, SpriteFx, PlumeSort, WeaponFx, Sfx. TreeSmoke, StandingFx</td></tr>
+<tr><td>Interface, player and menu</td><td>AltIcons, BlueprintPreview, Highlight, RailPlanner, PlayerTools, MapLayers, UiCore, FactorioUi, MenuCore, WorldAssets, CinematicCamera, ModFiles. Programs (Windows only)</td></tr>
+<tr><td>Threads and probes</td><td>JobPool, FrameBudget, MainCores, DebugProbes</td></tr>
+</table></div>
+<h3>Switches worth knowing</h3>
+<p><code>--belt-draw-native=off</code> (the older belt engine only), <code>--native-inserter-loop=off</code>, <code>--udp-socket=godot</code>. All switches are in <code>docs/SWITCHES.md</code>.</p>
+<h3>Build</h3>
+<ul>
+<li><code>build.bat</code> finds Visual Studio and calls SCons. It also takes <code>godot_cpp=</code> to reuse a godot-cpp built elsewhere (about 6.5 GB built).</li>
+<li><code>SConstruct</code> compiles every <code>src/*.cpp</code> into <code>client/native/bin/</code>. It removes local folder paths from the output.</li>
+<li>Non-Microsoft compilers get <code>-ffp-contract=off</code>, so decimal results match GDScript.</li>
+<li>Targets: Windows, Linux (x86_64 and ARM64) and macOS (universal), listed in <code>client/native/belt_sim.gdextension</code>.</li>
+<li>Loading is done by <code>client/scripts/native_library.gd</code>, so a system without the file prints no errors.</li>
+<li>Upscaling support is a separate library, <code>client/native/upscalers</code>.</li>
+</ul>
+<h3>Rules for new code</h3>
+<p>New hot code goes into the library. A straight port replaces the GDScript; a port that changes behaviour keeps the old behaviour behind a switch.</p>
+</details>
+
+<p class="next"><strong>Read next:</strong> <a href="testing.html">Testing</a> · <a href="rendering.html">Frame rate and smoothness</a> · <a href="belt-v2.html">Belts</a></p>
+</main>
+<script>
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]'),f=a&&a.getAttribute('href');if(!f||parent===window||!/^[a-z0-9-]+\.html$/.test(f))return;e.preventDefault();parent.postMessage({zenithDoc:f},'*')});
+</script>
+</body>
+</html>

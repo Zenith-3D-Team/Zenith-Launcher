@@ -1,0 +1,28 @@
+{
+  "id": "terrain-elevation",
+  "kind": "addon",
+  "name": "Terrain Elevation",
+  "author": "UnjustOdin",
+  "team": true,
+  "summary": "Hills under the factory, and cliffs as real steps.",
+  "description": "Draws gentle rises and valleys under Factorio's flat world, the ground sloping down to lakes and the sea, and Factorio's cliffs as real steps.\n\nEverything Zenith draws is lifted by the height under it: buildings, belts and their items, wires and effects. The mouse and the camera follow the hills.\n\nDrawn only: Factorio's world stays flat, and other players see nothing of it.",
+  "licence": "GPL-3.0",
+  "homepage": "https://github.com/Zenith-3D-Team/Terrain-Elevation",
+  "source": "https://github.com/Zenith-3D-Team/Terrain-Elevation",
+  "tags": [
+    "terrain"
+  ],
+  "pictures": [],
+  "versions": [
+    {
+      "version": "0.1.14",
+      "url": "https://github.com/Zenith-3D-Team/Terrain-Elevation/releases/download/v0.1.14/terrain-elevation_0.1.14.zip",
+      "sha256": "ad301084bcf4f578d10095cedfa993f4830d228e81d8fee4ac937cfe1781e81d",
+      "size": 53845,
+      "released": "2026-12-19",
+      "zenith_min": "0.3.3",
+      "api": 1.98,
+      "changes": "The height field now runs in Zenith's C++ library. Needs Zenith 0.3.3 or newer."
+    }
+  ]
+}

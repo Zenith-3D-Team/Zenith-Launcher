@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fluids and power</title>
+<meta name="zenith-doc" content="group=The factory; order=408; summary=Pipes, fluid windows, power poles, wires and brownouts.">
+<style>
+/* shared by every page: keep the same in all of them */
+:root{--bg:#f1f3f6;--panel:#ffffff;--fg:#161a1f;--muted:#556071;--line:#dfe3e9;--accent:#2160e0;--accent2:#c2410c;--ok:#0b7a4b;--warn:#b45309;--code:#e8ecf2;--tint:#e7eefc;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1014;--panel:#161a20;--fg:#e6e9ed;--muted:#a3acb9;--line:#2a3039;--accent:#7aa5ff;--accent2:#f5a35c;--ok:#4cc38a;--warn:#f5b83d;--code:#232931;--tint:#1b2944;color-scheme:dark}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,"Segoe UI",Roboto,sans-serif}
+main{max-width:900px;margin:0 auto;padding:28px 24px 64px}
+h1{font-size:30px;line-height:1.2;margin:0 0 8px}h2{font-size:21px;line-height:1.3;margin:36px 0 10px}h3{font-size:16.5px;margin:22px 0 6px}
+p,li{max-width:70ch}p{margin:0 0 12px}ul,ol{padding-left:22px;margin:0 0 14px}li{margin:0 0 6px}a{color:var(--accent)}
+.lead{color:var(--muted);font-size:18px;line-height:1.5;margin-bottom:10px}
+.ver{font-size:13.5px;color:var(--muted);margin:0 0 20px}
+.short{background:var(--tint);border-radius:10px;padding:16px 20px;margin:0 0 8px}.short h2{font-size:16px;margin:0 0 8px}.short ul{margin:0}.short li:last-child{margin:0}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font:13.5px ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+kbd{background:var(--code);border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:1px 7px;font:600 13.5px system-ui,"Segoe UI",sans-serif;white-space:nowrap}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{border-bottom:1px solid var(--line);padding:9px 12px 9px 0;text-align:left;vertical-align:top}th{color:var(--muted);font-weight:600;font-size:13.5px}td:first-child{min-width:130px}.tablewrap{overflow-x:auto;margin:0 0 14px}
+.fig{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;margin:14px 0;overflow-x:auto}.fig figcaption{color:var(--muted);font-size:14px;margin-top:8px;max-width:75ch}
+.fig svg,.fig canvas{max-width:100%;height:auto;display:block}.fig svg.wide{min-width:680px;max-width:none;width:100%}.fig svg text{fill:var(--fg);font-size:14px}.fig svg text.mut,.fig svg text.m{fill:var(--muted)}
+.box rect,rect.box{fill:var(--panel);stroke:var(--line);stroke-width:1.5}.ln,path.a{stroke:var(--muted);stroke-width:2;fill:none}
+.controls{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:10px 0}button,select{background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:7px;padding:6px 12px;font:inherit;font-size:15px;min-height:36px;cursor:pointer}button:hover,select:hover{border-color:var(--accent)}:focus-visible{outline:2px solid var(--accent);outline-offset:2px}select,.controls label{max-width:100%}
+.callout{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin:12px 0}
+.tag{display:inline-block;font-size:12.5px;padding:1px 8px;border-radius:10px;border:1px solid var(--line);color:var(--muted)}.soon{display:inline-block;font-size:12.5px;font-weight:600;padding:1px 8px;border-radius:10px;background:var(--tint);color:var(--accent);white-space:nowrap}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:14px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.chip{flex:1 1 120px;min-height:48px;background:var(--panel);color:var(--fg);border:1.5px solid var(--line);border-radius:8px;padding:6px 8px;text-align:center;font:inherit;font-size:14px;cursor:pointer}.chip small{display:block;color:var(--muted);font-size:12.5px}.chip.on{border-color:var(--accent);background:var(--tint)}.chip.done{border-color:var(--ok)}
+details.tech{border:1px solid var(--line);border-radius:10px;background:var(--panel);margin:40px 0 0;padding:0 20px}details.tech>summary{cursor:pointer;font-weight:600;font-size:17px;padding:14px 0}details.tech>summary span{display:block;font-weight:400;font-size:14px;color:var(--muted)}details.tech[open]{padding-bottom:16px}details.tech h3{margin-top:20px}details.tech p,details.tech li,details.tech table{font-size:14.5px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;margin:12px 0 18px;padding:0;list-style:none}.cards li{margin:0;max-width:none}.cards a{display:block;height:100%;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;color:var(--fg);text-decoration:none}.cards a:hover{border-color:var(--accent)}.cards b{display:block}.cards span{color:var(--muted);font-size:14.5px}
+.next{margin-top:28px}
+@media (max-width:640px){main{padding:18px 14px 48px}h1{font-size:25px}.lead{font-size:16.5px}.short{padding:14px 16px}input[type=range]{min-height:30px}input[type=checkbox],input[type=radio]{min-width:22px;min-height:24px}}
+/* this page */
+
+</style>
+</head>
+<body>
+<main>
+<h1>Fluids and power</h1>
+<p class="lead">Pipes, power poles and wires work as in Factorio, and you can see what is in them and where power is short.</p>
+<p class="ver">Describes Zenith 0.3.4.</p>
+
+<div class="short"><h2>In short</h2><ul>
+<li>Factorio moves the fluid and the electricity. Zenith shows the result.</li>
+<li>Hover a pipe or tank to see its fluid, and click a tank to see the whole network's contents.</li>
+<li>Hold a power pole to see the supplied area in blue.</li>
+<li>Low power has no icon over the machine, as in Factorio. No power does.</li>
+</ul></div>
+
+<h2>Pipes and fluids</h2>
+<ul>
+<li><strong>Joints:</strong> pipes join up to match their real connections. Model packs that have them also cap a machine's unused fluid openings.</li>
+<li><strong>Windows in pipes:</strong> straight pipes with a window show the fluid inside.</li>
+<li><strong>Hovering</strong> a pipe or tank shows the fluid's icon, its name and how much there is.</li>
+<li><strong>Pumpjacks:</strong> the rate shown counts modules, beacons and mining productivity.</li>
+<li><strong>The tank or pipe window</strong> shows what this pipe or tank holds, and what the whole pipeline holds. A red button beside each flushes it.</li>
+<li><strong>Visualize pipeline:</strong> tick this box in the tank or pipe window to mark the pipeline in the world.</li>
+<li><strong>Mixed fluids:</strong> Zenith refuses a piece that would join two fluids, and says why. An alert shows where fluids are mixed.</li>
+<li><strong>Temperature:</strong> heat pipes, reactors and heat exchangers glow from 350 °C, brighter the hotter they are. They are brightest at 1000 °C. The heating tower starts to glow at 50 °C. Hot machines such as boilers show their temperature. Pipes and tanks leave it out.</li>
+<li><strong>Alt-mode:</strong> fluid icons and arrows. Holding a pipe in Alt-mode also marks every pipeline in view, red if it is too long.</li>
+<li><strong>Underground pipes</strong> pair as in Factorio. While you hold one you see the connection it would make and how far it can reach. Dragging pipes jumps obstacles with underground pairs.</li>
+</ul>
+
+<h2>Power and wires</h2>
+<ul>
+<li><strong>Supply area:</strong> hover a pole to see its area, or hold one to see the areas of the poles around you. Better quality means a bigger area.</li>
+<li><strong>Dragging poles:</strong> each next pole is placed at the furthest spot the wire still reaches.</li>
+<li><strong>Wires:</strong> copper, red and green wires hang between poles. Take a wire with <kbd>Alt</kbd>+<kbd>R</kbd> (red), <kbd>Alt</kbd>+<kbd>G</kbd> (green) or <kbd>Alt</kbd>+<kbd>C</kbd> (copper): a ring shows how far it reaches. Right click lets go.</li>
+<li><strong>Click a pole</strong> for the electric network's satisfaction and production.</li>
+</ul>
+
+<h3>What a power shortage looks like</h3>
+<figure class="fig" data-web>
+<div class="controls"><label>The machine has <select id="st"><option value="ok">enough power</option><option value="low">low power</option><option value="none">no power</option><option value="un">no pole in reach</option></select></label></div>
+<div class="tablewrap"><table id="tbl"></table></div>
+</figure>
+<template data-launcher id="power"><div class="tablewrap"><table>
+<tr><th>The machine has</th><th>Icon over the machine</th><th>The machine in Factorio</th><th>A lamp</th><th>The animation in Zenith</th></tr>
+<tr><td>Enough power</td><td>None</td><td>Normal</td><td>Lit as usual</td><td>Runs while it has work</td></tr>
+<tr><td>Low power</td><td>None. Its info says "Low power"</td><td>Factorio slows it</td><td>Stays lit, but dimmer</td><td><span>Assemblers, furnaces and drills turn slower, as in Factorio</span></td></tr>
+<tr><td>No power</td><td>Blinking red lightning</td><td>Stopped</td><td>Dark</td><td>Stops</td></tr>
+<tr><td>No pole in reach</td><td>Factorio's unplugged icon</td><td>Stopped</td><td>Dark</td><td>Stops</td></tr>
+</table></div></template>
+
+<h2>How it works</h2>
+<ol>
+<li>Zenith's mod inside Factorio reads fluid levels and power shortages about once a second.</li>
+<li>Fluid levels are read near you (24 tiles by default), or as far as moving things are shown when Alt-mode is on.</li>
+<li>Zenith redraws only what changed.</li>
+<li>It does not work out fluid flow itself: what you see is the game's latest reading.</li>
+</ol>
+
+<h2>Settings you can change</h2>
+<div class="tablewrap"><table>
+<tr><th>Setting</th><th>Where</th><th>What it does</th></tr>
+<tr><td><strong>Show fluid pipeline visualization</strong></td><td>Settings &gt; Interface</td><td>In Alt-mode, marks every pipeline in view while you hold a fluid building.</td></tr>
+<tr><td><strong>Show fluid pipeline visualization when selected</strong></td><td>Settings &gt; Interface</td><td>Marks the pipelines of the entity you hover.</td></tr>
+<tr><td><strong>Show pump arrows in "Alt-mode"</strong></td><td>Settings &gt; Interface</td><td>Which way each pump moves its fluid.</td></tr>
+<tr><td><strong>Show machine arrows in "Alt-mode"</strong></td><td>Settings &gt; Interface</td><td>Where machines take fluid in and put it out.</td></tr>
+<tr><td><strong>Detail radius (belt items, hands)</strong></td><td>Settings &gt; Mod settings</td><td>Also sets how far fluid levels are read: 24 tiles by default.</td></tr>
+</table></div>
+
+<h2>If something looks wrong</h2>
+<div class="tablewrap"><table>
+<tr><th>What you see</th><th>Why, and what to do</th></tr>
+<tr><td>Fluid levels change about once a second, not continuously</td><td>Normal. That is how often the game is read.</td></tr>
+<tr><td>A pipe window further away is empty</td><td>Fluids are read up to 24 tiles away. Turn on Alt-mode or walk closer.</td></tr>
+<tr><td>Storage tanks have no level window in the world</td><td>It is off. The tank's window and hovering show the level.</td></tr>
+</table></div>
+
+<details class="tech"><summary>Technical details<span>Messages, classes, switches and files, for people working on Zenith</span></summary>
+<h3>Data</h3>
+<ul>
+<li><code>fluids_power.lua</code> sends <code>fl</code> (fluid boxes), <code>pw</code> (power state: 0 none, 1 low, 2 not connected) and <code>ht</code> (heat: pipes, reactors, heat exchangers) every 60 ticks, in slices, up to 200 boxes a message. The client changes its list only when the last part arrives; if a part got lost, it changes only what came. A temperature is known near the character only (<code>f3d-detail-radius</code>). <span>Further away a glow keeps the last temperature heard.</span></li>
+<li><code>fl</code> and <code>ht</code> reach the detail radius (<code>fl</code> the focus radius in Alt-mode); <code>pw</code> reaches the focus radius.</li>
+<li>A pipe's entity record carries <code>pc</code>, a bitmask of connected sides. Wires are unit numbers in <code>extra.w</code>, <code>r</code> and <code>g</code>, possibly listed by one end only.</li>
+<li>Prototype data (<code>eprops</code>) gives underground reach, wire reach, supply area and fluid connections.</li>
+<li>The machine state <code>st</code> counts low power as working, so a short brownout does not stop animations, lamps and sounds. <code>/f3d-perf st_low_power off</code> turns that off.</li>
+<li>The mod's <code>mst</code> message carries each machine's speed, including the slowdown on low power. <code>--machine-state=old</code> turns every machine at one speed.</li>
+<li>Fluid windows are redrawn only when the first box of a unit with a window changes.</li>
+</ul>
+<h3>Switches worth knowing</h3>
+<div class="tablewrap"><table>
+<tr><th>Switch</th><th>Effect</th></tr>
+<tr><td><code>--tank-window=on</code></td><td>Level window on storage tanks (off by default)</td></tr>
+<tr><td><code>--pipe-windows=off</code></td><td>No pipe windows or fluid columns</td></tr>
+<tr><td><code>--pipe-fluid-temp=on</code></td><td>Temperatures on pipe and tank hover and windows</td></tr>
+<tr><td><code>--pipe-covers=off</code></td><td>No caps on unused openings (<code>own</code>: from the entity's own pack)</td></tr>
+<tr><td><code>--fluid-windows-index=off</code></td><td>Redraw windows on every reading</td></tr>
+<tr><td><code>--heat-glow=onoff</code></td><td>Heat pipes glow whole from 350 °C, heat exchangers while they work, reactors not, as before</td></tr>
+<tr><td><code>--heat-glow=always</code></td><td>Heat pipes glow all the time</td></tr>
+<tr><td><code>--glow-layers=old</code></td><td>None of Factorio's glow pictures on machines and uranium ore</td></tr>
+<tr><td><code>--pipe-drag=line</code></td><td>Dragged pipes stay on one line</td></tr>
+<tr><td><code>--pole-drag-exact=off</code></td><td>The older pole dragging on the tile grid</td></tr>
+</table></div>
+<p>All switches are in <code>docs/SWITCHES.md</code>.</p>
+<h3>Files</h3>
+<ul>
+<li><code>mod/factorio-3d-bridge/scripts/fluids_power.lua</code>, <code>world_chunk.lua</code></li>
+<li><code>client/scripts/world/fluids_power.gd</code>, <code>pipe_covers.gd</code>, <code>underground_pairs.gd</code>, <code>wires.gd</code></li>
+<li><code>client/scripts/player/pole_coverage.gd</code>, <code>pipeline_marks.gd</code>, <code>wire_tool.gd</code>, <code>drag_build.gd</code></li>
+</ul>
+</details>
+
+<p class="next"><strong>Read next:</strong> <a href="altmode.html">Alt-mode</a> · <a href="building.html">Building and editing</a> · <a href="models.html">Model packs</a></p>
+</main>
+<script>
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]'),f=a&&a.getAttribute('href');if(!f||parent===window||!/^[a-z0-9-]+\.html$/.test(f))return;e.preventDefault();parent.postMessage({zenithDoc:f},'*')});
+</script>
+<script>
+(function(){
+function $(i){return document.getElementById(i)}
+var rows=document.getElementById('power').content.querySelectorAll('tr'),at={ok:1,low:2,none:3,un:4};
+function show(){var r=rows[at[$('st').value]].cells,h=rows[0].cells,s='';for(var i=1;i<h.length;i++)s+='<tr><td>'+h[i].innerHTML+'</td><td>'+r[i].innerHTML+'</td></tr>';$('tbl').innerHTML='<tr><th>What</th><th>What happens</th></tr>'+s}
+$('st').onchange=show;show();
+})();
+</script>
+</body>
+</html>

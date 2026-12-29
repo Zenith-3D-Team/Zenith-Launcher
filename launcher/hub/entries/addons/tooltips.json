@@ -1,0 +1,28 @@
+{
+  "id": "tooltips",
+  "kind": "addon",
+  "name": "Tooltips",
+  "author": "Zenith",
+  "team": true,
+  "summary": "A card by the cursor with what a machine holds, makes and needs.",
+  "description": "Point at a machine and a small card shows what it holds or makes, its ingredients, its speed, how far the craft is and its status. The machine's side panel gains production rates, modules, energy and more.\n\n- Works for every building in Factorio 2.1 and Space Age\n- A compact card for pipes and tanks\n- Every part has its own switch, and the card's size can be changed\n\nIt only changes what Zenith shows, never the game.",
+  "licence": "GPL-3.0",
+  "homepage": "https://github.com/Zenith-3D-Team/Zenith-Tooltips",
+  "source": "https://github.com/Zenith-3D-Team/Zenith-Tooltips",
+  "tags": [
+    "interface"
+  ],
+  "pictures": [],
+  "versions": [
+    {
+      "version": "0.1.0",
+      "url": "https://github.com/Zenith-3D-Team/Zenith-Tooltips/releases/download/v0.1.0/tooltips_0.1.0.zip",
+      "sha256": "160434bf07c09e2dbf3fa71d6737bc5088060019f218e141e213cb178fb0e789",
+      "size": 48195,
+      "released": "2026-12-20",
+      "zenith_min": "0.3.3",
+      "api": 1.98,
+      "changes": "First release in its own repository."
+    }
+  ]
+}

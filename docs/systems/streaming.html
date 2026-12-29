@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Loading the world</title>
+<meta name="zenith-doc" content="group=World and graphics; order=503; summary=How far you can see, and why some areas appear a moment later.">
+<style>
+/* shared by every page: keep the same in all of them */
+:root{--bg:#f1f3f6;--panel:#ffffff;--fg:#161a1f;--muted:#556071;--line:#dfe3e9;--accent:#2160e0;--accent2:#c2410c;--ok:#0b7a4b;--warn:#b45309;--code:#e8ecf2;--tint:#e7eefc;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1014;--panel:#161a20;--fg:#e6e9ed;--muted:#a3acb9;--line:#2a3039;--accent:#7aa5ff;--accent2:#f5a35c;--ok:#4cc38a;--warn:#f5b83d;--code:#232931;--tint:#1b2944;color-scheme:dark}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,"Segoe UI",Roboto,sans-serif}
+main{max-width:900px;margin:0 auto;padding:28px 24px 64px}
+h1{font-size:30px;line-height:1.2;margin:0 0 8px}h2{font-size:21px;line-height:1.3;margin:36px 0 10px}h3{font-size:16.5px;margin:22px 0 6px}
+p,li{max-width:70ch}p{margin:0 0 12px}ul,ol{padding-left:22px;margin:0 0 14px}li{margin:0 0 6px}a{color:var(--accent)}
+.lead{color:var(--muted);font-size:18px;line-height:1.5;margin-bottom:10px}
+.ver{font-size:13.5px;color:var(--muted);margin:0 0 20px}
+.short{background:var(--tint);border-radius:10px;padding:16px 20px;margin:0 0 8px}.short h2{font-size:16px;margin:0 0 8px}.short ul{margin:0}.short li:last-child{margin:0}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font:13.5px ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+kbd{background:var(--code);border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:1px 7px;font:600 13.5px system-ui,"Segoe UI",sans-serif;white-space:nowrap}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{border-bottom:1px solid var(--line);padding:9px 12px 9px 0;text-align:left;vertical-align:top}th{color:var(--muted);font-weight:600;font-size:13.5px}td:first-child{min-width:130px}.tablewrap{overflow-x:auto;margin:0 0 14px}
+.fig{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;margin:14px 0;overflow-x:auto}.fig figcaption{color:var(--muted);font-size:14px;margin-top:8px;max-width:75ch}
+.fig svg,.fig canvas{max-width:100%;height:auto;display:block}.fig svg.wide{min-width:680px;max-width:none;width:100%}.fig svg text{fill:var(--fg);font-size:14px}.fig svg text.mut,.fig svg text.m{fill:var(--muted)}
+.box rect,rect.box{fill:var(--panel);stroke:var(--line);stroke-width:1.5}.ln,path.a{stroke:var(--muted);stroke-width:2;fill:none}
+.controls{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:10px 0}button,select{background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:7px;padding:6px 12px;font:inherit;font-size:15px;min-height:36px;cursor:pointer}button:hover,select:hover{border-color:var(--accent)}:focus-visible{outline:2px solid var(--accent);outline-offset:2px}select,.controls label{max-width:100%}
+.callout{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin:12px 0}
+.tag{display:inline-block;font-size:12.5px;padding:1px 8px;border-radius:10px;border:1px solid var(--line);color:var(--muted)}.soon{display:inline-block;font-size:12.5px;font-weight:600;padding:1px 8px;border-radius:10px;background:var(--tint);color:var(--accent);white-space:nowrap}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:14px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.chip{flex:1 1 120px;min-height:48px;background:var(--panel);color:var(--fg);border:1.5px solid var(--line);border-radius:8px;padding:6px 8px;text-align:center;font:inherit;font-size:14px;cursor:pointer}.chip small{display:block;color:var(--muted);font-size:12.5px}.chip.on{border-color:var(--accent);background:var(--tint)}.chip.done{border-color:var(--ok)}
+details.tech{border:1px solid var(--line);border-radius:10px;background:var(--panel);margin:40px 0 0;padding:0 20px}details.tech>summary{cursor:pointer;font-weight:600;font-size:17px;padding:14px 0}details.tech>summary span{display:block;font-weight:400;font-size:14px;color:var(--muted)}details.tech[open]{padding-bottom:16px}details.tech h3{margin-top:20px}details.tech p,details.tech li,details.tech table{font-size:14.5px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;margin:12px 0 18px;padding:0;list-style:none}.cards li{margin:0;max-width:none}.cards a{display:block;height:100%;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;color:var(--fg);text-decoration:none}.cards a:hover{border-color:var(--accent)}.cards b{display:block}.cards span{color:var(--muted);font-size:14.5px}
+.next{margin-top:28px}
+@media (max-width:640px){main{padding:18px 14px 48px}h1{font-size:25px}.lead{font-size:16.5px}.short{padding:14px 16px}input[type=range]{min-height:30px}input[type=checkbox],input[type=radio]{min-width:22px;min-height:24px}}
+/* this page */
+canvas{touch-action:none}
+</style>
+</head>
+<body>
+<main>
+<h1>Loading the world</h1>
+<p class="lead">Zenith only loads the part of the map around you. That is why the edge of the world is where it is, and why some places appear a moment after you arrive.</p>
+<p class="ver">Describes Zenith 0.3.4.</p>
+
+<div class="short"><h2>In short</h2><ul>
+<li>Near you the world is loaded in full. Further out, the <strong>Distant horizon</strong> shows a rough picture of it.</li>
+<li>Areas appear nearest first, a little at a time, so the game doesn't freeze.</li>
+<li>Places you have visited come back faster.</li>
+<li>Ground you haven't charted is hidden.</li>
+</ul></div>
+
+<h2>What you see in the game</h2>
+<ul>
+<li><strong>The full world</strong> reaches 4 chunks each way by default. A chunk is a square of 32 by 32 tiles, so that is a block of 9 by 9 chunks, 288 tiles across.</li>
+<li><strong>Distant horizon</strong> carries on past it, by default out to 96 chunks: ground, water, trees and the outlines of your factory.</li>
+<li><strong>Moving things</strong> such as machines working, vehicles and creatures are shown within their own, shorter distance.</li>
+<li><strong>Exploration mist</strong> covers ground you haven't charted and clears as you explore.</li>
+</ul>
+
+<h2>How it works</h2>
+<ol>
+<li>Zenith asks Factorio, through its mod, for the chunks around your camera. The whole map is never sent.</li>
+<li>The nearest ones come first. Zenith builds each into 3D, a little at a time so the game stays smooth.</li>
+<li>After that only changes are sent: something built, removed or changed.</li>
+<li>Zenith keeps a copy of visited chunks on your PC. When you return, the copy is drawn and then checked against the game.</li>
+<li>Chunks you leave far behind are removed to save memory.</li>
+</ol>
+
+<h3 data-web>Try it: walk around</h3>
+<figure class="fig" data-web>
+<div class="controls">
+<button id="l" aria-label="Walk left">&#9664;</button><button id="u" aria-label="Walk up">&#9650;</button><button id="d" aria-label="Walk down">&#9660;</button><button id="r" aria-label="Walk right">&#9654;</button>
+<label>View distance <input id="rad" type="range" min="2" max="7" value="4"></label><span id="radv"></span>
+</div>
+<canvas id="map" width="420" height="420" role="img" aria-label="Chunks around you loading nearest first"></canvas>
+<p id="info" aria-live="polite" style="margin:8px 0 0;font-size:15px"></p>
+<figcaption>Each square is a chunk. Blue: loaded. Empty outline: on its way. Pale blue: left behind, with a copy kept. The orange dot is you. The speed here is made up.</figcaption>
+</figure>
+<template data-launcher>
+<h3>While you walk</h3>
+<figure class="fig">
+<svg class="wide" viewBox="0 0 700 252" role="img" aria-label="A grid of chunks: those around you are loaded, some at the right edge are on their way, and those left behind are kept as a copy">
+<path d="M0.9 0.9H11.1V11.1H0.9ZM12.9 0.9H23.1V11.1H12.9ZM24.9 0.9H35.1V11.1H24.9ZM36.9 0.9H47.1V11.1H36.9ZM48.9 0.9H59.1V11.1H48.9ZM60.9 0.9H71.1V11.1H60.9ZM72.9 0.9H83.1V11.1H72.9ZM84.9 0.9H95.1V11.1H84.9ZM96.9 0.9H107.1V11.1H96.9ZM108.9 0.9H119.1V11.1H108.9ZM120.9 0.9H131.1V11.1H120.9ZM132.9 0.9H143.1V11.1H132.9ZM144.9 0.9H155.1V11.1H144.9ZM156.9 0.9H167.1V11.1H156.9ZM168.9 0.9H179.1V11.1H168.9ZM180.9 0.9H191.1V11.1H180.9ZM192.9 0.9H203.1V11.1H192.9ZM204.9 0.9H215.1V11.1H204.9ZM216.9 0.9H227.1V11.1H216.9ZM228.9 0.9H239.1V11.1H228.9ZM240.9 0.9H251.1V11.1H240.9ZM0.9 12.9H11.1V23.1H0.9ZM12.9 12.9H23.1V23.1H12.9ZM24.9 12.9H35.1V23.1H24.9ZM36.9 12.9H47.1V23.1H36.9ZM48.9 12.9H59.1V23.1H48.9ZM60.9 12.9H71.1V23.1H60.9ZM72.9 12.9H83.1V23.1H72.9ZM84.9 12.9H95.1V23.1H84.9ZM96.9 12.9H107.1V23.1H96.9ZM108.9 12.9H119.1V23.1H108.9ZM120.9 12.9H131.1V23.1H120.9ZM132.9 12.9H143.1V23.1H132.9ZM144.9 12.9H155.1V23.1H144.9ZM156.9 12.9H167.1V23.1H156.9ZM168.9 12.9H179.1V23.1H168.9ZM180.9 12.9H191.1V23.1H180.9ZM192.9 12.9H203.1V23.1H192.9ZM204.9 12.9H215.1V23.1H204.9ZM216.9 12.9H227.1V23.1H216.9ZM228.9 12.9H239.1V23.1H228.9ZM240.9 12.9H251.1V23.1H240.9ZM0.9 24.9H11.1V35.1H0.9ZM12.9 24.9H23.1V35.1H12.9ZM24.9 24.9H35.1V35.1H24.9ZM36.9 24.9H47.1V35.1H36.9ZM48.9 24.9H59.1V35.1H48.9ZM60.9 24.9H71.1V35.1H60.9ZM72.9 24.9H83.1V35.1H72.9ZM84.9 24.9H95.1V35.1H84.9ZM96.9 24.9H107.1V35.1H96.9ZM108.9 24.9H119.1V35.1H108.9ZM120.9 24.9H131.1V35.1H120.9ZM132.9 24.9H143.1V35.1H132.9ZM144.9 24.9H155.1V35.1H144.9ZM156.9 24.9H167.1V35.1H156.9ZM168.9 24.9H179.1V35.1H168.9ZM180.9 24.9H191.1V35.1H180.9ZM192.9 24.9H203.1V35.1H192.9ZM204.9 24.9H215.1V35.1H204.9ZM216.9 24.9H227.1V35.1H216.9ZM228.9 24.9H239.1V35.1H228.9ZM240.9 24.9H251.1V35.1H240.9ZM0.9 36.9H11.1V47.1H0.9ZM12.9 36.9H23.1V47.1H12.9ZM24.9 36.9H35.1V47.1H24.9ZM36.9 36.9H47.1V47.1H36.9ZM48.9 36.9H59.1V47.1H48.9ZM60.9 36.9H71.1V47.1H60.9ZM72.9 36.9H83.1V47.1H72.9ZM84.9 36.9H95.1V47.1H84.9ZM96.9 36.9H107.1V47.1H96.9ZM108.9 36.9H119.1V47.1H108.9ZM120.9 36.9H131.1V47.1H120.9ZM132.9 36.9H143.1V47.1H132.9ZM144.9 36.9H155.1V47.1H144.9ZM156.9 36.9H167.1V47.1H156.9ZM168.9 36.9H179.1V47.1H168.9ZM180.9 36.9H191.1V47.1H180.9ZM192.9 36.9H203.1V47.1H192.9ZM204.9 36.9H215.1V47.1H204.9ZM216.9 36.9H227.1V47.1H216.9ZM228.9 36.9H239.1V47.1H228.9ZM240.9 36.9H251.1V47.1H240.9ZM0.9 48.9H11.1V59.1H0.9ZM12.9 48.9H23.1V59.1H12.9ZM24.9 48.9H35.1V59.1H24.9ZM36.9 48.9H47.1V59.1H36.9ZM48.9 48.9H59.1V59.1H48.9ZM60.9 48.9H71.1V59.1H60.9ZM72.9 48.9H83.1V59.1H72.9ZM84.9 48.9H95.1V59.1H84.9ZM96.9 48.9H107.1V59.1H96.9ZM108.9 48.9H119.1V59.1H108.9ZM120.9 48.9H131.1V59.1H120.9ZM132.9 48.9H143.1V59.1H132.9ZM144.9 48.9H155.1V59.1H144.9ZM156.9 48.9H167.1V59.1H156.9ZM168.9 48.9H179.1V59.1H168.9ZM180.9 48.9H191.1V59.1H180.9ZM192.9 48.9H203.1V59.1H192.9ZM204.9 48.9H215.1V59.1H204.9ZM216.9 48.9H227.1V59.1H216.9ZM228.9 48.9H239.1V59.1H228.9ZM240.9 48.9H251.1V59.1H240.9ZM0.9 60.9H11.1V71.1H0.9ZM12.9 60.9H23.1V71.1H12.9ZM24.9 60.9H35.1V71.1H24.9ZM36.9 60.9H47.1V71.1H36.9ZM48.9 60.9H59.1V71.1H48.9ZM60.9 60.9H71.1V71.1H60.9ZM72.9 60.9H83.1V71.1H72.9ZM84.9 60.9H95.1V71.1H84.9ZM96.9 60.9H107.1V71.1H96.9ZM108.9 60.9H119.1V71.1H108.9ZM120.9 60.9H131.1V71.1H120.9ZM132.9 60.9H143.1V71.1H132.9ZM144.9 60.9H155.1V71.1H144.9ZM156.9 60.9H167.1V71.1H156.9ZM168.9 60.9H179.1V71.1H168.9ZM180.9 60.9H191.1V71.1H180.9ZM192.9 60.9H203.1V71.1H192.9ZM204.9 60.9H215.1V71.1H204.9ZM216.9 60.9H227.1V71.1H216.9ZM228.9 60.9H239.1V71.1H228.9ZM240.9 60.9H251.1V71.1H240.9ZM0.9 72.9H11.1V83.1H0.9ZM12.9 72.9H23.1V83.1H12.9ZM24.9 72.9H35.1V83.1H24.9ZM36.9 72.9H47.1V83.1H36.9ZM48.9 72.9H59.1V83.1H48.9ZM60.9 72.9H71.1V83.1H60.9ZM216.9 72.9H227.1V83.1H216.9ZM228.9 72.9H239.1V83.1H228.9ZM240.9 72.9H251.1V83.1H240.9ZM0.9 84.9H11.1V95.1H0.9ZM12.9 84.9H23.1V95.1H12.9ZM24.9 84.9H35.1V95.1H24.9ZM36.9 84.9H47.1V95.1H36.9ZM48.9 84.9H59.1V95.1H48.9ZM60.9 84.9H71.1V95.1H60.9ZM216.9 84.9H227.1V95.1H216.9ZM228.9 84.9H239.1V95.1H228.9ZM240.9 84.9H251.1V95.1H240.9ZM0.9 96.9H11.1V107.1H0.9ZM12.9 96.9H23.1V107.1H12.9ZM24.9 96.9H35.1V107.1H24.9ZM36.9 96.9H47.1V107.1H36.9ZM48.9 96.9H59.1V107.1H48.9ZM60.9 96.9H71.1V107.1H60.9ZM216.9 96.9H227.1V107.1H216.9ZM228.9 96.9H239.1V107.1H228.9ZM240.9 96.9H251.1V107.1H240.9ZM0.9 108.9H11.1V119.1H0.9ZM12.9 108.9H23.1V119.1H12.9ZM24.9 108.9H35.1V119.1H24.9ZM36.9 108.9H47.1V119.1H36.9ZM48.9 108.9H59.1V119.1H48.9ZM60.9 108.9H71.1V119.1H60.9ZM216.9 108.9H227.1V119.1H216.9ZM228.9 108.9H239.1V119.1H228.9ZM240.9 108.9H251.1V119.1H240.9ZM0.9 120.9H11.1V131.1H0.9ZM12.9 120.9H23.1V131.1H12.9ZM24.9 120.9H35.1V131.1H24.9ZM36.9 120.9H47.1V131.1H36.9ZM48.9 120.9H59.1V131.1H48.9ZM60.9 120.9H71.1V131.1H60.9ZM216.9 120.9H227.1V131.1H216.9ZM228.9 120.9H239.1V131.1H228.9ZM240.9 120.9H251.1V131.1H240.9ZM0.9 132.9H11.1V143.1H0.9ZM12.9 132.9H23.1V143.1H12.9ZM24.9 132.9H35.1V143.1H24.9ZM36.9 132.9H47.1V143.1H36.9ZM48.9 132.9H59.1V143.1H48.9ZM60.9 132.9H71.1V143.1H60.9ZM216.9 132.9H227.1V143.1H216.9ZM228.9 132.9H239.1V143.1H228.9ZM240.9 132.9H251.1V143.1H240.9ZM0.9 144.9H11.1V155.1H0.9ZM12.9 144.9H23.1V155.1H12.9ZM24.9 144.9H35.1V155.1H24.9ZM36.9 144.9H47.1V155.1H36.9ZM48.9 144.9H59.1V155.1H48.9ZM60.9 144.9H71.1V155.1H60.9ZM216.9 144.9H227.1V155.1H216.9ZM228.9 144.9H239.1V155.1H228.9ZM240.9 144.9H251.1V155.1H240.9ZM0.9 156.9H11.1V167.1H0.9ZM12.9 156.9H23.1V167.1H12.9ZM24.9 156.9H35.1V167.1H24.9ZM36.9 156.9H47.1V167.1H36.9ZM48.9 156.9H59.1V167.1H48.9ZM60.9 156.9H71.1V167.1H60.9ZM216.9 156.9H227.1V167.1H216.9ZM228.9 156.9H239.1V167.1H228.9ZM240.9 156.9H251.1V167.1H240.9ZM0.9 168.9H11.1V179.1H0.9ZM12.9 168.9H23.1V179.1H12.9ZM24.9 168.9H35.1V179.1H24.9ZM36.9 168.9H47.1V179.1H36.9ZM48.9 168.9H59.1V179.1H48.9ZM60.9 168.9H71.1V179.1H60.9ZM216.9 168.9H227.1V179.1H216.9ZM228.9 168.9H239.1V179.1H228.9ZM240.9 168.9H251.1V179.1H240.9ZM0.9 180.9H11.1V191.1H0.9ZM12.9 180.9H23.1V191.1H12.9ZM24.9 180.9H35.1V191.1H24.9ZM36.9 180.9H47.1V191.1H36.9ZM48.9 180.9H59.1V191.1H48.9ZM60.9 180.9H71.1V191.1H60.9ZM72.9 180.9H83.1V191.1H72.9ZM84.9 180.9H95.1V191.1H84.9ZM96.9 180.9H107.1V191.1H96.9ZM108.9 180.9H119.1V191.1H108.9ZM120.9 180.9H131.1V191.1H120.9ZM132.9 180.9H143.1V191.1H132.9ZM144.9 180.9H155.1V191.1H144.9ZM156.9 180.9H167.1V191.1H156.9ZM168.9 180.9H179.1V191.1H168.9ZM180.9 180.9H191.1V191.1H180.9ZM192.9 180.9H203.1V191.1H192.9ZM204.9 180.9H215.1V191.1H204.9ZM216.9 180.9H227.1V191.1H216.9ZM228.9 180.9H239.1V191.1H228.9ZM240.9 180.9H251.1V191.1H240.9ZM0.9 192.9H11.1V203.1H0.9ZM12.9 192.9H23.1V203.1H12.9ZM24.9 192.9H35.1V203.1H24.9ZM36.9 192.9H47.1V203.1H36.9ZM48.9 192.9H59.1V203.1H48.9ZM60.9 192.9H71.1V203.1H60.9ZM72.9 192.9H83.1V203.1H72.9ZM84.9 192.9H95.1V203.1H84.9ZM96.9 192.9H107.1V203.1H96.9ZM108.9 192.9H119.1V203.1H108.9ZM120.9 192.9H131.1V203.1H120.9ZM132.9 192.9H143.1V203.1H132.9ZM144.9 192.9H155.1V203.1H144.9ZM156.9 192.9H167.1V203.1H156.9ZM168.9 192.9H179.1V203.1H168.9ZM180.9 192.9H191.1V203.1H180.9ZM192.9 192.9H203.1V203.1H192.9ZM204.9 192.9H215.1V203.1H204.9ZM216.9 192.9H227.1V203.1H216.9ZM228.9 192.9H239.1V203.1H228.9ZM240.9 192.9H251.1V203.1H240.9ZM0.9 204.9H11.1V215.1H0.9ZM12.9 204.9H23.1V215.1H12.9ZM24.9 204.9H35.1V215.1H24.9ZM36.9 204.9H47.1V215.1H36.9ZM48.9 204.9H59.1V215.1H48.9ZM60.9 204.9H71.1V215.1H60.9ZM72.9 204.9H83.1V215.1H72.9ZM84.9 204.9H95.1V215.1H84.9ZM96.9 204.9H107.1V215.1H96.9ZM108.9 204.9H119.1V215.1H108.9ZM120.9 204.9H131.1V215.1H120.9ZM132.9 204.9H143.1V215.1H132.9ZM144.9 204.9H155.1V215.1H144.9ZM156.9 204.9H167.1V215.1H156.9ZM168.9 204.9H179.1V215.1H168.9ZM180.9 204.9H191.1V215.1H180.9ZM192.9 204.9H203.1V215.1H192.9ZM204.9 204.9H215.1V215.1H204.9ZM216.9 204.9H227.1V215.1H216.9ZM228.9 204.9H239.1V215.1H228.9ZM240.9 204.9H251.1V215.1H240.9ZM0.9 216.9H11.1V227.1H0.9ZM12.9 216.9H23.1V227.1H12.9ZM24.9 216.9H35.1V227.1H24.9ZM36.9 216.9H47.1V227.1H36.9ZM48.9 216.9H59.1V227.1H48.9ZM60.9 216.9H71.1V227.1H60.9ZM72.9 216.9H83.1V227.1H72.9ZM84.9 216.9H95.1V227.1H84.9ZM96.9 216.9H107.1V227.1H96.9ZM108.9 216.9H119.1V227.1H108.9ZM120.9 216.9H131.1V227.1H120.9ZM132.9 216.9H143.1V227.1H132.9ZM144.9 216.9H155.1V227.1H144.9ZM156.9 216.9H167.1V227.1H156.9ZM168.9 216.9H179.1V227.1H168.9ZM180.9 216.9H191.1V227.1H180.9ZM192.9 216.9H203.1V227.1H192.9ZM204.9 216.9H215.1V227.1H204.9ZM216.9 216.9H227.1V227.1H216.9ZM228.9 216.9H239.1V227.1H228.9ZM240.9 216.9H251.1V227.1H240.9ZM0.9 228.9H11.1V239.1H0.9ZM12.9 228.9H23.1V239.1H12.9ZM24.9 228.9H35.1V239.1H24.9ZM36.9 228.9H47.1V239.1H36.9ZM48.9 228.9H59.1V239.1H48.9ZM60.9 228.9H71.1V239.1H60.9ZM72.9 228.9H83.1V239.1H72.9ZM84.9 228.9H95.1V239.1H84.9ZM96.9 228.9H107.1V239.1H96.9ZM108.9 228.9H119.1V239.1H108.9ZM120.9 228.9H131.1V239.1H120.9ZM132.9 228.9H143.1V239.1H132.9ZM144.9 228.9H155.1V239.1H144.9ZM156.9 228.9H167.1V239.1H156.9ZM168.9 228.9H179.1V239.1H168.9ZM180.9 228.9H191.1V239.1H180.9ZM192.9 228.9H203.1V239.1H192.9ZM204.9 228.9H215.1V239.1H204.9ZM216.9 228.9H227.1V239.1H216.9ZM228.9 228.9H239.1V239.1H228.9ZM240.9 228.9H251.1V239.1H240.9ZM0.9 240.9H11.1V251.1H0.9ZM12.9 240.9H23.1V251.1H12.9ZM24.9 240.9H35.1V251.1H24.9ZM36.9 240.9H47.1V251.1H36.9ZM48.9 240.9H59.1V251.1H48.9ZM60.9 240.9H71.1V251.1H60.9ZM72.9 240.9H83.1V251.1H72.9ZM84.9 240.9H95.1V251.1H84.9ZM96.9 240.9H107.1V251.1H96.9ZM108.9 240.9H119.1V251.1H108.9ZM120.9 240.9H131.1V251.1H120.9ZM132.9 240.9H143.1V251.1H132.9ZM144.9 240.9H155.1V251.1H144.9ZM156.9 240.9H167.1V251.1H156.9ZM168.9 240.9H179.1V251.1H168.9ZM180.9 240.9H191.1V251.1H180.9ZM192.9 240.9H203.1V251.1H192.9ZM204.9 240.9H215.1V251.1H204.9ZM216.9 240.9H227.1V251.1H216.9ZM228.9 240.9H239.1V251.1H228.9ZM240.9 240.9H251.1V251.1H240.9Z" fill="none" stroke="var(--line)" stroke-width="0.6"/>
+<path d="M72.6 72.6H83.4V83.4H72.6ZM84.6 72.6H95.4V83.4H84.6ZM96.6 72.6H107.4V83.4H96.6ZM72.6 84.6H83.4V95.4H72.6ZM84.6 84.6H95.4V95.4H84.6ZM96.6 84.6H107.4V95.4H96.6ZM72.6 96.6H83.4V107.4H72.6ZM84.6 96.6H95.4V107.4H84.6ZM96.6 96.6H107.4V107.4H96.6ZM72.6 108.6H83.4V119.4H72.6ZM84.6 108.6H95.4V119.4H84.6ZM96.6 108.6H107.4V119.4H96.6ZM72.6 120.6H83.4V131.4H72.6ZM84.6 120.6H95.4V131.4H84.6ZM96.6 120.6H107.4V131.4H96.6ZM72.6 132.6H83.4V143.4H72.6ZM84.6 132.6H95.4V143.4H84.6ZM96.6 132.6H107.4V143.4H96.6ZM72.6 144.6H83.4V155.4H72.6ZM84.6 144.6H95.4V155.4H84.6ZM96.6 144.6H107.4V155.4H96.6ZM72.6 156.6H83.4V167.4H72.6ZM84.6 156.6H95.4V167.4H84.6ZM96.6 156.6H107.4V167.4H96.6ZM72.6 168.6H83.4V179.4H72.6ZM84.6 168.6H95.4V179.4H84.6ZM96.6 168.6H107.4V179.4H96.6Z" fill="var(--accent)" opacity="0.25"/>
+<path d="M108.6 72.6H119.4V83.4H108.6ZM120.6 72.6H131.4V83.4H120.6ZM132.6 72.6H143.4V83.4H132.6ZM144.6 72.6H155.4V83.4H144.6ZM156.6 72.6H167.4V83.4H156.6ZM168.6 72.6H179.4V83.4H168.6ZM180.6 72.6H191.4V83.4H180.6ZM192.6 72.6H203.4V83.4H192.6ZM108.6 84.6H119.4V95.4H108.6ZM120.6 84.6H131.4V95.4H120.6ZM132.6 84.6H143.4V95.4H132.6ZM144.6 84.6H155.4V95.4H144.6ZM156.6 84.6H167.4V95.4H156.6ZM168.6 84.6H179.4V95.4H168.6ZM180.6 84.6H191.4V95.4H180.6ZM192.6 84.6H203.4V95.4H192.6ZM108.6 96.6H119.4V107.4H108.6ZM120.6 96.6H131.4V107.4H120.6ZM132.6 96.6H143.4V107.4H132.6ZM144.6 96.6H155.4V107.4H144.6ZM156.6 96.6H167.4V107.4H156.6ZM168.6 96.6H179.4V107.4H168.6ZM180.6 96.6H191.4V107.4H180.6ZM192.6 96.6H203.4V107.4H192.6ZM108.6 108.6H119.4V119.4H108.6ZM120.6 108.6H131.4V119.4H120.6ZM132.6 108.6H143.4V119.4H132.6ZM144.6 108.6H155.4V119.4H144.6ZM156.6 108.6H167.4V119.4H156.6ZM168.6 108.6H179.4V119.4H168.6ZM180.6 108.6H191.4V119.4H180.6ZM192.6 108.6H203.4V119.4H192.6ZM204.6 108.6H215.4V119.4H204.6ZM108.6 120.6H119.4V131.4H108.6ZM120.6 120.6H131.4V131.4H120.6ZM132.6 120.6H143.4V131.4H132.6ZM144.6 120.6H155.4V131.4H144.6ZM156.6 120.6H167.4V131.4H156.6ZM168.6 120.6H179.4V131.4H168.6ZM180.6 120.6H191.4V131.4H180.6ZM192.6 120.6H203.4V131.4H192.6ZM204.6 120.6H215.4V131.4H204.6ZM108.6 132.6H119.4V143.4H108.6ZM120.6 132.6H131.4V143.4H120.6ZM132.6 132.6H143.4V143.4H132.6ZM144.6 132.6H155.4V143.4H144.6ZM156.6 132.6H167.4V143.4H156.6ZM168.6 132.6H179.4V143.4H168.6ZM180.6 132.6H191.4V143.4H180.6ZM192.6 132.6H203.4V143.4H192.6ZM204.6 132.6H215.4V143.4H204.6ZM108.6 144.6H119.4V155.4H108.6ZM120.6 144.6H131.4V155.4H120.6ZM132.6 144.6H143.4V155.4H132.6ZM144.6 144.6H155.4V155.4H144.6ZM156.6 144.6H167.4V155.4H156.6ZM168.6 144.6H179.4V155.4H168.6ZM180.6 144.6H191.4V155.4H180.6ZM192.6 144.6H203.4V155.4H192.6ZM108.6 156.6H119.4V167.4H108.6ZM120.6 156.6H131.4V167.4H120.6ZM132.6 156.6H143.4V167.4H132.6ZM144.6 156.6H155.4V167.4H144.6ZM156.6 156.6H167.4V167.4H156.6ZM168.6 156.6H179.4V167.4H168.6ZM180.6 156.6H191.4V167.4H180.6ZM192.6 156.6H203.4V167.4H192.6ZM108.6 168.6H119.4V179.4H108.6ZM120.6 168.6H131.4V179.4H120.6ZM132.6 168.6H143.4V179.4H132.6ZM144.6 168.6H155.4V179.4H144.6ZM156.6 168.6H167.4V179.4H156.6ZM168.6 168.6H179.4V179.4H168.6ZM180.6 168.6H191.4V179.4H180.6ZM192.6 168.6H203.4V179.4H192.6Z" fill="var(--accent)" opacity="0.85"/>
+<path d="M204.9 72.9H215.1V83.1H204.9ZM204.9 84.9H215.1V95.1H204.9ZM204.9 96.9H215.1V107.1H204.9ZM204.9 144.9H215.1V155.1H204.9ZM204.9 156.9H215.1V167.1H204.9ZM204.9 168.9H215.1V179.1H204.9Z" fill="none" stroke="var(--muted)" stroke-width="0.6"/>
+<path d="M108 72H216V180H108Z" fill="none" stroke="var(--fg)" stroke-width="1.2"/>
+<circle cx="162" cy="126" r="4.2" fill="var(--accent2)"/>
+<rect x="300" y="48" width="14" height="14" fill="var(--accent)" opacity="0.85"/>
+<text x="326" y="60">Loaded</text>
+<rect x="300" y="80" width="14" height="14" fill="none" stroke="var(--muted)"/>
+<text x="326" y="92">On its way</text>
+<rect x="300" y="112" width="14" height="14" fill="var(--accent)" opacity="0.25"/>
+<text x="326" y="124">Left behind, with a copy kept</text>
+<rect x="300" y="144" width="14" height="14" fill="none" stroke="var(--line)"/>
+<text x="326" y="156">Not needed</text>
+<circle cx="307" cy="183" r="5" fill="var(--accent2)"/>
+<text x="326" y="188">You, walking to the right</text>
+<rect x="300" y="208" width="14" height="14" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<text x="326" y="220">Your View distance</text>
+</svg>
+<figcaption>Each square is a chunk of 32 by 32 tiles. The nearest ones come first.</figcaption></figure>
+</template>
+
+<h2>Settings you can change</h2>
+<div class="tablewrap"><table>
+<tr><th>Setting</th><th>Where</th><th>What it does</th></tr>
+<tr><td><strong>View distance (full)</strong></td><td>Settings &gt; Graphics &gt; World &amp; models</td><td>How far the world is loaded in full, in chunks. Default 4; click the number to type more than the slider offers, up to 50. Higher costs both frame rate and game speed.</td></tr>
+<tr><td><strong>Distant horizon</strong></td><td>Settings &gt; Graphics &gt; World &amp; models</td><td>How far the rough far view reaches. Default 96 chunks, up to 512 typed, or Off.</td></tr>
+<tr><td><strong>Entity distance</strong></td><td>Settings &gt; Graphics &gt; World &amp; models</td><td>How far moving things and machine states are shown. Default 128 tiles, no further than View distance.</td></tr>
+<tr><td><strong>Explored around you</strong></td><td>Settings &gt; Graphics &gt; World &amp; models</td><td>How much of the map you explore as you walk: 5 by 5 chunks, as in Factorio, up to 11 by 11. This one changes your game, not only the picture. With several teams on a server it stays 5 by 5.</td></tr>
+<tr><td><strong>Chunk disk cache</strong></td><td>Settings &gt; Graphics &gt; Performance</td><td>Keeps copies of visited chunks. On by default.</td></tr>
+<tr><td><strong>Max live-update radius</strong></td><td>Settings &gt; Mod settings</td><td>The furthest the Zenith mod sends live updates, whatever <strong>Entity distance</strong> says. Default 192 tiles.</td></tr>
+</table></div>
+<p>Turn <strong>Manual horizon split</strong> off to merge the first two into one <strong>Render distance</strong> slider. It is behind <strong>More</strong>, below them. Belt items have their own distance, see <a href="belt-draw.html">Belt items near and far</a>.</p>
+
+<h2>If something looks wrong</h2>
+<div class="tablewrap"><table>
+<tr><th>What you see</th><th>Why, and what to do</th></tr>
+<tr><td>Areas pop in as you move fast</td><td>Normal: they are still being built. A smaller <strong>View distance (full)</strong> fills sooner.</td></tr>
+<tr><td>Areas under mist</td><td>Not charted yet. Explore or scan them, as in Factorio.</td></tr>
+<tr><td>Nothing moves a long way off</td><td>It is past <strong>Entity distance</strong>. The factory is still working.</td></tr>
+<tr><td>A visited place looks old for a moment</td><td>The saved copy is drawn first and corrected right after.</td></tr>
+</table></div>
+
+<details class="tech"><summary>Technical details<span>Messages, caches, the frame budget and threads, for people working on Zenith</span></summary>
+<h3>Subscription and records</h3>
+<ul>
+<li>The client sends a <code>sub</code>: a square round the camera's chunk (centre, radius, runs of wanted chunks), up to 10,201 chunks, resent every 5 s in case a datagram is lost. The bridge answers with <code>chunk</code> (terrain) and <code>ents</code> (entities), then <code>add</code>, <code>upd</code>, <code>del</code> and <code>st</code>.</li>
+<li>Each chunk has a change count (<code>rv</code>). The client offers the counts of its cached copies in the <code>sub</code>; an unchanged chunk is answered with <code>same</code>. Layouts are in <code>docs/PROTOCOL.md</code>.</li>
+<li>A large <code>ents</code> message is applied 24 records a step (<code>--ents-slice</code>; 64 with <code>--ents-slice-tight=off</code>). The record pass runs on the main thread in C++ (<code>ChunkBuildNative.collect_rows</code>, <code>--native-collect</code>).</li>
+<li>The disk cache (<code>chunk_disk_cache.gd</code>) writes compressed <code>ZCHK</code> region files of 16x16 chunks under <code>user://chunk-cache/</code>, 512 MB by default.</li>
+<li>A chunk that leaves the square is hidden at once and freed in slices (<code>free_later.gd</code>, <code>--unload-shed</code>).</li>
+</ul>
+<h3>Frame budget</h3>
+<p>Sliced main-thread work asks <code>frame_budget.gd</code> for time. The target frame is 16,667 µs; 5,000 are reserved for the renderer's CPU side and UI, the other scripts are subtracted, and the pool is what is left, between 3,000 and 6,000 µs (10,000 when idle). Systems are served by priority with their own slice and floor: messages, then states and terrain, then chunk building and cache replay, models, unload, levels of detail, and far work last. Far belt icons rank with messages by default (<code>--frame-budget-belts</code>). A starved system gets 500 µs after 20 frames.</p>
+<h3>Threads</h3>
+<div class="tablewrap"><table>
+<tr><th>Thread</th><th>Does</th></tr>
+<tr><td>Main</td><td>Applies records and puts meshes in the scene</td></tr>
+<tr><td>Parse thread (<code>net/bridge.gd</code>)</td><td>Decodes messages</td></tr>
+<tr><td>Zenith job pool (<code>job_pool.gd</code>)</td><td>Model reads, far merges, terrain, disk caches, Distant horizon</td></tr>
+</table></div>
+<h3>Switches worth knowing</h3>
+<div class="tablewrap"><table>
+<tr><th>Switch</th><th>Default</th><th>Effect</th></tr>
+<tr><td><code>--stream-lookahead=off</code></td><td>on</td><td>No bias towards where a fast camera is heading</td></tr>
+<tr><td><code>--camera-cone=on</code></td><td>off</td><td>Experimental: stream only what an add-on camera sees</td></tr>
+<tr><td><code>--frame-budget=separate</code></td><td><code>shared</code></td><td>Each system its own slice</td></tr>
+<tr><td><code>--job-pool=off</code></td><td>on</td><td>Godot's own thread pool for every job</td></tr>
+<tr><td><code>--uncharted-fog=old</code></td><td>black fog; mist from 0.3.4</td><td>No fog over uncharted ground. From 0.3.4 <code>=black</code> brings the black fog back</td></tr>
+</table></div>
+<p>All switches are in <code>docs/SWITCHES.md</code>.</p>
+<h3>Files</h3>
+<p><code>client/scripts/world/</code>: <code>world.gd</code> (subscription, queues, unload), <code>chunk_view.gd</code> (chunk build), <code>chunk_disk_cache.gd</code>, <code>frame_budget.gd</code>. Bench: <code>tools/bench/world_stream.py</code>.</p>
+</details>
+
+<p class="next"><strong>Read next:</strong> <a href="lod.html">Detail at a distance</a> · <a href="rendering.html">Frame rate and smoothness</a> · <a href="map.html">Map and minimap</a></p>
+</main>
+<script>
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]'),f=a&&a.getAttribute('href');if(!f||parent===window||!/^[a-z0-9-]+\.html$/.test(f))return;e.preventDefault();parent.postMessage({zenithDoc:f},'*')});
+</script>
+<script>
+(function(){
+function $(i){return document.getElementById(i)}
+function col(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim()}
+var N=21,C=20,cv=$('map'),g=cv.getContext('2d'),x0=10,y0=10,st=[],i;
+for(i=0;i<N*N;i++)st.push(0); // 0 never, 1 on its way, 2 loaded, 3 left behind (copy kept)
+function step(){
+ var r=+$('rad').value,want=[],k,x,y,n=0,waiting=0;
+ for(k=0;k<N*N;k++){x=k%N;y=(k-x)/N;
+  if(Math.max(Math.abs(x-x0),Math.abs(y-y0))<=r){if(st[k]!==2)want.push([Math.hypot(x-x0,y-y0),k]);}
+  else if(st[k]===2)st[k]=3;else if(st[k]===1)st[k]=0;}
+ want.sort(function(a,b){return a[0]-b[0]});
+ want.forEach(function(w){var quick=st[w[1]]===3;if(n<(quick?8:3)){st[w[1]]=2;n++}else{if(st[w[1]]!==3)st[w[1]]=1;waiting++}});
+ draw(r,waiting);
+}
+function draw(r,waiting){
+ var k,x,y,a=col('--accent');g.clearRect(0,0,420,420);
+ for(k=0;k<N*N;k++){x=k%N;y=(k-x)/N;
+  if(st[k]>=2){g.globalAlpha=st[k]===2?.85:.25;g.fillStyle=a;g.fillRect(x*C+1,y*C+1,C-2,C-2);g.globalAlpha=1}
+  else{g.strokeStyle=st[k]===1?col('--muted'):col('--line');g.strokeRect(x*C+1.5,y*C+1.5,C-3,C-3)}}
+ g.strokeStyle=col('--fg');g.lineWidth=2;g.strokeRect((x0-r)*C,(y0-r)*C,(2*r+1)*C,(2*r+1)*C);g.lineWidth=1;
+ g.fillStyle=col('--accent2');g.beginPath();g.arc(x0*C+C/2,y0*C+C/2,7,0,7);g.fill();
+ $('radv').textContent=r+' chunks';
+ $('info').textContent=(2*r+1)+' by '+(2*r+1)+' chunks wanted ('+((2*r+1)*32)+' tiles across). '+(waiting?waiting+' still on the way.':'All loaded.');
+}
+function mv(dx,dy){x0=Math.max(2,Math.min(N-3,x0+dx));y0=Math.max(2,Math.min(N-3,y0+dy));step()}
+$('l').onclick=function(){mv(-1,0)};$('r').onclick=function(){mv(1,0)};$('u').onclick=function(){mv(0,-1)};$('d').onclick=function(){mv(0,1)};
+$('rad').oninput=step;
+setInterval(function(){if(st.indexOf(1)>=0||$('info').textContent.indexOf('still')>=0)step()},250);
+step();
+})();
+</script>
+</body>
+</html>

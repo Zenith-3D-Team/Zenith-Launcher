@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Settings</title>
+<meta name="zenith-doc" content="group=Make it yours; order=301; summary=Where settings live, what presets change, and how to undo a change.">
+<style>
+/* shared by every page: keep the same in all of them */
+:root{--bg:#f1f3f6;--panel:#ffffff;--fg:#161a1f;--muted:#556071;--line:#dfe3e9;--accent:#2160e0;--accent2:#c2410c;--ok:#0b7a4b;--warn:#b45309;--code:#e8ecf2;--tint:#e7eefc;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1014;--panel:#161a20;--fg:#e6e9ed;--muted:#a3acb9;--line:#2a3039;--accent:#7aa5ff;--accent2:#f5a35c;--ok:#4cc38a;--warn:#f5b83d;--code:#232931;--tint:#1b2944;color-scheme:dark}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,"Segoe UI",Roboto,sans-serif}
+main{max-width:900px;margin:0 auto;padding:28px 24px 64px}
+h1{font-size:30px;line-height:1.2;margin:0 0 8px}h2{font-size:21px;line-height:1.3;margin:36px 0 10px}h3{font-size:16.5px;margin:22px 0 6px}
+p,li{max-width:70ch}p{margin:0 0 12px}ul,ol{padding-left:22px;margin:0 0 14px}li{margin:0 0 6px}a{color:var(--accent)}
+.lead{color:var(--muted);font-size:18px;line-height:1.5;margin-bottom:10px}
+.ver{font-size:13.5px;color:var(--muted);margin:0 0 20px}
+.short{background:var(--tint);border-radius:10px;padding:16px 20px;margin:0 0 8px}.short h2{font-size:16px;margin:0 0 8px}.short ul{margin:0}.short li:last-child{margin:0}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font:13.5px ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+kbd{background:var(--code);border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:1px 7px;font:600 13.5px system-ui,"Segoe UI",sans-serif;white-space:nowrap}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{border-bottom:1px solid var(--line);padding:9px 12px 9px 0;text-align:left;vertical-align:top}th{color:var(--muted);font-weight:600;font-size:13.5px}td:first-child{min-width:130px}.tablewrap{overflow-x:auto;margin:0 0 14px}
+.fig{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;margin:14px 0;overflow-x:auto}.fig figcaption{color:var(--muted);font-size:14px;margin-top:8px;max-width:75ch}
+.fig svg,.fig canvas{max-width:100%;height:auto;display:block}.fig svg.wide{min-width:680px;max-width:none;width:100%}.fig svg text{fill:var(--fg);font-size:14px}.fig svg text.mut,.fig svg text.m{fill:var(--muted)}
+.box rect,rect.box{fill:var(--panel);stroke:var(--line);stroke-width:1.5}.ln,path.a{stroke:var(--muted);stroke-width:2;fill:none}
+.controls{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:10px 0}button,select{background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:7px;padding:6px 12px;font:inherit;font-size:15px;min-height:36px;cursor:pointer}button:hover,select:hover{border-color:var(--accent)}:focus-visible{outline:2px solid var(--accent);outline-offset:2px}select,.controls label{max-width:100%}
+.callout{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin:12px 0}
+.tag{display:inline-block;font-size:12.5px;padding:1px 8px;border-radius:10px;border:1px solid var(--line);color:var(--muted)}.soon{display:inline-block;font-size:12.5px;font-weight:600;padding:1px 8px;border-radius:10px;background:var(--tint);color:var(--accent);white-space:nowrap}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:14px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.chip{flex:1 1 120px;min-height:48px;background:var(--panel);color:var(--fg);border:1.5px solid var(--line);border-radius:8px;padding:6px 8px;text-align:center;font:inherit;font-size:14px;cursor:pointer}.chip small{display:block;color:var(--muted);font-size:12.5px}.chip.on{border-color:var(--accent);background:var(--tint)}.chip.done{border-color:var(--ok)}
+details.tech{border:1px solid var(--line);border-radius:10px;background:var(--panel);margin:40px 0 0;padding:0 20px}details.tech>summary{cursor:pointer;font-weight:600;font-size:17px;padding:14px 0}details.tech>summary span{display:block;font-weight:400;font-size:14px;color:var(--muted)}details.tech[open]{padding-bottom:16px}details.tech h3{margin-top:20px}details.tech p,details.tech li,details.tech table{font-size:14.5px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;margin:12px 0 18px;padding:0;list-style:none}.cards li{margin:0;max-width:none}.cards a{display:block;height:100%;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;color:var(--fg);text-decoration:none}.cards a:hover{border-color:var(--accent)}.cards b{display:block}.cards span{color:var(--muted);font-size:14.5px}
+.next{margin-top:28px}
+@media (max-width:640px){main{padding:18px 14px 48px}h1{font-size:25px}.lead{font-size:16.5px}.short{padding:14px 16px}input[type=range]{min-height:30px}input[type=checkbox],input[type=radio]{min-width:22px;min-height:24px}}
+/* this page */
+.controls input[type=search]{background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:4px 10px;flex:1 1 200px;min-width:0;min-height:36px;font:inherit}
+.controls button.on{border-color:var(--accent);background:var(--tint)}
+</style>
+</head>
+<body>
+<main>
+<h1>Settings</h1>
+<p class="lead">Where to change how Zenith looks, sounds and plays. Everything here is in the menus: you never need a command line.</p>
+<p class="ver">Describes Zenith 0.3.4.</p>
+
+<div class="short"><h2>In short</h2><ul>
+<li>Open <strong>Settings</strong> from the main menu, or press <kbd>Esc</kbd> in a game first.</li>
+<template data-launcher><li>The most used ones are on the launcher's <span data-go="settings">Settings</span> page too. Close Zenith before you change them there.</li></template>
+<li>Not sure where something is? Click the magnifying glass at the top, or press <kbd>Ctrl</kbd>+<kbd>F</kbd>.</li>
+<li>For graphics, press <strong>Recommended</strong> first.</li>
+<li>Changes are saved at once. Going back does not undo them.</li>
+</ul></div>
+
+<h2>The settings pages</h2>
+<div class="tablewrap"><table>
+<tr><th>Page</th><th>What it is for</th></tr>
+<tr><td><strong>Graphics</strong></td><td>Picture quality and speed. <strong>Preset</strong>, <strong>Recommended</strong> and <strong>Look</strong> are at the top. Below are screen size and <strong>Upscaling</strong>, view distances, grass and smoke, shadows, and colour and brightness. Some cards have a <strong>More</strong> button for finer controls. Graphics settings are sorted into pages: Display, World &amp; models, Lighting &amp; effects, Performance. A look with sliders also gets a <strong>Look settings</strong> page.</td></tr>
+<tr><td><strong>Sounds</strong></td><td>Volume for music, effects, alerts and more, the output device, and <strong>Spatial 3D sound</strong>.</td></tr>
+<tr><td><strong>Controls</strong></td><td>Change any key, choose how vehicles steer, and <strong>Use the keys set in Factorio</strong>. <strong>Change quality with</strong> picks <kbd>Alt</kbd> (the default) or <kbd>Ctrl</kbd> for the mouse wheel.</td></tr>
+<tr><td><strong>Interface</strong></td><td>Size of menus (<strong>UI scale</strong>), tooltips, Alt-mode, minimap, building helpers, and <strong>Show FPS/UPS</strong>. <strong>Pause the game while the menu is open</strong> is here too.</td></tr>
+<tr><td><strong>Other</strong></td><td>Autosaves for games started from the menu, sharing your processor between Factorio and Zenith, and switching with <kbd>Ctrl</kbd>+<kbd>F9</kbd>.</td></tr>
+<tr><td><strong>Mod settings</strong></td><td>How much the bridge mod sends from the game, and how often. The page shows every mod's settings, in the tabs Map, Per player and Startup. In a game started from Zenith's menu you can change Map and Per player ones. Changing another mod's setting turns achievements off, so Zenith asks first.</td></tr>
+<tr><td><strong>Camera</strong></td><td>Starting view, how far you can zoom out, mouse sensitivity, perspective or orthographic view, and switching between map and 3D.</td></tr>
+<tr><td><strong>Factorio install</strong></td><td>Where Factorio is, your saves folder, and <strong>Use the settings set in Factorio</strong>. <strong>Factorio's saves</strong> and <strong>Back up before saving</strong> set how your saves are written. <strong>Combine</strong> puts an older Zenith's worlds with them.</td></tr>
+</table></div>
+<p>Graphics has new settings: <strong>Explored around you</strong>, <strong>Passing asteroids</strong>, <strong>Footprints &amp; step effects</strong> and <strong>Show fullscreen flash</strong>. <strong>3D grass</strong> reaches up to 160 tiles. <strong>Cliffs as one wall</strong> starts off. <strong>3D decorative models</strong> starts on with the Zenith look, unless <strong>3D grass</strong> is off or at 30 tiles.</p>
+<p>Add-ons and model packs have their own windows, named <strong>Add-ons</strong> and <strong>Model packs</strong>.<template data-launcher> The launcher has a page for each: <span data-go="addons">Add-ons</span> and <span data-go="packs">Model packs</span>.</template></p>
+
+<h2>Recommended and the presets</h2>
+<ul>
+<li><strong>Preset</strong> (Low, Medium, High or Ultra) sets shadows, corner shading, detail, distances, grass, clouds and sun rays together. High is where you start.</li>
+<li>Low and Medium load more of the world than High. If the game is slow, lower <strong>View distance</strong> too.</li>
+<li>Change one of those by hand and Preset shows <strong>Custom</strong>.</li>
+<li><strong>Recommended</strong> looks at your PC and picks a preset. Pressed during a game, it also measures for 6 seconds, aiming for a steady 60 UPS (game speed) and 60 FPS (picture).</li>
+<li>It also turns on <strong>Hold the game at 60 UPS</strong>, which trims detail for a while if the game slows down. A few other speed options are set to suit your graphics card.</li>
+</ul>
+
+<h2>Undo a change</h2>
+<div class="tablewrap"><table>
+<tr><th>You changed</th><th>To go back</th></tr>
+<tr><td>Graphics quality</td><td>Choose a <strong>Preset</strong> again. It leaves upscaling, anti-aliasing and smoke as you set them.</td></tr>
+<tr><td>A whole page</td><td><strong>Reset to defaults</strong> at the bottom of the page. Controls, Mod settings and Factorio install have no such button.</td></tr>
+<tr><td>A key</td><td><strong>Default</strong> beside it, or <strong>Reset all to defaults</strong>.</td></tr>
+<tr><td>A look add-on's sliders</td><td><strong>Reset defaults</strong> on its card.</td></tr>
+<tr><td>Model choices</td><td><strong>Reset choices</strong> in Model packs.</td></tr>
+<tr><td>Everything</td><td>There is no single button. Close Zenith and rename the file <code>settings.cfg</code> in <code>%APPDATA%\Godot\app_userdata\Zenith</code> (Linux: <code>~/.local/share/godot/app_userdata/Zenith</code>, macOS: <code>~/Library/Application Support/Godot/app_userdata/Zenith</code>). Zenith starts with fresh settings, keys, add-ons and model packs. Keep the old file to put them back. Your worlds are not touched.</td></tr>
+</table></div>
+
+<h2>If something looks wrong</h2>
+<div class="tablewrap"><table>
+<tr><th>What you see</th><th>Why, and what to do</th></tr>
+<tr><td>An upscaler is greyed out</td><td>Your PC or this download can't run it. Point at it to see why.</td></tr>
+<tr><td>Anti-aliasing is greyed out</td><td>This is normal: FSR 2.2, the upscaler you start with, does its own smoothing. To pick another kind, choose Bilinear or FSR 1.0, or set <strong>Game render scaling</strong> above 100%.</td></tr>
+<tr><td>Low frame rate or stutter</td><td>Press <strong>Recommended</strong>, or lower the view and belt item distances. See <a href="rendering.html">Frame rate and smoothness</a>.</td></tr>
+<tr><td>Mod settings shows only a line of text</td><td>Start or load a game from Zenith's menu first.</td></tr>
+<tr><td>Mod settings are greyed out</td><td>This game wasn't started from Zenith's menu. Press <kbd>Ctrl</kbd>+<kbd>F9</kbd> and change them in Factorio, Settings &gt; Mod settings. Startup settings are changed in Factorio's main menu.</td></tr>
+</table></div>
+
+<details class="tech"><summary>Technical details<span>The settings file, the layers, presets, and a switch finder</span></summary>
+<h3>Where settings are kept</h3>
+<p>Client settings are in <code>user://settings.cfg</code> (<code>scripts/menu/settings.gd</code>; the window is <code>settings_window.gd</code>). A change is saved at once and listeners are told, so most apply without a restart. The renderer choice is also written to <code>user://engine.cfg</code> and needs a restart.</p>
+<h3>Layers, strongest first</h3>
+<ol>
+<li><strong>Command-line switches</strong> (after <code>--</code>): one run, never saved.</li>
+<li><strong>settings.cfg</strong>: what you set in Zenith.</li>
+<li><strong>Factorio's config.ini</strong>: used as defaults while "Use the settings set in Factorio" is on.</li>
+<li><strong>Built-in defaults</strong> (<code>DEFAULTS</code> in <code>settings.gd</code>).</li>
+</ol>
+<p>Separately, the bridge mod's map settings (<code>f3d-*</code>) and its console switches <code>/f3d-perf</code> and <code>/f3d-bs</code> (admins only) live in the save and apply to every client. <code>name on|off|default</code> sets one.</p>
+<h3>Graphics presets (<code>PRESETS</code>)</h3>
+<div class="tablewrap"><table>
+<tr><th>Key</th><th>Low</th><th>Medium</th><th>High</th><th>Ultra</th></tr>
+<tr><td>shadows</td><td>low</td><td>medium</td><td>high</td><td>ultra</td></tr>
+<tr><td>ssao</td><td>off</td><td>off</td><td>on</td><td>on</td></tr>
+<tr><td>contact_shading</td><td>on</td><td>on</td><td>on</td><td>on</td></tr>
+<tr><td>lod_quality</td><td>low</td><td>medium</td><td>medium</td><td>ultra</td></tr>
+<tr><td>geometry_detail</td><td>light</td><td>balanced</td><td>full</td><td>full</td></tr>
+<tr><td>view_radius (chunks)</td><td>5</td><td>7</td><td>4</td><td>14</td></tr>
+<tr><td>entity_radius (tiles)</td><td>96</td><td>128</td><td>128</td><td>256</td></tr>
+<tr><td>belt_updates</td><td>2000</td><td>4000</td><td>automatic</td><td>automatic</td></tr>
+<tr><td>belt_distance (tiles)</td><td>64</td><td>96</td><td>128</td><td>320</td></tr>
+<tr><td>decorative_distance / density</td><td>96 / 0.5</td><td>128 / 0.75</td><td>192 / 1.0</td><td>256 / 1.0</td></tr>
+<tr><td>grass_3d</td><td>off</td><td>short</td><td>normal</td><td>far</td></tr>
+<tr><td>clouds / god_rays</td><td>off / 0</td><td>on / 0.25</td><td>on / 0.5</td><td>on / 0.5</td></tr>
+</table></div>
+<h3>How a switch is read</h3>
+<p><code>Switches.on("--x")</code>: <code>--x</code> or <code>--x=on</code> is on, <code>--x=off</code> is off, otherwise the default. At start the client prints <code>switches: unknown CLI flag</code> for a name it doesn't know, and carries on. <code>--settings-layout=old</code> and <code>--graphics-layout=old</code> bring back the single-column settings pages.</p>
+<p><code>Settings.dev_tools()</code> is true in a dev build, with <code>--dev-tools</code>, and when running from source unless <code>--public-build</code>.</p>
+<h3 data-web>Switch finder</h3>
+<template data-launcher><h3>Some useful switches</h3></template>
+<p>A hand-picked few of the hundreds of switches. The last column says what you get when you use it. All switches are in <code>docs/SWITCHES.md</code>.</p>
+<div class="fig">
+<div class="controls" data-web><input type="search" id="q" placeholder="search, for example belt or sound" aria-label="Search switches"><span class="tag" id="n"></span></div>
+<div class="controls" data-web id="chips" role="group" aria-label="System"></div>
+<div class="tablewrap"><table><thead><tr><th>Switch</th><th>Default</th><th>System</th><th>What it does</th></tr></thead><tbody id="rows">
+<tr><td><code>--belt-engine=v1</code></td><td>v2</td><td>Belts</td><td>The older belt engine.</td></tr>
+<tr><td><code>--rendering-driver d3d12|vulkan</code></td><td>d3d12 on Windows</td><td>Looks</td><td>Godot's own flag, before --. Picks the renderer for this start; Vulkan is the old one.</td></tr>
+<tr><td><code>--upscaler=bilinear|fsr1|fsr2|fsr3|fsr4|dlss|auto</code></td><td>the setting (fsr2)</td><td>Looks</td><td>Picks the 3D upscaler for one run, over Settings &gt; Graphics &gt; Upscaling.</td></tr>
+<tr><td><code>--temporal-motion-vectors=off</code></td><td>on</td><td>Looks</td><td>No native motion vectors for moving belt items, robots and creatures under TAA / FSR 2.2.</td></tr>
+<tr><td><code>--tree-impostor=off</code></td><td>on</td><td>Looks</td><td>Back to alpha-tested tree leaf shadow cards and 3 far tree LODs.</td></tr>
+<tr><td><code>--item-models=off</code></td><td>on</td><td>Looks</td><td>Belt, ground and hand items drawn as 2D icons instead of 3D meshes.</td></tr>
+<tr><td><code>--merged-materials</code></td><td>off (Recommended turns it on for some cards)</td><td>Looks</td><td>Draws each model as one material: fewer draw calls, slightly more GPU cost.</td></tr>
+<tr><td><code>--msaa-with-smaa=on</code></td><td>off</td><td>Looks</td><td>Stacks SMAA on top of active MSAA again.</td></tr>
+<tr><td><code>--signal-omni-lights=on</code></td><td>off</td><td>Looks</td><td>Pooled lights on rail and chain signals again.</td></tr>
+<tr><td><code>--ortho-shadows=old</code></td><td>new</td><td>Looks</td><td>Sun shadows in orthographic views as before (they lost most shadows).</td></tr>
+<tr><td><code>--decor-models=off</code></td><td>the setting (on with the Zenith look)</td><td>Looks</td><td>No 3D rocks, ferns and plants from model packs.</td></tr>
+<tr><td><code>--belt-fullsim</code></td><td>off</td><td>Belts</td><td>Bridge simulates every lane out to the far icon distance (up to 640 tiles); items drawn only in the draw window.</td></tr>
+<tr><td><code>--belt-mid-lod=off</code></td><td>on</td><td>Belts</td><td>Drops the 3D mid-detail belt tier.</td></tr>
+<tr><td><code>--belt-take-sync=old</code></td><td>synced</td><td>Belts</td><td>Older inserter-take versus belt-read timing.</td></tr>
+<tr><td><code>--far-belt-items=off</code></td><td>view</td><td>Belts</td><td>No item icons on far belts past the Belt item distance.</td></tr>
+<tr><td><code>--no-belt-smear</code></td><td>smear on</td><td>Belts</td><td>No one-frame fast-belt smear.</td></tr>
+<tr><td><code>--native-inserter-loop=off</code></td><td>native</td><td>Inserters</td><td>Works out the arms one by one in GDScript, not in C++.</td></tr>
+<tr><td><code>--rest-arms-index=off</code></td><td>indexed + native</td><td>Inserters</td><td>Resting arms walk every entity of the chunk and are posed in GDScript.</td></tr>
+<tr><td><code>--inserter-rest-arms=box|off</code></td><td>3D resting arms</td><td>Inserters</td><td>Resting arms drawn as boxes, or not at all.</td></tr>
+<tr><td><code>--inserter-hand-stack=off</code></td><td>stacked held items</td><td>Inserters</td><td>One item per hand, not a stack.</td></tr>
+<tr><td><code>--mover-skip-still=off</code></td><td>on</td><td>Movers</td><td>Every node mover worked out every frame, even parked ones.</td></tr>
+<tr><td><code>--mover-pick-3d=off</code></td><td>3D mover pick</td><td>Movers</td><td>Old floor-entity priority over 3D vehicle picking.</td></tr>
+<tr><td><code>--robot-dock-anim=off</code></td><td>hover + shrink dock</td><td>Movers</td><td>No personal-roboport docking animation.</td></tr>
+<tr><td><code>--robot-charge-sparks=off</code></td><td>charging sparks</td><td>Movers</td><td>No arcs or sparks on charging robots.</td></tr>
+<tr><td><code>--boot-screen=off</code></td><td>boot screen on</td><td>Start-up</td><td>Skips the staged shader warm-up screen.</td></tr>
+<tr><td><code>--boot-skip=off</code></td><td>Skip button on</td><td>Start-up</td><td>Hides the boot screen's Skip button.</td></tr>
+<tr><td><code>--skip-menu=dark|live</code></td><td>dark</td><td>Start-up</td><td>After Skip, the menu opens on a dark fill (dark) or the live backdrop (live).</td></tr>
+<tr><td><code>--shader-compile=safe|fast|old</code></td><td>safe</td><td>Start-up</td><td>safe: capped boot frame rate, VSync kept, below-normal process priority on a cold compile; fast: VSync off while warming up, normal priority. old: the same, and shaders one or two at a time.</td></tr>
+<tr><td><code>--warm-ahead=off</code></td><td>on</td><td>Start-up</td><td>Paced shader warm-up (1-2 at a time) as before 0.3.2.</td></tr>
+<tr><td><code>--shader-variants=all</code></td><td>Zenith's set</td><td>Start-up</td><td>Stock shader versions (VR on); a bigger warm-up.</td></tr>
+<tr><td><code>--native-bc-compress=off|on|force</code></td><td>on</td><td>Start-up</td><td>Native texture compression on or off.</td></tr>
+<tr><td><code>--no-menu</code></td><td>menu enabled</td><td>Menu</td><td>Skip the menu and connect straight to a bridge.</td></tr>
+<tr><td><code>--port-base=&lt;port&gt;</code></td><td>34500</td><td>Menu</td><td>First port for menu-launched servers.</td></tr>
+<tr><td><code>--belt-drop-sim=off</code></td><td>on</td><td>Belts</td><td>Z-dropped items go into the belt simulation at once; off = a stand-in card and a slow glide as before.</td></tr>
+<tr><td><code>--update-check=off|test</code></td><td>button shown</td><td>Menu</td><td>off: no button and no request; test: made-up newer version.</td></tr>
+<tr><td><code>--load-mods=save</code></td><td>merge Mods list</td><td>Menu</td><td>Load saves with only the save's own mods.</td></tr>
+<tr><td><code>--dlc-detect=off</code></td><td>on</td><td>Menu</td><td>Wube's DLC mods count as on unless turned off.</td></tr>
+<tr><td><code>--combat-shadows=off</code></td><td>1 to 3 shadows, by the Shadows setting</td><td>Combat</td><td>No shadows on combat and turret lights.</td></tr>
+<tr><td><code>--combat-sounds-extra=off</code></td><td>on</td><td>Combat</td><td>None of the added fight sounds (capsules, nuke, robots' guns, roars, heartbeat).</td></tr>
+<tr><td><code>--turret-ranges=off</code></td><td>on</td><td>Combat</td><td>No turret range tint while holding a turret.</td></tr>
+<tr><td><code>--turret-ammo-guard=off</code></td><td>guarded firing</td><td>Combat</td><td>Client no longer ignores ammo drops that are not shots.</td></tr>
+<tr><td><code>--health-bars=auto|always|off</code></td><td>auto</td><td>Combat</td><td>always: drawn even with the interface hidden; off: never.</td></tr>
+<tr><td><code>--enemies-native=off</code></td><td>native</td><td>Combat</td><td>No C++ for Immersive Enemies. Add-on 0.1.3 and older then uses GDScript; 0.1.4 and newer drops ragdolls, gore and acid.</td></tr>
+<tr><td><code>--enemies-burst=old</code></td><td>spread</td><td>Combat</td><td>Every death of a frame drawn at once.</td></tr>
+<tr><td><code>--rocket-vfx=old</code></td><td>new</td><td>Combat</td><td>Older rocket launch sequence and silo effects.</td></tr>
+<tr><td><code>--fx-opt=off</code></td><td>on</td><td>Combat</td><td>Older effect cleanup and trail updates.</td></tr>
+<tr><td><code>--addon-weather=off</code></td><td>on</td><td>Weather</td><td>Immersive Weather add-on off.</td></tr>
+<tr><td><code>--weather-rain-zoom=old</code></td><td>grows</td><td>Weather</td><td>Rain keeps its 48-tile box when zoomed out.</td></tr>
+<tr><td><code>--weather-timeline=&lt;file&gt;</code></td><td>off</td><td>Weather</td><td>Replays scripted weather cues from a JSON file (add-on tests).</td></tr>
+<tr><td><code>--map-territory=old</code></td><td>new</td><td>UI</td><td>Demolisher territories on the map drawn the older, slower way.</td></tr>
+<tr><td><code>--splitter-ui=old</code></td><td>new</td><td>UI</td><td>Splitter window with checkboxes.</td></tr>
+<tr><td><code>--alt-splitter=old</code></td><td>new</td><td>UI</td><td>Alt-mode splitters as before (filter icon in the middle).</td></tr>
+<tr><td><code>--pipe-drag=line</code></td><td>follows cursor</td><td>UI</td><td>Dragged pipes held to a straight line.</td></tr>
+<tr><td><code>--auto-sort-open=old</code></td><td>sorts while open</td><td>UI</td><td>Sort only after the window closes.</td></tr>
+<tr><td><code>--item-picker-tabs=off</code></td><td>tabbed picker</td><td>UI</td><td>Flat item picker grid.</td></tr>
+<tr><td><code>--recipe-made-in=off</code></td><td>machine icons</td><td>UI</td><td>Text 'Made in:' instead of machine icons.</td></tr>
+<tr><td><code>--fast-edit-coalesce=off</code></td><td>35 ms coalescing</td><td>UI</td><td>No coalescing of repeated edits to one chunk.</td></tr>
+<tr><td><code>--ui-clicks=old</code></td><td>Factorio's styles</td><td>Sound</td><td>The menus' earlier clicks.</td></tr>
+<tr><td><code>--action-sounds=off</code></td><td>on</td><td>Sound</td><td>No refusal and action sounds.</td></tr>
+<tr><td><code>--build-sounds=old</code></td><td>new</td><td>Sound</td><td>Older build and deconstruct sounds.</td></tr>
+<tr><td><code>--open-sounds=on|own|off</code></td><td>on</td><td>Sound</td><td>own: only an entity's own open/close sound, none for one without; off: no open or close sounds for windows.</td></tr>
+<tr><td><code>--inv-move-sfx=off</code></td><td>UI item sounds</td><td>Sound</td><td>No inventory move and pickup sounds.</td></tr>
+<tr><td><code>--binary-messages=off</code></td><td>on</td><td>Bridge</td><td>Hello leaves out bin; everything arrives as JSON text.</td></tr>
+<tr><td><code>--server-first=off</code></td><td>the setting (off)</td><td>Bridge</td><td>Ignores the setting Give the server the CPU first.</td></tr>
+<tr><td><code>--dev-tools</code></td><td>off</td><td>Dev</td><td>A public download with the testing tools.</td></tr>
+<tr><td><code>--public-build</code></td><td>channel dependent</td><td>Dev</td><td>A source run shows what players get.</td></tr>
+<tr><td><code>--perf-test</code></td><td>off</td><td>Dev</td><td>Starts straight into the menu's performance test (dev builds and source).</td></tr>
+<tr><td><code>--settings-file=&lt;path&gt;</code></td><td>the usual one</td><td>Dev</td><td>Another settings file.</td></tr>
+</tbody></table></div>
+</div>
+</details>
+
+<p class="next"><strong>Read next:</strong> <a href="rendering.html">Frame rate and smoothness</a> · <a href="addons.html">Add-ons</a> · <a href="models.html">Model packs</a></p>
+</main>
+<script>
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]'),f=a&&a.getAttribute('href');if(!f||parent===window||!/^[a-z0-9-]+\.html$/.test(f))return;e.preventDefault();parent.postMessage({zenithDoc:f},'*')});
+</script>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const S=Array.from($("rows").rows).map(tr=>({tr:tr,sys:tr.cells[2].textContent,text:tr.textContent.toLowerCase()}));
+const SYS=["All"].concat(Array.from(new Set(S.map(r=>r.sys))));
+let sys="All";
+const none=document.createElement("tr");none.innerHTML='<td colspan="4">No match. Try another word or All.</td>';$("rows").appendChild(none);
+function render(){
+ const q=$("q").value.trim().toLowerCase();
+ $("chips").innerHTML="";
+ SYS.forEach(s=>{const b=document.createElement("button");b.textContent=s;if(s===sys)b.className="on";b.onclick=()=>{sys=s;render()};$("chips").appendChild(b)});
+ let n=0;
+ S.forEach(r=>{const hit=(sys==="All"||r.sys===sys)&&(!q||r.text.indexOf(q)>=0);r.tr.hidden=!hit;if(hit)n++});
+ none.hidden=n>0;
+ $("n").textContent=n+" of "+S.length;
+}
+$("q").addEventListener("input",render);
+render();
+})();
+</script>
+</body>
+</html>

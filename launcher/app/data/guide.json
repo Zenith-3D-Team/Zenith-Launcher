@@ -1,0 +1,67 @@
+[
+	{"group": "Start here", "docs": [
+		{"page": "start"},
+		{"id": "launcher", "title": "The launcher", "about": "Installing versions, worlds, add-ons, updates and going back", "path": "launcher/docs/USER-GUIDE.md", "builtin": "res://data/launcher-guide.md"},
+		{"page": "play", "also": ["docs/USER-GUIDE.md"]},
+		{"page": "frontend"},
+		{"page": "multiplayer", "also": ["docs/USER-GUIDE.md#play-with-friends", "docs/RUNNING.md#server-on-another-pc"]}
+	]},
+	{"group": "Playing", "docs": [
+		{"page": "camera"},
+		{"page": "building"},
+		{"page": "ui"},
+		{"page": "altmode"},
+		{"page": "map"},
+		{"page": "trains"},
+		{"page": "robots"},
+		{"page": "combat"},
+		{"page": "space-age"}
+	]},
+	{"group": "Make it yours", "docs": [
+		{"page": "settings"},
+		{"page": "models"},
+		{"page": "addons"},
+		{"page": "sounds"},
+		{"page": "lighting"},
+		{"page": "terrain"}
+	]},
+	{"group": "When something is wrong", "docs": [
+		{"page": "problems", "also": ["docs/TROUBLESHOOTING.md"]},
+		{"page": "rendering"},
+		{"page": "glossary"}
+	]},
+	{"group": "How it works", "folded": true, "docs": [
+		{"page": "architecture"},
+		{"page": "belt-v2"},
+		{"page": "belt-draw"},
+		{"page": "belt-sim"},
+		{"page": "inserters"},
+		{"page": "fluids-power"},
+		{"page": "movers"},
+		{"page": "streaming"},
+		{"page": "lod"},
+		{"page": "startup"}
+	]},
+	{"group": "Making models and add-ons", "folded": true, "minor": true, "docs": [
+		{"id": "modding", "title": "Modding overview", "about": "Model packs, add-ons and Factorio mods side by side", "path": "MODDING.md"},
+		{"id": "modellers", "title": "Making models", "about": "Your first model, step by step", "path": "docs/MODELLERS.md", "file": "MODELLERS.md"},
+		{"id": "pack-standard", "title": "Model pack standard", "about": "Every rule for a pack: files, materials, moving parts, licences", "path": "docs/MODEL-PACK-STANDARD.md", "file": "MODEL-PACK-STANDARD.md"},
+		{"id": "pack-entities", "title": "Model pack entities", "about": "Every name a pack can replace, with sizes and pieces", "path": "docs/MODEL-PACK-ENTITIES.md", "file": "MODEL-PACK-ENTITIES.md"},
+		{"id": "pack-animations", "title": "Pack animations", "about": "Moving parts in a model pack", "path": "docs/PACK-ANIMATIONS.md"},
+		{"id": "writing-addons", "title": "Writing add-ons", "about": "Everything an add-on can do, for whoever writes one", "path": "docs/ADDONS.md", "file": "ADDONS.md"}
+	]},
+	{"group": "For developers", "folded": true, "minor": true, "docs": [
+		{"page": "bridge"},
+		{"page": "protocol"},
+		{"page": "native"},
+		{"page": "testing"},
+		{"id": "running", "title": "Every option", "about": "Start options, servers and tests, in detail", "path": "docs/RUNNING.md"},
+		{"id": "contributing", "title": "Contributing", "about": "Working on Zenith itself", "path": "CONTRIBUTING.md"}
+	]},
+	{"group": "About Zenith", "folded": true, "minor": true, "docs": [
+		{"id": "roadmap", "title": "Roadmap", "about": "Where Zenith is going", "path": "docs/ROADMAP.md"},
+		{"id": "launcher-privacy", "title": "The launcher and the internet", "about": "Everything it asks for or sends, and when", "path": "launcher/docs/PRIVACY.md", "builtin": "res://data/launcher-privacy.md"},
+		{"id": "licensing", "title": "Licences", "about": "What may be done with Zenith and its parts", "path": "LICENSING.md", "file": "LICENSING.md"},
+		{"id": "credits", "title": "Credits", "about": "Who made what", "path": "CREDITS.md", "file": "CREDITS.md"}
+	]}
+]

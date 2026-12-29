@@ -1,0 +1,43 @@
+{
+  "id": "cargo-ships-models",
+  "kind": "addon",
+  "name": "Cargo Ships Models (placeholder)",
+  "author": "Zenith",
+  "team": true,
+  "summary": "Ships, boats, buoys, the port, ship pumps, the rail bridge, the oil rig and the floating pole.",
+  "description": "3D models Zenith shows for this mod's things, made by Zenith as placeholders:\n\n- The cargo ship, the tanker, the boats and the indicator lights\n- The port, buoys, ship pumps, the rail bridge and waterways\n- The oil rig and the floating electric pole of its companion mods\n\nThey hold nothing of the mod itself: no picture, sound or code. Get the mod in Factorio or on the mod portal.",
+  "licence": "GPL-3.0",
+  "homepage": "https://github.com/Zenith-3D-Team/Zenith-Mod-Models",
+  "source": "https://github.com/Zenith-3D-Team/Zenith-Mod-Models",
+  "tags": [
+    "models"
+  ],
+  "pictures": [],
+  "made_for": [
+    {
+      "mod": "cargo-ships",
+      "title": "Cargo Ships",
+      "author": "schnurrebutz (rude_grass)",
+      "licence": "GNU GPLv3"
+    },
+    {
+      "mod": "cargo-ships-graphics",
+      "title": "Cargo Ships Graphics",
+      "author": "schnurrebutz (rude_grass)",
+      "licence": "GNU LGPLv3"
+    },
+    {
+      "mod": "cargo-ships-oil-rig",
+      "title": "Cargo Ships: Oil Rig",
+      "author": "robot256",
+      "licence": "GNU GPLv3"
+    },
+    {
+      "mod": "cargo-ships-floating-electric-pole",
+      "title": "Cargo Ships: Floating Electric Pole",
+      "author": "robot256",
+      "licence": "GNU GPLv3"
+    }
+  ],
+  "versions": []
+}

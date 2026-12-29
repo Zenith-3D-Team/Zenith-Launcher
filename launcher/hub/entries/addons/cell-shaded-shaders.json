@@ -1,0 +1,28 @@
+{
+  "id": "cell-shaded-shaders",
+  "kind": "addon",
+  "name": "Cell Shaded shaders",
+  "author": "Zenith",
+  "team": true,
+  "summary": "A comic-book look: ink outlines, flat bands of light, hatched shadows.",
+  "description": "A look drawn like a comic, made of shaders alone.\n\n- Ink outlines of varying weight\n- Light in flat steps instead of smooth shades\n- Shadows hatched with lines that stay on the ground as you move\n\nSwitched off, Zenith's Factorio look comes back.",
+  "licence": "GPL-3.0",
+  "homepage": "https://github.com/Zenith-3D-Team/Zenith-Cell-Shaded-Shaders",
+  "source": "https://github.com/Zenith-3D-Team/Zenith-Cell-Shaded-Shaders",
+  "tags": [
+    "look"
+  ],
+  "pictures": [],
+  "versions": [
+    {
+      "version": "0.1.0",
+      "url": "https://github.com/Zenith-3D-Team/Zenith-Cell-Shaded-Shaders/releases/download/v0.1.0/cell-shaded-shaders_0.1.0.zip",
+      "sha256": "24841fc41a638125c50044ddf0a68c29362ef20ff786c2be97a066662b79d489",
+      "size": 19638,
+      "released": "2026-12-03",
+      "zenith_min": "0.3.0",
+      "api": 1.7,
+      "changes": "First release in its own repository."
+    }
+  ]
+}
