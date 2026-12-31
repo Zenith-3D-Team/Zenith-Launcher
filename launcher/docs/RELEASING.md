@@ -24,8 +24,15 @@ in its `User-Agent`.
    and stops when the video player isn't in `player/bin/`. `--without-player` builds the Windows package without it, for
    trying things out: videos open in the browser there, and the last line says so.
 
-The build writes `launcher/out/Zenith-Launcher-<version>-<platform>.zip` and prints each SHA-256. It scans the sources
-and the finished zip for private paths with `tools/release/leak_scan.py`; a hit stops it and deletes the zip.
+The build writes two zips for each system into `launcher/out/` and prints each SHA-256:
+
+- `Zenith-Launcher-<version>-<platform>.zip`, with the folder `Zenith-Launcher-<version>`: what launchers take when they
+  update themselves;
+- `Zenith-Launcher-<platform>.zip`, the same files in a folder `Zenith-Launcher`: what new players download. An update leaves
+  the folder's name as it is, so it has no number to go stale.
+
+It scans the sources and the finished zips for private paths with `tools/release/leak_scan.py`; a hit stops it and deletes
+the zip. `--plain <zip> ...` makes only the second kind, from a zip that is there, a published one too.
 
 6. Unpack the Windows zip in an empty folder on a computer that hasn't had the launcher, start it, install a version of
    Zenith and play a world.
@@ -72,15 +79,17 @@ The tag is `v<version>` there, on a commit that has these sources, and the relea
 ```
 gh release create v<version> --repo Zenith-3D-Team/Zenith-Launcher --verify-tag --latest \
   --title "Zenith Launcher <version>" --notes-file <notes> \
-  launcher/out/Zenith-Launcher-<version>-windows.zip launcher/out/Zenith-Launcher-<version>-linux.zip
+  launcher/out/Zenith-Launcher-<version>-windows.zip launcher/out/Zenith-Launcher-<version>-linux.zip \
+  launcher/out/Zenith-Launcher-windows.zip launcher/out/Zenith-Launcher-linux.zip
 ```
 
-Each release of Zenith carries the newest launcher's zips too, the same files under the same names
+Each release of Zenith carries the newest launcher's zips too, all four under the same names
 (`gh release download --repo Zenith-3D-Team/Zenith-Launcher --pattern "*.zip"`). A newer launcher in between isn't added to older
 pages of Zenith: whoever gets an older one there is told at its first look for updates. Neither the launcher nor Zenith's own
 update check takes such a zip for the game.
 
-The notes are [RELEASE-NOTES.md](RELEASE-NOTES.md) without its title. Put the SHA-256 of each zip in them. Keep them short: a line
+The notes are [RELEASE-NOTES.md](RELEASE-NOTES.md) without its title. Put the SHA-256 of each zip in them, and link new players to the zips
+without a number. Keep them short: a line
 for each thing a player notices.
 
 ## Tell players
@@ -92,7 +101,8 @@ the launchers out there look for, so **never change**:
   there only. GitHub passes a renamed one on, but a launcher doesn't take a file from another address, and the old name can be taken
   by somebody else;
 - the tag, `v` and three numbers, higher than the last one; no draft and no pre-release;
-- the zip's name, `Zenith-Launcher-<version>-windows.zip` or `-linux.zip`, attached to that release. A system without a zip is told nothing;
+- the zip's name, `Zenith-Launcher-<version>-windows.zip` or `-linux.zip`, attached to that release. A system without a zip is told
+  nothing. The zip without a number beside it is for new players only: launchers don't look at it;
 - its SHA-256, which GitHub works out for every file it is given. Without it there is only **Get launcher**, which opens the page;
 - one folder in the zip, `Zenith-Launcher-<version>`, without folders in it, and in it the program under its name and
   `Zenith-Launcher-files.txt`, which the build writes and checks;

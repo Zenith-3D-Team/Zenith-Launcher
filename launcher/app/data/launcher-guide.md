@@ -5,7 +5,7 @@ one window. Zenith is a 3D client for Factorio 2.1. You need your own copy of Fa
 
 ## Installing
 
-1. Download `Zenith-Launcher-<version>-windows.zip` (or `-linux.zip`) from
+1. Download `Zenith-Launcher-windows.zip` (or `-linux.zip`) from
    [the launcher's page](https://github.com/Zenith-3D-Team/Zenith-Launcher/releases/latest). Zenith's own releases have it too.
 2. Unpack it anywhere you like.
 3. Run `Zenith-Launcher.exe`, or `Zenith-Launcher.x86_64` on Linux.
@@ -240,7 +240,9 @@ packs in use: when two of them have a model for the same thing, the top one wins
 **Available** are the rest. A pack you switch on goes to the top of **Selected**. A pack that goes with an add-on's look, as
 Cozy's and Grim Industrial's do, is in the lists only while that add-on is installed and on; a line at the end names those that
 aren't. Their place and switch are kept meanwhile. With Zenith 0.3.3 and its setting **Model packs follow look** off, such a
-pack stays in the list while it is on, because Zenith goes on using it. **Community** is for packs that others
+pack stays in the list while it is on, because Zenith goes on using it. The packs for Factorio's mods are under a **Mods** button in each list,
+closed until you press it. Opened, each is at its own place in the order; closed, **Up** and **Down** on another pack step
+over all of them. **Community** is for packs that others
 made. It is still a work in progress, and there are none yet. A pack there that you have, but whose add-on is off, says
 "Installed, waits for its add-on". Packs belong to one Zenith version's folder; the launcher copies yours along when it installs a
 newer version.
@@ -256,15 +258,21 @@ gloss its maker gave it. With it off it is matt, like Factorio's pictures. Hold 
 with the settings, close Zenith first.
 
 **Mods** has models for popular Factorio mods, with a picture of each. They are unofficial placeholders that Zenith makes:
-the mods' authors neither made nor approved them. Each names the mod and its author, and the mod's name opens its page on
-Factorio's mod portal. You get the mod itself there or in the game; the models hold nothing of it. They need Zenith 0.3.4
-or newer.
+the mods' authors neither made nor approved them. Each names the mod, its author and the artists it credits, and the mod's
+name opens its page on Factorio's mod portal. You get the mod itself there or in the game; the models hold nothing of it.
+Everyone's names and the mod's licence are in the pack, and the source of each pack is beside it on GitHub. They need Zenith
+0.3.4 or newer.
 
-Each says its version and size. **Install** adds it switched off, and the switch beside it turns it on. **Update** shows when
-there is a newer version, and keeps the switch as it was. **Uninstall** moves it to the recycle bin and asks first. "Not
-released yet" means that there is nothing to install so far. "Installed, but needs Zenith 0.3.4 or newer" means that nothing
-is wrong with it: the Zenith you have chosen is older. **Check for updates** asks GitHub, where all of them are with
-every credit; choose **Automatically** in Settings and the launcher does it when you open the page.
+Each is a model pack like any other: it is on once it is installed, and has its place in the order under **Installed**. Each
+says its version and size. **Install** puts it in the `models` folder of the Zenith you have chosen, and the switch beside it
+turns it off and on. **Update** shows when there is a newer version, and keeps the switch and the place in the order as they
+were. **Uninstall** moves it to the recycle bin and asks first. "Not released yet" means that there is nothing to install so
+far. **Check for updates** asks GitHub, where all of them are with every credit; choose **Automatically** in Settings and the launcher does it when you open the page.
+
+Until you have looked at this list once, and again when models come out that you haven't seen, **Model packs** in the list of
+pages and its **Mods** tab have an orange dot, and the **Play** page has a card with **See the models**, which opens the list (after the one
+about a newer Zenith, when there is one). New ones have **New** on them until you leave it. Once you have seen the list the dots are gone, and **Not now** takes them away too.
+The launcher learns of new models when it looks for them, as said above, and keeps which ones you were shown in its own settings.
 
 Those for mods you have come first and say "In your Factorio", and **Only my mods** hides the others. For that the launcher
 looks at the names of the files in Factorio's `mods` folder. A mod counts when it is there, switched on or not.

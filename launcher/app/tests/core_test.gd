@@ -214,6 +214,11 @@ func _parse_releases() -> void:
 		check((Releases.parse_launcher([release], "windows")["asset"] as Dictionary).is_empty(), "nothing to update with, only the page: %s" % [wrong])
 	var first: Dictionary = Releases.parse_launcher([one.call("v0.3.0", both), one.call("v1.0.0", both), one.call("v0.10.9", both)], "windows")
 	check(first["version"] == "1.0.0" and first["asset"]["name"] == "Zenith-Launcher-1.0.0-windows.zip", "1.0.0 is the newest beside the versions before it")
+	var plain: Dictionary = one.call("v1.0.0", both)  # beside the zips for new players, whose names have no number
+	for system: String in both:
+		(plain["assets"] as Array).push_front({"name": "Zenith-Launcher-%s.zip" % system, "size": 45, "digest": "sha256:" + "ef".repeat(32), "browser_download_url": page + "download/v1.0.0/Zenith-Launcher-%s.zip" % system})
+	for system: String in both:
+		check(str(Releases.parse_launcher([plain], system)["asset"]["name"]) == "Zenith-Launcher-1.0.0-%s.zip" % system, "the zip without a number is never taken for an update: " + system)
 	for before: String in ["0.1.0", "0.2.0", "0.2.9", "0.3.0", "0.10.9"]:
 		check(Content.compare_versions("1.0.0", before) > 0 and Content.compare_versions(before, "1.0.0") < 0, "launcher %s is offered 1.0.0, and 1.0.0 isn't offered it" % before)
 	check(Content.compare_versions("1.0.0", "1.0.0") == 0 and Content.compare_versions("1.0.1", "1.0.0") > 0, "1.0.0 isn't offered itself, but 1.0.1")

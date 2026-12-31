@@ -1,11 +1,11 @@
-"""The pictures of the Model packs page's Mods list: launcher/app/assets/mods/<add-on id>.webp, and <add-on id>-card.webp for its card;
+"""The pictures of the Model packs page's Mods list: launcher/app/assets/mods/<pack id>.webp, and <pack id>-card.webp for its card;
 and placeholder-bar.webp, the PLACEHOLDER bar the launcher puts above a card's picture.
 
   python launcher/tools/mod_pictures.py --clones <the clone of Zenith-Mod-Models>/packs
 
-Each is the add-on's own preview (pack.json `preview`), made by Zenith's model tools and GPL-3.0 as the add-on is, smaller.
+Each is the pack's own preview (pack.json `preview`), made by Zenith's model tools and GPL-3.0 as the pack is, smaller.
 Its preview has the bar on it already, put there by the repository's banner.py; one without it is refused here.
-Run it again when an add-on's preview changed. Needs Pillow.
+Run it again when a pack's preview changed. Needs Pillow.
 """
 
 import argparse
@@ -17,7 +17,7 @@ import sys
 from PIL import Image
 
 LAUNCHER = pathlib.Path(__file__).resolve().parents[1]
-ENTRIES = LAUNCHER / "hub" / "entries" / "addons"
+ENTRIES = LAUNCHER / "hub" / "entries" / "packs"
 OUT = LAUNCHER / "app" / "assets" / "mods"
 WIDEST = 800
 CARD = (690, 300)
@@ -58,10 +58,8 @@ def main() -> int:
     ap.add_argument("--clones", type=pathlib.Path, required=True)
     args = ap.parse_args()
     folders = {}
-    for manifest in args.clones.glob("*/addon.json"):
-        said = json.loads(manifest.read_text(encoding="utf-8-sig"))
-        if said.get("model_pack"):
-            folders[said["id"]] = manifest.parent / said["model_pack"]
+    for info in args.clones.glob("*/models/pack.json"):
+        folders[json.loads(info.read_text(encoding="utf-8-sig")).get("id", "")] = info.parent
     sys.dont_write_bytecode = True
     sys.path.insert(0, str(args.clones.resolve().parent))
     banner = importlib.import_module("banner")

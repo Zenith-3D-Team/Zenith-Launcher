@@ -1,5 +1,5 @@
 extends "res://tests/community_test.gd"
-## The models for Factorio's mods from their repository's releases (scripts/core/mod_models.gd, catalog.gd, addons.gd) and
+## The models for Factorio's mods from their repository's releases (scripts/core/mod_models.gd, catalog.gd, packs.gd) and
 ## the Model packs page's Mods tab, against a pretended GitHub in this process. Started as community_test.gd is. With
 ## --dist=<folder> it installs every zip in there too: what the repository's build.py made for a release.
 
@@ -35,7 +35,7 @@ func _run() -> void:
 	key = crypto.generate_rsa(2048)
 	key.save(scratch + "/catalog_key.pub", true)
 	catalog.shipped_file = scratch + "/shipped.json"
-	text(catalog.shipped_file, JSON.stringify(list_of(5, [_made_for("ships-models", "Ships"), _made_for("drones-models", "Drones")])))
+	text(catalog.shipped_file, JSON.stringify(list_of(5, [], {"packs": [_made_for("ships-models", "Ships"), _made_for("drones-models", "Drones")]})))
 	catalog.load_kept()
 	var models := catalog.mod_models
 	models._known = false
@@ -47,13 +47,15 @@ func _run() -> void:
 	root.add_child(player)
 	shelf = (load("res://scripts/ui/shelf.gd") as GDScript).new()
 	player.add_child(shelf)
-	shelf.call("start", player, "mod", addons)
+	shelf.call("start", player, "mod", packs)
 	await _nothing_out()
 	await _first_release()
 	await _by_itself()
 	await _update()
 	await _more_copies()
+	await _was_an_addon()
 	_only_the_repository()
+	_its_own_minimum()
 	await _new_pack()
 	await _taken_out()
 	await _refused()
@@ -69,17 +71,17 @@ func _run() -> void:
 # --- making things ---------------------------------------------------------------------------------------------------
 
 func _made_for(id: String, title: String) -> Dictionary:
-	return entry(id, [], "addon", {"name": title + " Models (placeholder)", "team": true,
+	return entry(id, [], "pack", {"name": title + " Models (placeholder)", "team": true,
 		"made_for": [{"mod": title, "title": title, "author": "Klonan", "licence": "MIT"}]})
 
 
 ## A pack's zip as the repository's build.py makes it, at a release's address, and what GitHub says of it.
-func _asset(tag: String, id: String, version: String, more := {}, manifest := {}, name := "") -> Dictionary:
+func _asset(tag: String, id: String, version: String, more := {}, info := {}, name := "") -> Dictionary:
 	var file := name if name != "" else "%s_%s.zip" % [id, version]
 	var path := "mods/releases/download/%s/%s" % [tag, file]
-	var m := {"id": id, "name": id.capitalize(), "version": version, "api": 1.91, "author": "unjustodin", "model_pack": "models", "recommends_for": ["Ships"]}
-	m.merge(manifest, true)
-	var files := {id + "/addon.json": JSON.stringify(m), id + "/LICENSE": "GPL", id + "/README.md": "x", id + "/models/pack.json": "{}", id + "/models/boat.glb": "glTF " + version}
+	var m := {"id": id, "name": id.capitalize(), "version": version, "author": "unjustodin", "for_mods": ["Ships"], "zenith_min": "0.3.4"}
+	m.merge(info, true)
+	var files := {id + "/pack.json": JSON.stringify(m), id + "/LICENSE.txt": "GPL", id + "/README.md": "x", id + "/boat.glb": "glTF " + version}
 	files.merge(more, true)
 	zip(scratch + "/site/" + path, files)
 	return {"name": file, "size": FileAccess.get_size(scratch + "/site/" + path), "state": "uploaded",
@@ -127,7 +129,7 @@ func _press(name: String, button: String) -> void:
 	for b: Button in _card_of(name).find_children("*", "Button", true, false):
 		if b.text == button:
 			b.pressed.emit()
-	while not addons._busy.is_empty():
+	while not packs._busy.is_empty():
 		await process_frame
 	for i in 3:
 		await process_frame
@@ -135,12 +137,23 @@ func _press(name: String, button: String) -> void:
 
 
 func _files() -> Array:
-	return Array(DirAccess.get_files_at(Paths.user_addons_dir())) if DirAccess.dir_exists_absolute(Paths.user_addons_dir()) else []
+	return Array(DirAccess.get_files_at(packs.folder())) if DirAccess.dir_exists_absolute(packs.folder()) else []
+
+
+## The packs of the Installed list in their order, without the built-in ones.
+func _order() -> Array:
+	return ids(packs.list()).filter(func(id: String) -> bool: return not id.begins_with("builtin:"))
+
+
+func _in_the_bin(end: String) -> bool:
+	return Array(DirAccess.get_files_at(scratch + "/bin")).any(func(f: String) -> bool: return f.ends_with(end))
 
 
 # --- the checks ------------------------------------------------------------------------------------------------------
 
 func _reading() -> void:
+	same("a release's file by its name", ["ks-power-models_0.2.0.zip", "KS-Power-Models_1.10.zip", "ks-power-models.zip", "ks-power-models_0.2.0 (1).zip", "my-ks-power-models_0.2.0.zip", "ks-power-models_mine_0.2.0.zip", "ks-power-models_0.2.0-source.zip"].map(
+		func(f: String) -> bool: return Content.is_release_file(f, "ks-power-models")), [true, true, false, false, false, false, false])
 	var at := "https://github.com/Zenith-3D-Team/Zenith-Mod-Models/releases/"
 	var file := func(tag: String, name: String, more := {}) -> Dictionary:
 		var a := {"name": name, "size": 10, "digest": "sha256:" + "a".repeat(64), "browser_download_url": at + "download/" + tag + "/" + name}
@@ -198,22 +211,22 @@ func _first_release() -> void:
 	await _press_check()
 	var words := _words(_card_of("Ships"))
 	check("this Zenith is too old for them: version, size and what it needs", words.contains("Version 0.1.0 · ") and words.contains("KB") and words.contains("Needs Zenith 0.3.4 or newer; you have 0.3.3.") and not words.contains("Install"), words)
-	((app.installs as Installs).now as Dictionary)["version"] = "0.3.4"
+	DirAccess.make_dir_recursive_absolute(scratch + "/versions/0.3.4")
+	((app.installs as Installs).now as Dictionary).merge({"version": "0.3.4", "dir": scratch + "/versions/0.3.4"}, true)
 	shelf.call("_refresh")
 	words = _words(_card_of("Ships"))
 	check("a new pack can be installed", words.contains("Version 0.1.0 · ") and words.contains("Install") and not words.contains(SAYS), words)
 	check("one that isn't in the release can't", _words(_card_of("Drones")).contains(SAYS) and not _buttons(_card_of("Drones")).has("Install"))
 	check("the page with all of them can be opened", (shelf.get("_all_packs") as Control).visible)
 	await _press("Ships", "Install")
-	same("it installs, and is off", [player.told, _files(), addons.item("ships-models")["on"], addons.item("ships-models")["problem"]],
-		[["good: Ships Models (placeholder) is installed and off. Switch it on here."], ["ships-models_0.1.0.zip"], false, ""])
+	same("it installs in the models folder, and is on", [player.told, _files(), packs.item("ships-models")["on"], packs.item("ships-models")["problem"], addons.list()],
+		[["good: Ships Models (placeholder) is installed and on. Its place in the order is under Installed."], ["ships-models.zip"], true, "", []])
 	words = _words(_card_of("Ships"))
-	check("its card says so", _says("Ships", ["Version 0.1.0 · added by you", "Off"]), words)
+	check("its card says so", _says("Ships", ["Version 0.1.0 · added by you", "On"]), words)
 	same("with Uninstall", _buttons(_card_of("Ships")), ["Uninstall"])
-	(_card_of("Ships").find_children("*", "CheckButton", true, false)[0] as CheckButton).button_pressed = true
+	(_card_of("Ships").find_children("*", "CheckButton", true, false)[0] as CheckButton).button_pressed = false
 	shelf.call("_refresh")
-	check("its switch works", bool(addons.item("ships-models")["on"]) and _says("Ships", ["Version 0.1.0 · added by you", "On"]))
-	check("the player's own copy counts as the team's", addons.is_team(addons.item("ships-models")))
+	check("its switch works", not bool(packs.item("ships-models")["on"]) and _says("Ships", ["Version 0.1.0 · added by you", "Off"]))
 
 
 ## In automatic mode: when the page is shown, and not again in half an hour.
@@ -236,37 +249,97 @@ func _update() -> void:
 	_github([_release("v2", [_asset("v2", "ships-models", "0.2.0"), _asset("v2", "drones-models", "0.1.0")]), _release("v1", [_asset("v1", "ships-models", "0.1.0")])])
 	await _press_check()
 	var words := _words(_card_of("Ships"))
-	check("a newer version is offered", _says("Ships", ["Version 0.1.0 · added by you", "0.2.0 is newer", "On"]), words)
+	check("a newer version is offered", _says("Ships", ["Version 0.1.0 · added by you", "0.2.0 is newer", "Off"]), words)
 	same("with Update beside Uninstall", _buttons(_card_of("Ships")), ["Update", "Uninstall"])
-	same("the Add-ons page knows it too", str((addons.item("ships-models")["update"] as Dictionary).get("id", "")), "ships-models")
+	same("the Installed list knows it too", str((packs.item("ships-models")["update"] as Dictionary).get("id", "")), "ships-models")
 	await _press("Ships", "Update")
-	same("it is updated, and on as before", [player.told, _files(), addons.item("ships-models")["version"], addons.item("ships-models")["on"]],
-		[["good: Ships Models (placeholder) 0.2.0 is installed."], ["ships-models_0.2.0.zip"], "0.2.0", true])
-	check("the old one is in the recycle bin", Array(DirAccess.get_files_at(scratch + "/bin")).any(func(f: String) -> bool: return f.ends_with("ships-models_0.1.0.zip")))
+	same("it is updated, and off as before", [player.told, _files(), packs.item("ships-models")["version"], packs.item("ships-models")["on"]],
+		[["good: Ships Models (placeholder) 0.2.0 is installed."], ["ships-models.zip"], "0.2.0", false])
+	check("the old one is in the recycle bin", _in_the_bin("ships-models.zip"))
 	same("and nothing is left to do", _buttons(_card_of("Ships")), ["Uninstall"])
 
 
-## An older zip that can't be moved stays beside the new one, and a player can have a folder of their own with the same id:
-## Uninstall takes them all, so its question names them.
+## A pack put in the models folder by hand has the name it was downloaded with: it counts, and an update takes its place.
 func _more_copies() -> void:
-	await _press("Drones", "Install")
-	addons.set_on("drones-models", true)
+	var by_hand := func(version: String) -> void:
+		_asset("v0", "drones-models", version)
+		DirAccess.copy_absolute(scratch + "/site/mods/releases/download/v0/drones-models_%s.zip" % version, packs.folder().path_join("drones-models_%s.zip" % version))
+		packs.emit_signal("changed")
+		shelf.call("_refresh")
+	by_hand.call("0.1.0")
+	check("put there by hand it is there, and is up to date", _says("Drones", ["Version 0.1.0 · added by you", "On"]) and _buttons(_card_of("Drones")) == ["Uninstall"], _words(_card_of("Drones")))
+	packs.set_order(["zip:ships-models.zip", "zip:drones-models_0.1.0.zip"] + ids(packs.list()).filter(func(id: String) -> bool: return id.begins_with("builtin:")))
+	packs.set_on("zip:drones-models_0.1.0.zip", false)
 	_github([_release("v2.1", [_asset("v2.1", "ships-models", "0.2.0"), _asset("v2.1", "drones-models", "0.2.0")])])
 	await _press_check()
-	Content.stuck = Paths.user_addons_dir().path_join("drones-models_0.1.0.zip")
+	same("an update is offered, in the Installed list too", [_buttons(_card_of("Drones")), str((packs.item("drones-models")["update"] as Dictionary).get("id", ""))], [["Update", "Uninstall"], "drones-models"])
+	await _press("Drones", "Update")
+	same("it takes the old one's place, name apart, and its switch", [player.told, _files(), _order(), packs.item("drones-models")["version"], packs.item("drones-models")["on"], _in_the_bin("drones-models_0.1.0.zip")],
+		[["good: Drones Models (placeholder) 0.2.0 is installed."], ["drones-models.zip", "ships-models.zip"], ["zip:ships-models.zip", "zip:drones-models.zip"], "0.2.0", false, true])
+	packs.remove("zip:drones-models.zip")
+
+	by_hand.call("0.1.0")
+	Content.stuck = packs.folder().path_join("drones-models_0.1.0.zip")
 	await _press("Drones", "Update")
 	Content.stuck = ""
 	check("an old zip that can't be moved: said, and the new one is there", player.told.size() == 1 and player.told[0].begins_with("bad: Drones Models (placeholder) 0.2.0 is installed, but the older one is still there: ") \
-		and _files() == ["drones-models_0.1.0.zip", "drones-models_0.2.0.zip", "ships-models_0.2.0.zip"], [player.told, _files()])
-	same("the newer one counts, on as before, and nothing is left to update", [addons.item("drones-models")["version"], addons.item("drones-models")["on"], _buttons(_card_of("Drones"))], ["0.2.0", true, ["Uninstall"]])
-	var mine := Paths.user_addons_dir().path_join("my drones")
-	text(mine + "/addon.json", JSON.stringify({"id": "drones-models", "name": "Mine", "version": "0.0.1", "api": 1.91, "model_pack": "models"}))
-	text(mine + "/models/pack.json", "{}")
-	addons.emit_signal("changed")
+		and _files() == ["drones-models.zip", "drones-models_0.1.0.zip", "ships-models.zip"], [player.told, _files()])
+	same("the new one counts, and nothing is left to update", [packs.item("drones-models")["version"], _buttons(_card_of("Drones"))], ["0.2.0", ["Uninstall"]])
+	packs.remove("zip:drones-models.zip")
+	packs.remove("zip:drones-models_0.1.0.zip")
+
+	# Somebody's own pack, in a folder or of another name, is never taken.
+	text(packs.folder() + "/my drones/pack.json", JSON.stringify({"id": "drones-models", "name": "Mine", "version": "9.0.0"}))
+	text(packs.folder() + "/my drones/drone.glb", "x")
+	zip(packs.folder() + "/drones-models-mine.zip", {"pack.json": JSON.stringify({"id": "drones-models", "name": "Mine too", "version": "9.0.0"}), "drone.glb": "x"})
+	packs.emit_signal("changed")
 	shelf.call("_refresh")
-	await _press("Drones", "Uninstall")
-	check("Uninstall says how many copies go, and names them", player.said.contains("There are 3 copies, and all of them go: the folder my drones, drones-models_0.1.0.zip, drones-models_0.2.0.zip."), player.said)
-	check("and all are in the recycle bin", _files() == ["ships-models_0.2.0.zip"] and not DirAccess.dir_exists_absolute(mine) and addons.item("drones-models").is_empty(), _files())
+	await _press("Drones", "Install")
+	check("a pack of the player's own stays", player.told.size() == 1 and _files() == ["drones-models-mine.zip", "drones-models.zip", "ships-models.zip"] and FileAccess.file_exists(packs.folder() + "/my drones/drone.glb"), [player.told, _files()])
+	for id: String in ["zip:drones-models.zip", "zip:drones-models-mine.zip", "dir:my drones"]:
+		packs.remove(id)
+	shelf.call("_refresh")
+
+
+## The packs were add-ons before their first release. Installing one takes that out, so that nothing is there twice: its own
+## zip with models only, never a program or somebody's folder of the same id.
+func _was_an_addon() -> void:
+	var dir := Paths.user_addons_dir()
+	var old := {"entry": null, "model_pack": "models", "recommends_for": ["Drones"], "api": 1.91}
+	addon_zip(dir + "/drones-models_0.0.9.zip", "drones-models", "0.0.9", old, {"drones-models/models/drone.glb": "x"})
+	addon_zip(dir + "/weather_1.0.0.zip", "weather", "1.0.0")
+	addons.set_on("drones-models", true)
+	addons.set_on("weather", true)
+	packs.set_order(["addon:drones-models", "zip:ships-models.zip"] + ids(packs.list()).filter(func(id: String) -> bool: return id.begins_with("builtin:")))
+	same("as an add-on it is in the order", _order(), ["addon:drones-models", "zip:ships-models.zip"])
+	await _press("Drones", "Install")
+	same("installed as a pack: it has the add-on's place, and the add-on is gone", [player.told, _order(), ids(addons.list()), _in_the_bin("drones-models_0.0.9.zip"), zenith.has_value("addons", "drones-models")],
+		[["good: Drones Models (placeholder) is installed and on. Its place in the order is under Installed."], ["zip:drones-models.zip", "zip:ships-models.zip"], ["weather"], true, false])
+	check("no other add-on is touched", bool(addons.item("weather")["on"]))
+	packs.remove("zip:drones-models.zip")
+
+	addon_zip(dir + "/drones-models_0.1.0.zip", "drones-models", "0.1.0", {"model_pack": "models"}, {"drones-models/models/drone.glb": "x"})
+	text(dir + "/my drones/addon.json", JSON.stringify({"id": "drones-models", "name": "Mine", "version": "0.0.1", "api": 1.91, "model_pack": "models"}))
+	text(dir + "/my drones/models/drone.glb", "x")
+	addon_zip(dir + "/my-drones.zip", "drones-models", "0.0.2", old, {"drones-models/models/drone.glb": "x"})
+	addons.set_on("drones-models", true)
+	shelf.call("_refresh")
+	await _press("Drones", "Install")
+	check("one with a program stays, and a folder and a zip of another name too", _files().has("drones-models.zip") and FileAccess.file_exists(dir + "/my-drones.zip") and FileAccess.file_exists(dir + "/drones-models_0.1.0.zip") and FileAccess.file_exists(dir + "/my drones/models/drone.glb") and bool(addons.item("drones-models")["on"]), [player.told, _files()])
+	DirAccess.remove_absolute(dir + "/drones-models_0.1.0.zip")
+	addons.uninstall("drones-models")
+	packs.remove("zip:drones-models.zip")
+
+	addon_zip(dir + "/drones-models_0.1.0.zip", "drones-models", "0.1.0", old, {"drones-models/models/drone.glb": "x"})
+	Content.stuck = dir + "/drones-models_0.1.0.zip"
+	shelf.call("_refresh")
+	await _press("Drones", "Install")
+	Content.stuck = ""
+	check("an add-on that can't be moved: said", player.told.size() == 1 and player.told[0].begins_with("bad: Drones Models (placeholder) 0.2.0 is installed, but the add-on it was before is still there: "), player.told)
+	addons.uninstall("drones-models")
+	addons.uninstall("weather")
+	packs.remove("zip:drones-models.zip")
+	shelf.call("_refresh")
 
 
 ## A list can't send a pack's download anywhere else, not even a signed one.
@@ -276,11 +349,26 @@ func _only_the_repository() -> void:
 	var boats := _made_for("boats-models", "Boats")
 	for e: Dictionary in [ships, boats]:
 		e["versions"] = [{"version": "9.0.0", "url": "https://example.org/x.zip", "sha256": "0".repeat(64), "size": 5, "released": "2030-01-01", "changes": ""}]
-	catalog._data = Catalog._clean(list_of(5, [ships, boats]))
-	var got := catalog.entry("addon", "ships-models")
+	catalog._data = Catalog._clean(list_of(5, [], {"packs": [ships, boats]}))
+	var got := catalog.entry("pack", "ships-models")
 	same("a list's own version of a pack doesn't count", [got["latest"]["version"], (got["versions"] as Array).size(), str(got["latest"]["url"]).begins_with(site.url("mods/"))], ["0.2.0", 1, true])
-	got = catalog.entry("addon", "boats-models")
+	got = catalog.entry("pack", "boats-models")
 	same("nor when the repository doesn't have it", [got["latest"], got["versions"], got["why"]], [{}, [], SAYS])
+	catalog._data = before
+
+
+## A pack that needs a newer Zenith than the others says so in its entry; the others keep theirs.
+func _its_own_minimum() -> void:
+	var before := catalog._data
+	for one: Array in [["0.4.0", "0.4.0"], ["0.3.0", ModModels.SINCE], ["", ModModels.SINCE]]:
+		var ships := _made_for("ships-models", "Ships")
+		if one[0] != "":
+			ships["zenith_min"] = one[0]
+		catalog._data = Catalog._clean(list_of(5, [], {"packs": [ships, _made_for("drones-models", "Drones")]}))
+		var got := catalog.entry("pack", "ships-models")
+		same("zenith_min \"%s\": it needs %s, the other pack still %s" % [one[0], one[1], ModModels.SINCE],
+			[got["versions"][0]["zenith_min"], catalog.entry("pack", "drones-models")["versions"][0]["zenith_min"]], [one[1], ModModels.SINCE])
+		same("and is offered only if this Zenith is new enough", [(got["latest"] as Dictionary).is_empty(), str(got["why"]).begins_with("Needs Zenith 0.4.0 or newer")], [one[0] == "0.4.0", one[0] == "0.4.0"])
 	catalog._data = before
 
 
@@ -288,31 +376,32 @@ func _only_the_repository() -> void:
 func _new_pack() -> void:
 	_github([_release("v3", [_asset("v3", "ships-models", "0.2.0"), _asset("v3", "drones-models", "0.1.0"), _asset("v3", "warehouse-models", "0.1.0")])])
 	await _press_check()
-	check("one no list knows isn't shown", _card_of("Warehouse") == null and catalog.entry("addon", "warehouse-models").is_empty())
+	check("one no list knows isn't shown", _card_of("Warehouse") == null and catalog.entry("pack", "warehouse-models").is_empty())
 	catalog.test_url = site.url("v1/catalog.json")
 	catalog.test_key = scratch + "/catalog_key.pub"
 	catalog.load_kept()
-	publish(list_of(6, [_made_for("ships-models", "Ships"), _made_for("drones-models", "Drones"), _made_for("warehouse-models", "Warehouse")]), key)
+	publish(list_of(6, [], {"packs": [_made_for("ships-models", "Ships"), _made_for("drones-models", "Drones"), _made_for("warehouse-models", "Warehouse")]}), key)
 	await _press_check()
 	check("with a signed catalogue it appears, without a new launcher", _card_of("Warehouse") != null and _buttons(_card_of("Warehouse")) == ["Install"], player.told)
 	await _press("Warehouse", "Install")
-	check("and installs", _files().has("warehouse-models_0.1.0.zip"), player.told)
+	check("and installs", _files().has("warehouse-models.zip"), player.told)
 
 
 func _taken_out() -> void:
 	await _press("Warehouse", "Uninstall")
-	check("Uninstall asks first", player.said.begins_with("Uninstall Warehouse Models? | It goes to the recycle bin.") and not player.said.contains("Its settings"), player.said)
-	same("and takes it out", [player.told, _files(), addons.item("warehouse-models")], [["good: Warehouse Models is uninstalled."], ["ships-models_0.2.0.zip"], {}])
+	check("Uninstall asks first", player.said.begins_with("Uninstall Warehouse Models? | The pack goes to the recycle bin.") and not player.said.contains("again"), player.said)
+	same("and takes it out", [player.told, _files(), packs.item("warehouse-models")], [["good: Warehouse Models is uninstalled."], ["ships-models.zip"], {}])
 	same("it can be installed again", _buttons(_card_of("Warehouse")), ["Install"])
 	# The next release is without the ships.
 	_github([_release("v4", [_asset("v4", "drones-models", "0.1.0"), _asset("v4", "warehouse-models", "0.1.0")])])
 	await _press_check()
 	var words := _words(_card_of("Ships"))
-	check("a pack that is taken out stays where it is installed", _says("Ships", ["Version 0.2.0 · added by you", "On"]) and _buttons(_card_of("Ships")) == ["Uninstall"] and _files() == ["ships-models_0.2.0.zip"], words)
+	check("a pack that is taken out stays where it is installed", _says("Ships", ["Version 0.2.0 · added by you", "Off"]) and _buttons(_card_of("Ships")) == ["Uninstall"] and _files() == ["ships-models.zip"], words)
 	await _press("Ships", "Uninstall")
+	check("Uninstall says that there is no way back yet", player.said.contains("It can't be installed again from the launcher yet."), player.said)
 	words = _words(_card_of("Ships"))
 	check("and isn't offered any more", words.contains(SAYS) and _buttons(_card_of("Ships")).is_empty() and _files().is_empty(), words)
-	check("its switch is forgotten with it", not zenith.has_value("addons", "ships-models"))
+	check("its place and its switch are forgotten with it", not (packs.saved_order() + packs.saved_off()).has("zip:ships-models.zip"))
 
 
 func _refused() -> void:
@@ -322,33 +411,31 @@ func _refused() -> void:
 	await _press_check()
 	await _press_refused("a wrong SHA-256")
 	var n := 0
-	for wrong: Array in [["a program", {}, {"entry": "main.gd"}, "it is a program"], ["a native one", {}, {"native_entry": "x"}, "it is a program"],
-			["a script nobody names", {"ships-models/models/x.gd": "extends Node"}, {}, "(ships-models/models/x.gd)"], ["a library", {"ships-models/models/a.dll": "MZ"}, {}, "a.dll"],
-			["a scene", {"ships-models/models/a.tscn": "x"}, {}, "a.tscn"], ["a file without an ending", {"ships-models/models/run": "x"}, {}, "models/run"],
-			["no models", {}, {"model_pack": "nowhere"}, "missing"], ["models from elsewhere", {}, {"model_pack": "../x"}, "inside"], ["another pack", {}, {"id": "drones-models"}, "drones-models"],
-			["another version", {}, {"version": "2.0.0"}, "2.0.0"], ["a file for another folder", {"../evil.glb": "x"}, {}, "unsafe name"]]:
+	for wrong: Array in [["a script", {"ships-models/x.gd": "extends Node"}, {}, "(ships-models/x.gd)"], ["a library", {"ships-models/a.dll": "MZ"}, {}, "a.dll"],
+			["a scene", {"ships-models/a.tscn": "x"}, {}, "a.tscn"], ["a file without an ending", {"ships-models/run": "x"}, {}, "ships-models/run"],
+			["another pack", {}, {"id": "drones-models"}, "drones-models"], ["one that says no id", {}, {"id": null}, "ships-models"], ["another version", {}, {"version": "2.0.0"}, "isn't for version"], ["a file for another folder", {"../evil.glb": "x"}, {}, "unsafe name"]]:
 		n += 1
 		_github([_release("v6", [_asset("v6", "ships-models", "1.0.%d" % n, wrong[1], wrong[2])])])
 		await _press_check()
 		await _press_refused(wrong[0], wrong[3])
 	var path := scratch + "/site/mods/releases/download/v4/warehouse-models_0.1.0.zip"
-	var sizes: Dictionary = (load(Addons.ZIP_LISTS) as GDScript).call("zip_sizes", path)
-	same("a good one is one", Addons.models_problem(path, sizes), "")
-	sizes["warehouse-models/models/boat.glb"] = 3 * 1024 * 1024 * 1024
-	check("one that would fill the disk", Addons.models_problem(path, sizes).contains("room"))
-	check("one whose list can't be read", Addons.models_problem(path, {}) != "")
+	var sizes: Dictionary = (load(Packs.ZIP_LISTS) as GDScript).call("zip_sizes", path)
+	same("a good one is one", Packs.models_problem(path, "warehouse-models", sizes), "")
+	sizes["warehouse-models/boat.glb"] = 3 * 1024 * 1024 * 1024
+	check("one that would fill the disk", Packs.models_problem(path, "warehouse-models", sizes).contains("room"))
+	check("one whose list can't be read", Packs.models_problem(path, "warehouse-models", {}) != "")
 
 
 func _press_refused(what: String, why := "") -> void:
 	await _press("Ships", "Install")
 	var told := " ".join(PackedStringArray(player.told))
-	check("%s: refused" % what, _files().is_empty() and addons.item("ships-models").is_empty() and (why == "" or told.begins_with("bad: Ships Models (placeholder) wasn't installed") and told.contains(why)), [told, _files()])
+	check("%s: refused" % what, _files().is_empty() and packs.item("ships-models").is_empty() and (why == "" or told.begins_with("bad: Ships Models (placeholder) wasn't installed") and told.contains(why)), [told, _files()])
 
 
 func _real(dist: String) -> void:
 	var assets: Array = []
 	var entries: Array = []
-	for file in DirAccess.get_files_at(dist) if dist != "" else PackedStringArray():
+	for file: String in Array(DirAccess.get_files_at(dist)).filter(func(f: String) -> bool: return f.ends_with(".zip") and not f.ends_with("-source.zip")) if dist != "" else []:
 		var path := "mods/releases/download/v7/" + file
 		write(scratch + "/site/" + path, FileAccess.get_file_as_bytes(dist.path_join(file)))
 		assets.append({"name": file, "size": FileAccess.get_size(scratch + "/site/" + path), "digest": "sha256:" + FileAccess.get_sha256(scratch + "/site/" + path), "browser_download_url": site.url(path)})
@@ -358,13 +445,13 @@ func _real(dist: String) -> void:
 	_github([_release("v7", assets)])
 	await _press_check()
 	var before := catalog._data
-	catalog._data = Catalog._clean(list_of(1, entries))
-	for e: Dictionary in catalog.entries("addon"):
-		var why := await addons.install(e)
-		var m := addons.item(str(e["id"]))
-		check("%s installs: %s, for %s" % [e["id"], m.get("version"), m.get("for_mods")], why == "" and str(m["problem"]) == "" and bool(m["models_only"]) and not bool(m["on"]), [why, m])
-		addons.uninstall(str(e["id"]))
-	same("every zip of the release", catalog.entries("addon").size(), assets.size())
+	catalog._data = Catalog._clean(list_of(1, [], {"packs": entries}))
+	for e: Dictionary in catalog.entries("pack"):
+		var why := await packs.install(e)
+		var m := packs.item(str(e["id"]))
+		check("%s installs: %s %s" % [e["id"], m.get("name"), m.get("version")], why == "" and str(m["problem"]) == "" and bool(m["on"]) and str(m["own_id"]) == str(e["id"]) and str(m["licence"]) != "" and str(m["description"]) != "", [why, m])
+		packs.remove(str(m["id"]))
+	same("every zip of the release", [catalog.entries("pack").size(), _files()], [assets.size(), []])
 	catalog._data = before
 
 
@@ -389,11 +476,11 @@ func _no_connection() -> void:
 	next.mod_models.url = good
 	next.mod_models.page = catalog.mod_models.page
 	next.mod_models.setup(app)  # reads what was kept for that address
-	same("the next start has it without asking", str(next.entry("addon", "ships-models")["latest"]["version"]), "2.0.0")
+	same("the next start has it without asking", str(next.entry("pack", "ships-models")["latest"]["version"]), "2.0.0")
 	next.mod_models.url = "http://127.0.0.1:9/never"
 	next.mod_models._take(null)
 	await next.mod_models.refresh(true)
-	check("without a list from before, none is there", (next.entry("addon", "ships-models")["latest"] as Dictionary).is_empty())
+	check("without a list from before, none is there", (next.entry("pack", "ships-models")["latest"] as Dictionary).is_empty())
 	next.queue_free()
 	(app.net as Net).timeout_ms = Net.TIMEOUT_MS
 	# Gone private again: GitHub says 404, and what was kept goes too.

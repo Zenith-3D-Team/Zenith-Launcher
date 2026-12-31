@@ -1,11 +1,11 @@
 {
   "id": "fluid-must-flow-models",
-  "kind": "addon",
+  "kind": "pack",
   "name": "Fluid Must Flow Models (placeholder)",
   "author": "Zenith",
   "team": true,
   "summary": "The ducts, the duct intake and exhaust, and the non-return duct.",
-  "description": "3D models Zenith shows for this mod's things, made by Zenith as placeholders:\n\n- Ducts in every length and shape\n- The duct intake and exhaust\n- The non-return duct\n\nThey hold nothing of the mod itself: no picture, sound or code. Get the mod in Factorio or on the mod portal.",
+  "description": "3D models Zenith shows for this mod's things, made by Zenith as placeholders:\n\n- Ducts in every length and shape\n- The duct intake and exhaust\n- The non-return duct\n\nThe mod credits Krastor and snouz for its graphics. Everyone is named in the pack, with the mod's licence.\n\nThey hold nothing of the mod itself: no picture, sound or code. Get the mod in Factorio or on the mod portal.",
   "licence": "GPL-3.0",
   "homepage": "https://github.com/Zenith-3D-Team/Zenith-Mod-Models",
   "source": "https://github.com/Zenith-3D-Team/Zenith-Mod-Models",

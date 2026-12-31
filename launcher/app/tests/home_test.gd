@@ -340,6 +340,7 @@ func _heights() -> void:
 		var needs: float = page._all.get_combined_minimum_size().y
 		var stage: float = page._stage.size.y
 		check(page._notes.visible and page._worlds.visible and page._news.visible, "all of it is there")
+		check(not _words(page._notes).contains("Have a look at them"), "the card about the models for mods waits for that of a newer Zenith", _words(page._notes))
 		if h > 620:
 			check(needs <= page._scroll.size.y, "it fits a window %d high" % h, [needs, page._scroll.size.y])
 		# (Without Factorio's typeface the rest is lower, and a window 800 high has room for all of the stage.)

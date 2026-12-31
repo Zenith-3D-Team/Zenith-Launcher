@@ -62,7 +62,7 @@ class Entries(Scratch):
                 e.pop(key)
             else:
                 e[key] = value
-        return "\n".join(hub.check_entry(e, "addon", "cinematic-camera"))
+        return "\n".join(hub.check_entry(e, e.get("kind") if e.get("kind") in hub.KINDS else "addon", "cinematic-camera"))
 
     def version(self, **change: object) -> str:
         return self.problems(versions=[{**GOOD["versions"][0], **change}])
@@ -90,7 +90,7 @@ class Entries(Scratch):
             "released must be": self.version(released="yesterday"),
             "versions is empty": self.problems(versions=[]),
             "made_for must be": self.problems(made_for=[]),
-            "made_for 1 must have": self.problems(made_for=[{"mod": "cargo-ships", "title": "Cargo Ships", "licence": "MIT"}]),
+            "made_for 1 must have": self.problems(kind="pack", made_for=[{"mod": "cargo-ships", "title": "Cargo Ships", "licence": "MIT"}]),
             "one line": self.problems(summary="x" * 200),
             "team must be": self.problems(team=None),
             "team is for": self.problems(team=True, source="https://github.com/somebody/my-addon"),
@@ -102,14 +102,19 @@ class Entries(Scratch):
 
     def test_models_for_a_mod(self) -> None:
         mods = [{"mod": "Flare Stack", "title": "Flare Stack", "author": "GotLag", "licence": "MIT"}]
-        self.assertEqual(self.problems(made_for=mods, versions=[]), "")
-        self.assertIn("versions must be []", self.problems(made_for=mods))
-        entry = {**GOOD, "made_for": mods, "versions": []}
-        page = hub.index_html({"addons": [entry], "packs": []}).decode()
+        self.assertEqual(self.problems(kind="pack", made_for=mods, versions=[]), "")
+        self.assertIn("versions must be []", self.problems(kind="pack", made_for=mods))
+        self.assertEqual(self.problems(kind="pack", made_for=mods, versions=[], zenith_min="0.3.5"), "")
+        for wrong in ("soon", "", [], 0.3):
+            self.assertIn("zenith_min must be", self.problems(kind="pack", made_for=mods, versions=[], zenith_min=wrong))
+        self.assertIn("zenith_min must be", self.problems(zenith_min="0.3.5"))
+        entry = {**GOOD, "kind": "pack", "made_for": mods, "versions": []}
+        page = hub.index_html({"addons": [], "packs": [entry]}).decode()
         for said in ("not released yet", "Unofficial placeholder", 'href="https://mods.factorio.com/mod/Flare%20Stack">Flare Stack</a> by GotLag'):
             self.assertIn(said, page)
         self.assertNotIn("Unofficial", hub.index_html({"addons": [GOOD], "packs": []}).decode())
-        self.assertIn("made_for must be", self.problems(made_for=mods, team=False))
+        self.assertIn("made_for must be", self.problems(kind="pack", made_for=mods, team=False))
+        self.assertIn("made_for must be", self.problems(made_for=mods))
 
     def test_versions_newest_first_and_once(self) -> None:
         v = GOOD["versions"][0]

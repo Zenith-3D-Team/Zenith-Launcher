@@ -26,13 +26,15 @@ func _ready() -> void:
 		return
 	InPlace.on = true
 	var w := get_window()
-	w.unfocusable = true
 	app = MAIN.instantiate()
 	add_child(app as Node)
 	w.content_scale_factor = 1.0
 	w.min_size = Vector2i.ZERO
 	w.size = Vector2i(1280, 800)
 	w.position = Vector2i(-6000, -6000)
+	for i in 5:
+		await get_tree().process_frame
+	w.unfocusable = true  # only once it is shown: set before, Godot 4.8 never shows it
 
 
 func _process(_delta: float) -> void:

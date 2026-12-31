@@ -14,6 +14,7 @@ const NAME := 175.0  # px of a pack's name that there is always room for
 const ROOMY := 850.0  # px of the page: with less, a pack's Up and Down go under its View models
 
 var _tabs: HBoxContainer
+var _new: Panel  # the dot beside the Mods tab
 var _installed: Control
 var _list: VBoxContainer
 var _pictures := Pictures.new()
@@ -25,6 +26,7 @@ var _due := false
 var _narrow := false  # as the cards are now
 var _viewer: Control = null
 var _asked := 0  # for a viewer
+var _mods_open := {"used": false, "rest": false}  # the lists' "Mods" rows: closed until pressed
 var _focus_on := ""  # the pack whose "View models" gets the keyboard once the list is there again
 
 
@@ -33,7 +35,14 @@ func build() -> void:
 	subtitle = "How things look: models only, never programs."
 	add_theme_constant_override("separation", 10)
 	_tabs = Shelf.tabs(["Installed", "Community", "Mods"], open_tab)
+	_new = Ui.dot()
+	_new.visible = false
+	_tabs.add_child(_new)  # after the last tab, Mods
 	add_child(_tabs)
+	if app.get("config") != null:
+		app.config.changed.connect(func(section: String, _key: String) -> void:
+			if section == "packs":
+				refresh())
 	var s := Ui.page_list()
 	_installed = s[0]
 	_list = s[1]
@@ -60,7 +69,7 @@ func header_actions() -> Array[Control]:
 	return out
 
 
-## args: {tab: "community" or "mods", entry: <id>} or {models: <pack id>, on: <tab>, key: <name>} for the viewer
+## args: {tab: "community" or "mods", entry: <id>, all: true for the whole list of mods} or {models: <pack id>, on: <tab>, key: <name>} for the viewer
 func shown(args: Dictionary = {}) -> void:
 	if args.has("models"):
 		open_viewer(str(args["models"]), {"tab": str(args.get("on", "")), "key": str(args.get("key", ""))})
@@ -73,6 +82,8 @@ func shown(args: Dictionary = {}) -> void:
 		open_tab(2 if str(args.get("tab", "")) == "mods" else 1)
 		if args.has("entry"):
 			(_mods if _tab == 2 else _shelf).show_entry(str(args["entry"]))
+		elif args.has("all") and _tab == 2:
+			_mods.show_all()
 	refresh()
 	_shelf.refresh()
 	if _mods != null:
@@ -88,7 +99,7 @@ func open_tab(i: int) -> void:
 	if i == 2 and _mods == null:
 		_mods = Shelf.new()
 		add_child(_mods)
-		_mods.start(app, "mod", app.addons)
+		_mods.start(app, "mod", app.packs)
 	_show_tab()
 	if i == 0:
 		refresh()
@@ -163,6 +174,8 @@ func refresh() -> void:
 func _refresh() -> void:
 	_due = false
 	(_tabs.get_child(1) as Button).text = _shelf.tab_name()
+	_new.visible = app.catalog != null and bool(app.catalog.mods_to_see())
+	(_tabs.get_child(2) as Button).accessibility_description = "There are models for mods to look at" if _new.visible else ""
 	if not _installed.is_visible_in_tree():
 		return
 	var were := {}
@@ -203,18 +216,42 @@ func _fill() -> void:
 	_list.add_child(_group("Selected", "When two packs have a model for the same thing, the top one wins."))
 	if used.is_empty():
 		_list.add_child(Ui.label("No pack is in use.", Ui.BODY, Ui.MUTED))
-	for i in used.size():
-		_list.add_child(_row(used[i], i, used.size()))
+	_rows(used, "used")
 	_list.add_child(_group("Available", "Not in use. One you switch on goes to the top."))
 	if rest.is_empty():
 		_list.add_child(Ui.label("Every pack is in use.", Ui.BODY, Ui.MUTED))
-	for p: Dictionary in rest:
-		_list.add_child(_row(p, -1, 0))
+	_rows(rest, "rest")
 	var waiting: Array = app.packs.waiting()
 	if not waiting.is_empty():
 		_list.add_child(Ui.label("Not listed: %s. Packs that go with an add-on's look are here while that add-on is on." % ", ".join(PackedStringArray(waiting)),
 			Ui.SMALL, Ui.MUTED, true))
 	_pictures.want(all)
+
+
+## A list's cards, each pack at its own place in the order. The packs for Factorio's mods are under one "Mods" button,
+## where the first of them is; closed, Up and Down step over them all.
+func _rows(packs: Array, list: String) -> void:
+	var used := list == "used"
+	var open: bool = _mods_open[list]
+	var mods := packs.filter(func(p: Dictionary) -> bool: return bool(p["for_mods"])).size()
+	var steps: Array = []  # what Up and Down move among
+	for p: Dictionary in packs:
+		if open or not bool(p["for_mods"]):
+			steps.append(str(p["id"]))
+		elif not steps.has(""):
+			steps.append("")
+	var headed := false
+	for p: Dictionary in packs:
+		var mod := bool(p["for_mods"])
+		if mod and not headed:
+			headed = true
+			var b := Ui.button("%s Mods (%d)" % ["\u25bc" if open else "\u25b6", mods], func() -> void:
+				_mods_open[list] = not open
+				refresh(), "normal", "Packs for Factorio's mods. Opened, each is at its own place in the order.")
+			b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+			_list.add_child(Shelf.name_control(b, "mods-" + list))
+		if not mod or open:
+			_list.add_child(_row(p, steps.find(str(p["id"])) if used else -1, steps.size() if used else 0, packs.find(p) + 1))
 
 
 func _group(heading: String, line: String) -> Control:
@@ -249,8 +286,8 @@ func _picture(id: String, used: bool) -> Control:
 	return place
 
 
-## `at`: its place among the `of` packs in use, -1 when it isn't one of them.
-func _row(p: Dictionary, at: int, of: int) -> Control:
+## `at`: its row among the `of` that Up and Down move among, -1 when it isn't in use. `number`: its place in the order.
+func _row(p: Dictionary, at: int, of: int, number := 0) -> Control:
 	var id := str(p["id"])
 	var used := at >= 0
 	var broken := str(p["problem"]) != ""
@@ -306,7 +343,7 @@ func _row(p: Dictionary, at: int, of: int) -> Control:
 		text.add_child(Ui.label("Goes with an add-on's look: Zenith switches it on and off with that look.", Ui.SMALL, Ui.MUTED, true))
 	if str(p["problem"]) != "":
 		text.add_child(Ui.label("Zenith can't use it: %s." % str(p["problem"]), Ui.BODY, Ui.BAD, true))
-	var place := Ui.label(str(at + 1) if used else "", Ui.LEAD, Ui.MUTED)
+	var place := Ui.label(str(number if number > 0 else at + 1) if used else "", Ui.LEAD, Ui.MUTED)
 	place.custom_minimum_size.x = 18
 	place.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	var picture := _picture(id, used)
@@ -357,7 +394,7 @@ func _row(p: Dictionary, at: int, of: int) -> Control:
 
 
 func _on_move(id: String, by: int) -> void:
-	Shelf.say(app, app.packs.move(id, by), "")
+	Shelf.say(app, app.packs.move(id, by, not bool(_mods_open["used"])), "")
 	refresh()
 
 

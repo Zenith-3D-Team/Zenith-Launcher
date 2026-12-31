@@ -4,10 +4,12 @@ extends Node
 ## file, [model_packs] `order` and `off`, by the same ids: "zip:<file>", "dir:<folder>", "loose", "builtin:<name>", and
 ## "addon:<id>" for the models of an add-on that is on.
 ##
-## The models folder is the version's own, so a pack installed here is there for that version only.
+## The models folder is the version's own, so a pack installed here is there for that version; a newer one that is
+## installed takes it over (releases.gd carry_over()).
 
 const Content := preload("res://scripts/core/content.gd")
 const Paths := preload("res://scripts/core/paths.gd")
+const Work := preload("res://scripts/core/work.gd")
 
 const INFO := "pack.json"
 ## Zenith's own, in their usual order under the folder's packs.
@@ -45,6 +47,12 @@ const ADDON_PREFIX := "addon:"
 const MODEL_EXTS := ["glb", "gltf"]
 const OWN_DIRS := ["icons", "items", "sounds", "tiles", "decoratives"]
 const MAX_DEPTH := 12
+## What the models for a Factorio mod may hold, whose zips no signed list vouches for: models, pictures, sounds and text.
+## Anything else could be a program.
+const MODEL_FILES := ["glb", "gltf", "bin", "png", "jpg", "jpeg", "webp", "ogg", "json", "md", "txt"]
+const MODEL_NAMES := ["LICENSE", "COPYING", "NOTICE"]
+const MOST_UNPACKED := 1024 * 1024 * 1024
+const ZIP_LISTS := "res://scripts/core/model_catalog.gd"  # read when it is needed: it would hold up the start
 
 signal changed
 
@@ -66,7 +74,7 @@ func folder() -> String:
 
 
 ## The packs, top first, as Zenith uses them. Each {id, name, version, author, licence, description, look (it goes with
-## that look and Zenith switches it), homepage (its link or ""), kind: "builtin" | "zip" | "folder" | "loose" | "addon", path, on, problem, removable, update}. An
+## that look and Zenith switches it), homepage (its link or ""), own_id (the id in its pack.json, or ""), kind: "builtin" | "zip" | "folder" | "loose" | "addon", path, on, problem, removable, update}. An
 ## add-on's has `store` ("zip" or "folder": what its path is), `under` (its folder in the zip) and `addon` (its name) as well.
 ## Empty when no Zenith is installed.
 func list() -> Array:
@@ -80,6 +88,8 @@ func list() -> Array:
 		if str(p["kind"]) != "zip" or catalog == null or not bool(p["removable"]):
 			continue
 		var e: Dictionary = catalog.call("entry", "pack", str(p["path"]).get_file().get_basename())
+		if e.is_empty() and _is_release_of(p, str(p["own_id"])):
+			e = catalog.call("entry", "pack", str(p["own_id"]))
 		if not e.is_empty() and not (e["latest"] as Dictionary).is_empty() \
 				and Content.compare_versions(str(e["latest"]["version"]), str(p["version"])) > 0:
 			p["update"] = e
@@ -149,11 +159,20 @@ func item(entry_id: String) -> Dictionary:
 	return find(everything(), entry_id)
 
 
+## <id>.zip, else the newest <id>_<version>.zip: one put there by hand has the name it was downloaded with.
 static func find(all: Array, entry_id: String) -> Dictionary:
+	var out := {}
 	for p: Dictionary in all:
 		if str(p["id"]).to_lower() == "zip:%s.zip" % entry_id:
 			return p
-	return {}
+		if _is_release_of(p, entry_id) and (out.is_empty() or Content.compare_versions(str(p["version"]), str(out["version"])) > 0):
+			out = p
+	return out
+
+
+static func _is_release_of(p: Dictionary, entry_id: String) -> bool:
+	return str(p["kind"]) == "zip" and bool(p["removable"]) and str(p["own_id"]) != "" and Content.same_id(str(p["own_id"]), entry_id) \
+		and Content.is_release_file(str(p["path"]).get_file(), entry_id)
 
 
 func saved_order() -> Array:
@@ -269,7 +288,7 @@ func _addon_pack(m: Dictionary) -> Dictionary:
 
 static func _pack(id: String, kind: String, name: String, path: String) -> Dictionary:
 	return {"id": id, "kind": kind, "name": name, "path": path, "version": "", "author": "", "licence": "", "description": "",
-		"homepage": str(HOMEPAGES.get(id, "")), "look": "", "on": true, "problem": "", "removable": kind in ["zip", "folder"]}
+		"homepage": str(HOMEPAGES.get(id, "")), "look": "", "own_id": "", "for_mods": false, "on": true, "problem": "", "removable": kind in ["zip", "folder"]}
 
 
 static func _builtin() -> Array:
@@ -391,8 +410,11 @@ static func link_name(link: String) -> String:
 
 
 static func _take_info(p: Dictionary, info: Dictionary) -> void:
+	p["for_mods"] = info.get("for_mods") is Array and not (info["for_mods"] as Array).is_empty()
 	if web_link(info.get("homepage")) != "":
 		p["homepage"] = str(info["homepage"])
+	if info.get("id") is String and Content.valid_id(str(info["id"])):
+		p["own_id"] = str(info["id"])
 	if info.get("license") is String:  # Zenith reads both spellings
 		p["licence"] = str(info["license"]).strip_edges()
 	for key: String in ["name", "version", "author", "licence", "description", "look"]:
@@ -453,13 +475,52 @@ func set_used(id: String, on: bool) -> String:
 	return ""
 
 
+## `used` (the ids in use, top first) with pack `id` one row up (-1) or down (1) while the page's "Mods" row is
+## closed, as Zenith's window does it (model_packs_window.gd step_past_mods): the packs of `mods` count as one row, at
+## the first one's place, and `id` goes just above whatever is then the row under it.
+static func step_past_mods(used: Array, mods: Array, id: String, by: int) -> Array:
+	var steps: Array = []
+	var grouped := false
+	for u: Variant in used:
+		if not mods.has(u):
+			steps.append(u)
+		elif not grouped:
+			grouped = true
+			steps.append(u)
+	var at := steps.find(id)
+	var to := at + by
+	if at < 0 or to < 0 or to >= steps.size():
+		return used
+	steps.remove_at(at)
+	steps.insert(to, id)
+	var out := used.duplicate()
+	out.erase(id)
+	if to + 1 < steps.size():
+		out.insert(out.find(steps[to + 1]), id)
+	else:
+		out.append(id)
+	return out
+
+
 ## Moves a pack in use one place up (-1) or down (1) among those in use: it changes places with the next of them, past
-## those that aren't. "" or why nothing was changed.
-func move(id: String, by: int) -> String:
+## those that aren't. With `folded` (the page's "Mods" row closed) a pack that isn't a mod's steps over them all.
+## "" or why nothing was changed.
+func move(id: String, by: int, folded := false) -> String:
 	var all := list()
 	var ids: Array = all.map(func(p: Dictionary) -> String: return str(p["id"]))
 	var used: Array = all.filter(in_use).map(func(p: Dictionary) -> String: return str(p["id"]))
 	var at := used.find(id)
+	var mods: Array = all.filter(func(p: Dictionary) -> bool: return bool(p["for_mods"])).map(func(p: Dictionary) -> String: return str(p["id"]))
+	if folded and at >= 0 and not mods.has(id):
+		var moved := step_past_mods(used, mods, id, by)
+		if moved == used:
+			return ""
+		var next := 0
+		for k in ids.size():
+			if used.has(ids[k]):
+				ids[k] = moved[next]
+				next += 1
+		return set_order(ids)
 	if at < 0 or at + by < 0 or at + by >= used.size():
 		return ""
 	var i := ids.find(id)
@@ -479,7 +540,8 @@ func under_way() -> String:
 
 
 ## Installs or updates a pack from a catalogue entry as <id>.zip: always the same name, so its place in the order and
-## its switch stay through an update. "" or what went wrong.
+## its switch stay through an update. What was there of it under another name goes to the recycle bin: a zip put there by
+## hand, and the add-on that some packs were before. "" or what went wrong.
 func install(entry: Dictionary) -> String:
 	var id := str(entry.get("id", ""))
 	if folder() == "":
@@ -506,7 +568,12 @@ func _install(entry: Dictionary, id: String) -> String:
 	var version := str(entry["latest"]["version"])
 	var factorio: Object = app.get("factorio")
 	var data := str(factorio.call("data_dir")) if factorio != null else ""
-	var problem := str(await Content.off_thread(self, func() -> Variant: return check_zip(file, version, data)))
+	var lists: GDScript = null
+	if entry.get("made_for") is Array and not (entry["made_for"] as Array).is_empty():
+		lists = await Work.script(ZIP_LISTS)
+	var problem := str(await Content.off_thread(self, func() -> Variant:
+		var why := check_zip(file, version, data)
+		return why if why != "" or lists == null else models_problem(file, id, lists.call("zip_sizes", file))))
 	if problem != "":
 		DirAccess.remove_absolute(file)
 		return "%s wasn't installed: %s." % [str(entry["name"]), problem]
@@ -515,7 +582,61 @@ func _install(entry: Dictionary, id: String) -> String:
 	# Removed meanwhile: putting the pack would make its folder again, and installing that version again would find it in the way.
 	if not DirAccess.dir_exists_absolute(target.get_base_dir().get_base_dir()):
 		return "%s wasn't installed: the version of Zenith it was for has been removed meanwhile." % str(entry["name"])
-	return Content.put(file, target)
+	var why := Content.put(file, target)
+	_read = {}  # an update can have the size of the one before, and the same second
+	return why if why != "" else _replace(entry, id, target)
+
+
+## Takes out what else there is of a pack that was just installed as `target`; it gets the first one's place in the order
+## and its switch. "" or what is still there.
+func _replace(entry: Dictionary, id: String, target: String) -> String:
+	var ids: Array = []
+	var problem := ""
+	for p: Dictionary in scan(target.get_base_dir()):
+		if str(p["path"]).to_lower() != target.to_lower() and _is_release_of(p, id):
+			var why := Content.trash(str(p["path"]))
+			if why == "":
+				ids.append(str(p["id"]))
+			else:
+				problem = "%s %s is installed, but the older one is still there: %s" % [str(entry["name"]), str(entry["latest"]["version"]), why]
+	var addons: Object = app.get("addons")
+	var left := str(addons.call("take_out_models", id)) if addons != null else ""
+	if left == "" and (addons == null or (addons.call("item", id) as Dictionary).is_empty()):
+		ids.append(ADDON_PREFIX + id)
+	elif left != "":
+		problem = "%s %s is installed, but %s" % [str(entry["name"]), str(entry["latest"]["version"]), left]
+	_rename(ids, "zip:%s.zip" % id)
+	return problem
+
+
+## The packs `was` are `now` in the saved order and among those switched off. An add-on's own switch is apart from its pack's.
+func _rename(was: Array, now: String) -> void:
+	for key: String in ["order", "off"]:
+		var saved := (saved_order() if key == "order" else saved_off()).duplicate()
+		var at := saved.find_custom(func(id: Variant) -> bool: return was.has(str(id)))
+		if at < 0:
+			continue
+		if not saved.has(now):
+			saved[at] = now
+		_write(key, saved.filter(func(id: Variant) -> bool: return not was.has(str(id))))
+
+
+## Why a checked zip isn't the pack `id` or isn't only models, or "". `sizes`: its files and what each takes unpacked. On a
+## worker.
+static func models_problem(path: String, id: String, sizes: Dictionary) -> String:
+	var z := Content.read_zip(path, INFO, true)
+	var said := str((z["manifest"] as Dictionary).get("id", ""))
+	if not Content.same_id(said, id):
+		return "the zip holds the pack \"%s\", not \"%s\"" % [said.left(64), id]
+	var files := Array(z["files"]).filter(func(f: String) -> bool: return not f.ends_with("/"))
+	if sizes.size() != files.size():
+		return "the zip's list of files can't be read"
+	var total := 0
+	for f: String in files:
+		if not f.get_extension().to_lower() in MODEL_FILES and not f.get_file() in MODEL_NAMES:
+			return "it holds a file that isn't a model, a picture or a text (%s)" % f.left(80)
+		total += int(sizes.get(f, MOST_UNPACKED + 1))
+	return "it takes far too much room unpacked" if total > MOST_UNPACKED else ""
 
 
 ## Why a zip isn't the pack the catalogue says, or one Zenith would refuse; "" when it is fine. On a worker. Without a

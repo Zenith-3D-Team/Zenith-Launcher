@@ -4,12 +4,11 @@ extends RefCounted
 ## is enough; only the newest finished one counts, and a pack that isn't in it isn't offered.
 ##
 ## What is listed is as sure as Zenith's own releases (releases.gd): an address in that repository and the SHA-256 GitHub
-## publishes for the file. No signature like the catalogue's says more, so these add-ons may hold no program (addons.gd
+## publishes for the file. No signature like the catalogue's says more, so these packs may hold nothing but models (packs.gd
 ## models_problem()).
 ##
 ## A repository that isn't there is no error: it is private until the first release, and nothing is released then.
 
-const Addons := preload("res://scripts/core/addons.gd")
 const Content := preload("res://scripts/core/content.gd")
 const Releases := preload("res://scripts/core/releases.gd")
 
@@ -17,6 +16,7 @@ const REPO := "Zenith-3D-Team/Zenith-Mod-Models"  # the one place that names it
 const URL := "https://api.github.com/repos/" + REPO + "/releases?per_page=10"
 const PAGE := "https://github.com/" + REPO + "/releases/"
 const MOST := 256 * 1024 * 1024  # bytes of a zip
+const SINCE := "0.3.4"  # the first Zenith that draws them as they are meant; an entry's own zenith_min goes before it
 
 signal changed
 signal _answered
@@ -46,9 +46,12 @@ func _take(data: Variant) -> void:
 	_web = got["url"]
 
 
-## The version of a pack that is out, or {}.
-func version_of(id: String) -> Dictionary:
-	return _packs.get(id.replace("-", "_"), {})
+## The version of a pack that is out, or {}. `least`: the first Zenith its entry says it needs, "" for SINCE.
+func version_of(id: String, least := "") -> Dictionary:
+	var v: Dictionary = _packs.get(id.replace("-", "_"), {})
+	if v.is_empty() or least == "" or Content.compare_versions(least, SINCE) <= 0:
+		return v
+	return v.merged({"zenith_min": least}, true)
 
 
 ## The newest release's page, or "".
@@ -147,5 +150,5 @@ static func _packs_of(release: Dictionary, tag: String, at: String) -> Dictionar
 		var version := m.get_string(2)
 		if not out.has(id) or Content.compare_versions(version, str(out[id]["version"])) > 0:
 			out[id] = {"version": version, "url": asset["url"], "sha256": asset["sha256"], "size": asset["size"], "released": "",
-				"zenith_min": Addons.MODELS_SINCE, "changes": ""}
+				"zenith_min": SINCE, "changes": ""}
 	return out

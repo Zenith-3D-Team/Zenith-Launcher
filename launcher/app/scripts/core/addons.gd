@@ -9,7 +9,6 @@ extends Node
 const Content := preload("res://scripts/core/content.gd")
 const Packs := preload("res://scripts/core/packs.gd")
 const Paths := preload("res://scripts/core/paths.gd")
-const Work := preload("res://scripts/core/work.gd")
 
 const MANIFEST := "addon.json"
 ## Zenith's mark for a settings file made since add-ons start off. In an older file it switches on every add-on it
@@ -19,11 +18,6 @@ const OFF_MARK := "addons_off_by_default"
 const MODELS_SINCE := "0.3.4"
 ## The looks the download carried up to 0.3.3 and no longer does (tools/release/package.py OTHER_ADDONS).
 const LEFT_LOOKS := ["cozy-shaders", "grim-industrial", "cell-shaded-shaders"]
-## What the models for a Factorio mod may hold: models, pictures, sounds and text. Anything else could be a program.
-const MODEL_FILES := ["glb", "gltf", "bin", "png", "jpg", "jpeg", "webp", "ogg", "json", "md", "txt"]
-const MODEL_NAMES := ["LICENSE", "COPYING", "NOTICE"]
-const MOST_UNPACKED := 1024 * 1024 * 1024
-const ZIP_LISTS := "res://scripts/core/model_catalog.gd"  # read when it is needed: it would hold up the start
 const PREFIXES := ["(?)", "!", "?", "~", "+"]
 const OPS := ["<=", ">=", "<", ">", "="]
 
@@ -403,12 +397,7 @@ func _install(entry: Dictionary, id: String) -> String:
 		return str(got[0])
 	var file := str(got[1])
 	var version := str(entry["latest"]["version"])
-	var lists: GDScript = null
-	if entry.get("made_for") is Array and not (entry["made_for"] as Array).is_empty():
-		lists = await Work.script(ZIP_LISTS)
-	var problem := str(await Content.off_thread(self, func() -> Variant:
-		var why := check_zip(file, id, version)
-		return why if why != "" or lists == null else models_problem(file, lists.call("zip_sizes", file))))
+	var problem := str(await Content.off_thread(self, func() -> Variant: return check_zip(file, id, version)))
 	if problem != "":
 		DirAccess.remove_absolute(file)
 		return "%s wasn't installed: %s. Please report it." % [str(entry["name"]), problem]
@@ -457,24 +446,23 @@ static func check_zip(path: String, id: String, version: String) -> String:
 	return ""
 
 
-## Why a checked zip isn't only models, or "". `sizes`: its files and what each takes unpacked. On a worker.
-static func models_problem(path: String, sizes: Dictionary) -> String:
-	var z := Content.read_zip(path, MANIFEST)
-	var m := {"path": path, "problem": "", "model_pack": "", "under": "", "models_only": false, "for_mods": []}
-	_take_models(m, z["manifest"], z)
-	if str(m["problem"]) != "":
-		return str(m["problem"])
-	if not bool(m["models_only"]):
-		return "it is a program, and only models are expected"
-	var files := Array(z["files"]).filter(func(f: String) -> bool: return not f.ends_with("/"))
-	if sizes.size() != files.size():
-		return "the zip's list of files can't be read"
-	var total := 0
-	for f: String in files:
-		if not f.get_extension().to_lower() in MODEL_FILES and not f.get_file() in MODEL_NAMES:
-			return "it holds a file that isn't a model, a picture or a text (%s)" % f.left(80)
-		total += int(sizes.get(f, MOST_UNPACKED + 1))
-	return "it takes far too much room unpacked" if total > MOST_UNPACKED else ""
+## Before a model pack is used as one of the models folder: the zips of the add-on it was, which is nothing but its models,
+## go to the recycle bin, and its switch is forgotten. An add-on with a program stays, and so does a folder or a zip of
+## another name, which may be somebody's work; its pack is under the installed one. "" or what is still there.
+func take_out_models(id: String) -> String:
+	var gone := false
+	for path in _players(id):
+		if not Content.is_release_file(path.get_file(), id) or not bool(_manifest(path)["models_only"]):
+			continue
+		var problem := Content.trash(path)
+		if problem != "":
+			return "the add-on it was before is still there: " + problem
+		gone = true
+	if gone:
+		if _players(id).is_empty() and bool((app.get("zenith") as Object).call("exists")):
+			(app.get("zenith") as Object).call("reset_value", "addons", id)
+		changed.emit()
+	return ""
 
 
 ## Every copy of an add-on that uninstall() takes, for the question before it: one can be a folder the player made.

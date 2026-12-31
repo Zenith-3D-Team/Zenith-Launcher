@@ -21,6 +21,7 @@ const CODE := Color8(204, 216, 204)
 const CODE_WORD := Color8(226, 204, 160)
 const DARK := Color8(28, 30, 28)  # on a green or red button
 const ACCENT := Color8(214, 168, 114)  # small things only: a switch that is on, a dot, a ring, an edge
+const DOT := 8.0  # px across
 const ON_MARK := Color8(242, 226, 202)  # on "mark", what is chosen
 const WHOLE := Color8(255, 255, 255)  # a picture as it is
 const NOT_YET := Color8(255, 255, 255, 56)  # and that of something a world hasn't got to
@@ -516,6 +517,16 @@ static func count(number: int, color: Color) -> Label:
 
 
 ## A word or a number as a small filled mark.
+## The dot of what is new, as at a page's name (nav.gd).
+static func dot() -> Panel:
+	var p := Panel.new()
+	p.custom_minimum_size = Vector2(DOT, DOT)
+	p.add_theme_stylebox_override("panel", _flat(ACCENT, ACCENT, 0, int(DOT * 0.5), 0, 0))
+	p.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return p
+
+
 static func badge(text: String, color: Color) -> Label:
 	var l := label(text, SMALL, DARK)
 	l.add_theme_font_override("font", _bold)

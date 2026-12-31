@@ -60,6 +60,7 @@ func _run() -> void:
 	root.add_child(site)
 	check("the test's server listens", site.start())
 	await _goes_well()
+	await _folder_names()
 	await _nothing_replaced()
 	await _held()
 	await _put_back()
@@ -221,6 +222,16 @@ func _start(exe: String, line: PackedStringArray) -> int:
 
 
 # --- the tests ---------------------------------------------------------------------------------------------------------
+
+## The folder of each download, without a number and with one: it keeps its name, and the launcher in it is the new one.
+func _folder_names() -> void:
+	for name: String in ["Zenith-Launcher", "Zenith-Launcher-" + own]:
+		var before := _folder(name)
+		var home := part.home()
+		var why := await part.get_ready(_offer())
+		check("in the folder %s: updated" % name, why == "" and await part.swap(PackedStringArray(["--"])), [why, part.error])
+		await _finish()
+		check("in the folder %s: the new one is there" % name, DirAccess.dir_exists_absolute(home) and _seen(home) == _after(before), _seen(home).keys())
 
 func _goes_well() -> void:
 	var before := _folder("Mein Launcher ü (1)")

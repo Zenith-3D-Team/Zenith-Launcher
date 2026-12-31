@@ -123,6 +123,23 @@ def elf(machine: int = 62, glibc: bytes = b"GLIBC_2.34", end: bytes = b"GDPC") -
 
 
 class Package(Scratch):
+    def test_plain(self) -> None:
+        """The zip for new players: a folder without a number, the same files with the same rights."""
+        out = self.zip({"Zenith-Launcher.x86_64": (elf(), 0o755), "README.txt": (b"a", 0o644)})
+        before = out.read_bytes()
+        with mock.patch.object(package, "scan", return_value=True):
+            new = package.plain(out)
+        self.assertEqual((new.name, out.read_bytes()), ("Zenith-Launcher-linux.zip", before))
+        with zipfile.ZipFile(out) as a, zipfile.ZipFile(new) as b:
+            self.assertEqual({i.filename.split("/")[0] for i in b.infolist()}, {"Zenith-Launcher"})
+            self.assertEqual([(i.filename.split("/", 1)[1], i.external_attr, i.create_system, a.read(i)) for i in a.infolist()],
+                             [(i.filename.split("/", 1)[1], i.external_attr, i.create_system, b.read(i)) for i in b.infolist()])
+        with mock.patch.object(package, "scan", return_value=False), self.assertRaises(SystemExit):
+            package.plain(out)
+        self.assertFalse(new.exists())
+        with self.assertRaises(SystemExit):
+            package.plain(out.rename(self.dir / "other.zip"))
+
     def zip(self, files: dict[str, tuple[bytes, int]], system: int = 3, top: str = "Zenith-Launcher-0.3.0/", platform: str = "linux", listed: bool = True) -> pathlib.Path:
         out = self.dir / f"Zenith-Launcher-0.3.0-{platform}.zip"
         with zipfile.ZipFile(out, "w") as z:

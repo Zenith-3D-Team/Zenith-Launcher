@@ -1,11 +1,11 @@
 {
   "id": "cargo-ships-models",
-  "kind": "addon",
+  "kind": "pack",
   "name": "Cargo Ships Models (placeholder)",
   "author": "Zenith",
   "team": true,
   "summary": "Ships, boats, buoys, the port, ship pumps, the rail bridge, the oil rig and the floating pole.",
-  "description": "3D models Zenith shows for this mod's things, made by Zenith as placeholders:\n\n- The cargo ship, the tanker, the boats and the indicator lights\n- The port, buoys, ship pumps, the rail bridge and waterways\n- The oil rig and the floating electric pole of its companion mods\n\nThey hold nothing of the mod itself: no picture, sound or code. Get the mod in Factorio or on the mod portal.",
+  "description": "3D models Zenith shows for this mod's things, made by Zenith as placeholders:\n\n- The cargo ship, the tanker, the boats and the indicator lights\n- The port, buoys, ship pumps, the rail bridge and waterways\n- The oil rig of Cargo Ships: Oil Rig, and the pole of Cargo Ships: Floating Electric Pole: mods of their own\n\nThe mods credit snouz and Jurgy for their graphics. Everyone is named in the pack, with the mod's licence.\n\nThey hold nothing of the mod itself: no picture, sound or code. Get the mod in Factorio or on the mod portal.",
   "licence": "GPL-3.0",
   "homepage": "https://github.com/Zenith-3D-Team/Zenith-Mod-Models",
   "source": "https://github.com/Zenith-3D-Team/Zenith-Mod-Models",

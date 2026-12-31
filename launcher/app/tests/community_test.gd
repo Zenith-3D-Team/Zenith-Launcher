@@ -195,6 +195,7 @@ func _run() -> void:
 	await _uninstall()
 	await _left_look_installs()
 	_pack_order()
+	_mods_row()
 	await _model_addons()
 	_look_packs()
 	await _pack_installs()
@@ -342,14 +343,14 @@ func _shipped() -> void:
 	same("the shipped catalogue is used without a host", str(catalog.status()["source"]), "shipped")
 	check("and says why", str(catalog.status()["error"]).contains("no online catalogue"))
 	check("it has add-ons in it", not catalog.entries("addon").is_empty())
-	var sources := ProjectSettings.globalize_path("res://").path_join("../hub/entries/addons").simplify_path()
-	if DirAccess.dir_exists_absolute(sources):
-		var files := Array(DirAccess.get_files_at(sources)).filter(func(f: String) -> bool: return f.ends_with(".json"))
-		same("every reviewed add-on is in it", catalog.entries("addon").size(), files.size())
-	same("and no pack yet", catalog.entries("pack").size(), 0)
-	var for_mods: Array = catalog.entries("addon").filter(func(e: Dictionary) -> bool: return e.has("made_for"))
-	check("all with a version fit Zenith 0.3.3", catalog.entries("addon").all(func(e: Dictionary) -> bool: return (e["latest"] as Dictionary).is_empty() == (e["versions"] as Array).is_empty()))
-	check("only models for a mod have none yet, and say so", catalog.entries("addon").all(func(e: Dictionary) -> bool: return not (e["versions"] as Array).is_empty() or e.has("made_for") and str(e["why"]) == "Not released yet."))
+	for kind: String in ["addon", "pack"]:
+		var sources := ProjectSettings.globalize_path("res://").path_join("../hub/entries/%ss" % kind).simplify_path()
+		if DirAccess.dir_exists_absolute(sources):
+			var files := Array(DirAccess.get_files_at(sources)).filter(func(f: String) -> bool: return f.ends_with(".json"))
+			same("every reviewed %s is in it" % kind, catalog.entries(kind).size(), files.size())
+	var for_mods: Array = catalog.entries("pack")
+	check("the only packs yet are the models for mods, which have no version here and say so", for_mods.all(func(e: Dictionary) -> bool: return e.has("made_for") and (e["versions"] as Array).is_empty() and str(e["why"]) == "Not released yet."))
+	check("every add-on has a version that fits Zenith 0.3.3", catalog.entries("addon").all(func(e: Dictionary) -> bool: return not (e["latest"] as Dictionary).is_empty()))
 	var unmarked := for_mods.filter(func(e: Dictionary) -> bool: return not str(e["name"]).ends_with("(placeholder)") or not ["", "-card"].all(func(end: String) -> bool: return ResourceLoader.exists("res://assets/mods/%s%s.webp" % [str(e["id"]), end])))
 	check("each of those says it is a placeholder and has its picture", for_mods.size() >= 7 and unmarked.is_empty(), ids(unmarked))
 	same("a mod's page", Catalog.mod_page("Flare Stack"), "https://mods.factorio.com/mod/Flare%20Stack")
@@ -734,6 +735,40 @@ func _pack_order() -> void:
 			.replace(",", ", ")), Packs.DEFAULT_ORDER)
 
 
+## The page's "Mods" row: the packs with "for_mods", closed at first; folding never changes the order, and Up and Down
+## step over a closed row, moving only the pack pressed.
+func _mods_row() -> void:
+	var used := ["a", "m1", "x", "m2", "b"]
+	var mods := ["m1", "m2"]
+	same("down past the closed row", Packs.step_past_mods(used, mods, "a", 1), ["m1", "a", "x", "m2", "b"])
+	same("up past it", Packs.step_past_mods(used, mods, "x", -1), ["a", "x", "m1", "m2", "b"])
+	same("up under it", Packs.step_past_mods(used, mods, "b", -1), ["a", "m1", "b", "x", "m2"])
+	var dir := scratch + "/versions/0.3.3/models"
+	text(dir + "/ducts/a.glb", "x")
+	text(dir + "/ducts/pack.json", '{"name": "Ducts", "for_mods": ["FluidMustFlow"]}')
+	var page: Control = (load("res://scripts/pages/packs.gd") as GDScript).new()
+	var stand := PageApp.new(app)
+	root.add_child(stand)
+	page.set("app", stand)
+	stand.add_child(page)
+	page.call("build")
+	var cards := func() -> Array:
+		page.call("_fill")
+		return (page.get("_list") as Control).get_children().filter(func(c: Node) -> bool:
+			return str(c.get_meta("pack", "")) == "dir:ducts")
+	var heads := func() -> Array:
+		return (page.get("_list") as Control).find_children("*", "Button", false, false).map(func(b: Button) -> String: return b.text.substr(2))
+	var order := ids(packs.list())
+	same("closed at first", [cards.call().size(), heads.call()], [0, ["Mods (1)"]])
+	page.get("_mods_open")["used"] = true
+	same("opened", cards.call().size(), 1)
+	same("the order is as it was", ids(packs.list()), order)
+	stand.queue_free()
+	DirAccess.remove_absolute(dir + "/ducts/a.glb")
+	DirAccess.remove_absolute(dir + "/ducts/pack.json")
+	DirAccess.remove_absolute(dir + "/ducts")
+
+
 ## Add-ons with a model pack (Zenith 0.3.4): what is read of them, their pack's place, and the page.
 func _model_addons() -> void:
 	var dir := Paths.user_addons_dir()
@@ -826,29 +861,33 @@ func _mods_tab() -> void:
 	var before: Dictionary = catalog._data
 	var mod := {"mod": "Flare Stack", "title": "Flare Stack", "author": "GotLag", "licence": "MIT"}
 	var second := {"mod": "KS_Power", "title": "KS Power", "author": "Klonan", "licence": "GNU GPLv3"}
-	var made := entry("ships", [version_of("files/good_1.0.0.zip", "1.0.0")])
+	var made := entry("ships", [version_of("files/good_1.0.0.zip", "1.0.0")], "pack")
 	made.merge({"name": "Ships (placeholder)", "made_for": [mod, second]}, true)
-	var waits := entry("waits", [])
+	var waits := entry("waits", [], "pack")
 	waits.merge({"name": "Waits (placeholder)", "made_for": [second]}, true)
 	made["team"] = true
 	waits["team"] = true
 	var bad: Array = []
-	for wrong: Dictionary in [{"made_for": [{"mod": "x", "title": "X", "licence": "MIT"}]}, {"versions": null}, {"versions": "1"}, {"team": false}, {"team": "yes"}, {"made_for": []}]:
+	for wrong: Dictionary in [{"made_for": [{"mod": "x", "title": "X", "licence": "MIT"}]}, {"versions": null}, {"versions": "1"}, {"team": false}, {"team": "yes"}, {"made_for": []},
+			{"zenith_min": "soon"}, {"zenith_min": 0.4}]:
 		var e := waits.duplicate()
 		e.merge(wrong, true)
 		e["id"] = "bad-%d" % bad.size()
 		bad.append(e)
-	var pack := waits.duplicate()
-	pack["kind"] = "pack"
-	catalog._data = Catalog._clean({"schema": 1, "serial": 1, "addons": [made, waits] + bad + [entry("no-version", []), entry("usual", [version_of("files/good_1.0.0.zip", "1.0.0")])], "packs": [pack]})
-	same("one without the mod's author, without versions or not the team's is left out", [ids(catalog.entries("addon")), catalog.entries("pack")], [["ships", "waits", "usual"], []])
+	var addon := waits.duplicate()
+	addon["kind"] = "addon"
+	var usual := version_of("files/good_1.0.0.zip", "1.0.0")
+	catalog._data = Catalog._clean({"schema": 1, "serial": 1, "addons": [addon, entry("no-version", []), entry("usual", [usual])], "packs": [made, waits] + bad + [entry("others", [usual], "pack")]})
+	same("one without the mod's author, without versions, not the team's or not a pack is left out", [ids(catalog.entries("addon")), ids(catalog.entries("pack"))], [["usual"], ["ships", "waits", "others"]])
+	var file := packs.folder().path_join("ships.zip")
+	zip(file, {"ships/pack.json": JSON.stringify({"id": "ships", "name": "Ships (placeholder)", "version": "1.0.0"}), "ships/boat.glb": "model"})
 	var stand := PageApp.new(app)
 	root.add_child(stand)
 	var shelves := {}
-	for kind: String in ["mod", "addon"]:
+	for kind: String in ["mod", "pack", "addon"]:
 		var shelf: Control = (load("res://scripts/ui/shelf.gd") as GDScript).new()
 		stand.add_child(shelf)
-		shelf.call("start", stand, kind, addons)
+		shelf.call("start", stand, kind, addons if kind == "addon" else packs)
 		shelf.call("fill")
 		shelves[kind] = shelf
 	for kind: String in shelves:
@@ -860,19 +899,18 @@ func _mods_tab() -> void:
 	same("each is marked as unofficial", words.count("Unofficial placeholder, not made or endorsed by the mod's author."), 2)
 	check("a second author is named too", words.contains("GotLag\nand\nKS Power\nby Klonan"), words)
 	check("one that isn't out has no Install", words.contains("Not released yet.") and not words.contains("Install\n"), words)
-	check("they aren't among the community's add-ons", _words(shelves["addon"]).contains("Usual") and not _words(shelves["addon"]).contains("Ships"), _words(shelves["addon"]))
+	check("they are among neither the community's packs nor its add-ons", _words(shelves["addon"]).contains("Usual") and _words(shelves["pack"]).contains("Others") and not (_words(shelves["addon"]) + _words(shelves["pack"])).contains("Ships"), [_words(shelves["addon"]), _words(shelves["pack"])])
 	var find: LineEdit = shelves["mod"].get("_find")
 	find.text = "gotlag"
 	shelves["mod"].call("fill")
 	check("the search finds a mod's author", _words(shelves["mod"]).contains("Flare Stack") and not _words(shelves["mod"]).contains("Waits"))
-	addons.set_on("ships", true)
 	shelves["mod"].call("show_entry", "ships")
 	words = _words(shelves["mod"].get("_detail"))
 	check("in full: every mod with its licence, and the models to view", words.contains("GotLag\n· MIT") and words.contains("Klonan\n· GNU GPLv3") and words.contains("View models") and words.contains("Unofficial placeholder"), words)
 	var on: CheckButton = shelves["mod"].get("_detail").find_children("*", "CheckButton", true, false)[0]
 	on.button_pressed = false
 	on.grab_focus()
-	check("its switch is the add-on's", not bool(addons.item("ships")["on"]))
+	check("its switch is the pack's", not bool(packs.item("ships")["on"]))
 	await process_frame
 	await process_frame
 	var has := root.gui_get_focus_owner()
@@ -881,8 +919,10 @@ func _mods_tab() -> void:
 	words = _words(shelves["mod"].get("_detail"))
 	check("one that isn't out in full", words.contains("Not released yet.") and not words.contains("Versions"), words)
 	_your_mods(shelves["mod"])
-	(shelves["mod"] as Node).free()
-	(shelves["addon"] as Node).free()
+	for kind: String in shelves:
+		(shelves[kind] as Node).free()
+	packs.set_on("zip:ships.zip", true)
+	DirAccess.remove_absolute(file)
 	await _official_tab(stand, made)
 
 	var page: Control = (load("res://scripts/pages/packs.gd") as GDScript).new()
@@ -963,7 +1003,7 @@ func _official_tab(stand: Control, mods: Dictionary) -> void:
 	ours.merge({"name": "Our weather", "team": true}, true)
 	var theirs := entry("theirs", [version_of("files/good_1.0.0.zip", "1.0.0")])
 	theirs["name"] = "Their weather"
-	catalog._data = {"addons": [ours, mods], "packs": []}
+	catalog._data = {"addons": [ours], "packs": [mods]}
 	var page: Control = (load("res://scripts/pages/addons.gd") as GDScript).new()
 	page.set("app", stand)
 	stand.add_child(page)
@@ -982,7 +1022,7 @@ func _official_tab(stand: Control, mods: Dictionary) -> void:
 	await process_frame
 	words = _words(page.get("_shelf"))
 	check("Community has none of them, and says what it will be", not words.contains("Our weather") and words.contains("still a work in progress") and words.contains("under Official") and not words.contains("came with the launcher") and open.call() == [false, false, true], words)
-	catalog._data = {"addons": [ours, mods, theirs], "packs": []}
+	catalog._data = {"addons": [ours, theirs], "packs": [mods]}
 	page.call("refresh")
 	page.get("_shelf").call("refresh")
 	await process_frame
@@ -1003,7 +1043,7 @@ func _official_tab(stand: Control, mods: Dictionary) -> void:
 	same("the packs' tab says so too", ((packs.get("_tabs") as Control).get_child(1) as Button).text, "Community (WIP)")
 	packs.free()
 	var shelf := load("res://scripts/ui/shelf.gd") as GDScript
-	same("only a true \"team\" is ours", [true, false, null, "yes", 1, []].map(func(v: Variant) -> String: return shelf.call("kind_of", {"team": v})), ["official", "addon", "addon", "addon", "addon", "addon"])
+	same("only a true \"team\" is ours", [true, false, null, "yes", 1, []].map(func(v: Variant) -> String: return shelf.call("kind_of", {"kind": "addon", "team": v})), ["official", "addon", "addon", "addon", "addon", "addon"])
 	catalog._data = before
 
 

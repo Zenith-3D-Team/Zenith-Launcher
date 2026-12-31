@@ -10,8 +10,8 @@ You need your own copy of Factorio 2.1. Space Age is optional.
 
 From the [newest release](https://github.com/Zenith-3D-Team/Zenith-Launcher/releases/latest):
 
-- **Windows 10 or 11:** `Zenith-Launcher-<version>-windows.zip`
-- **Linux** (Ubuntu 22.04, Debian 12, Fedora 35, SteamOS 3 or later): `Zenith-Launcher-<version>-linux.zip`
+- **Windows 10 or 11:** `Zenith-Launcher-windows.zip`
+- **Linux** (Ubuntu 22.04, Debian 12, Fedora 35, SteamOS 3 or later): `Zenith-Launcher-linux.zip`
 
 Both are for 64 bit PCs with an Intel or AMD processor. You don't need the *Source code* files.
 

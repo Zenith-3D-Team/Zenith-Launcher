@@ -29,6 +29,10 @@ const DEFAULTS := {
 	"versions": {
 		"noticed": "",  # the newest Zenith the player set aside or saw under Versions (releases.gd unnoticed)
 	},
+	"packs": {
+		"looked": false,  # whether the player has opened the Mods tab, or said Not now (catalog.gd mods_to_see)
+		"seen": [],  # the ids of the models for Factorio's mods the player was shown (catalog.gd new_mods)
+	},
 	"dlss": {"told": false, "before": ""},  # the hint after an install, once (dlss.gd tip); the upscaler before DLSS was turned on
 	"news": {
 		"seen": "",

@@ -53,6 +53,11 @@ static func valid_id(id: String) -> bool:
 	return true
 
 
+## Whether a file is named as a release's zip of `id`: <id>_<version>.zip. One of any other name can be the player's own work.
+static func is_release_file(file: String, id: String) -> bool:
+	return RegEx.create_from_string("^(.+)_\\d+(\\.\\d+){1,3}\\.zip$").sub(file.to_lower(), "$1") == id.to_lower()
+
+
 ## Zenith takes - and _ for the same in an add-on's id.
 static func same_id(a: String, b: String) -> bool:
 	return a.replace("-", "_") == b.replace("-", "_")

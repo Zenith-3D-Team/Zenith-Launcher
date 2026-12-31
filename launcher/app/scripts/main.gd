@@ -14,6 +14,7 @@ const LinkIcon := preload("res://scripts/ui/link_icon.gd")
 const OneWindow := preload("res://scripts/core/one_window.gd")
 const Paths := preload("res://scripts/core/paths.gd")
 const WindowPlace := preload("res://scripts/ui/window_place.gd")
+const Work := preload("res://scripts/core/work.gd")
 const Motion := preload("res://scripts/ui/motion.gd")
 const TextSize := preload("res://scripts/ui/text_size.gd")
 const Nav := preload("res://scripts/ui/nav.gd")
@@ -176,6 +177,11 @@ func _ready() -> void:
 	for part: Object in [installs, news]:  # news passes on what happens in releases
 		if part != null:
 			part.connect("changed", _show_dots)
+	catalog.connect("changed", _show_new_packs)
+	installs.connect("changed", _show_new_packs)
+	config.changed.connect(func(section: String, _key: String) -> void:
+		if section == "packs":
+			_show_new_packs())
 	for part: Object in [catalog, releases]:
 		if part != null:
 			part.connect("changed", _look_for_launcher)
@@ -188,6 +194,8 @@ func _ready() -> void:
 	open_page(first if _nav.has(first) else str(PAGES[0][0]))
 	if str(config.get_value("network", "mode")) == "ask" and not Args.has("--offline"):
 		_ask_network.call_deferred()
+	_show_new_packs()
+	_look_for_packs()
 	if Args.value("--update-check=") != "":
 		_say_version()
 	elif _update_left():
@@ -835,6 +843,20 @@ func _show_dots() -> void:
 		var update: Dictionary = releases.call("update")
 		_pages_list.flag(_nav["versions"], not update.is_empty(), bool(releases.call("unnoticed")))
 		_show_newer()
+
+
+## What was kept of the last look at the models for mods is read once the window is there; nothing is asked for.
+func _look_for_packs() -> void:
+	await get_tree().create_timer(0.4).timeout
+	await Work.script("res://scripts/core/mod_models.gd")
+	if catalog.get("mod_models") != null and not (catalog.call("new_mods") as Array).is_empty():
+		catalog.emit_signal("changed")
+
+
+## The dot at Model packs, until its Mods tab was seen.
+func _show_new_packs() -> void:
+	if _nav.has("packs"):
+		_pages_list.dot(_nav["packs"], bool(catalog.call("mods_to_see")), "There are models for mods to look at")
 
 
 func refresh_header(page: Control) -> void:

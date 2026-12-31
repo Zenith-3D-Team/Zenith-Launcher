@@ -38,7 +38,12 @@ class Package(unittest.TestCase):
             out.write_bytes(b"zip")
             return out
 
-        with mock.patch.multiple(p, PLAYER=self.player, LAUNCHER=self.root / "launcher", ROOT=self.root, package=package, scan_sources=lambda _w: True), \
+        def plain(out):
+            self.plains.append(out.name)
+            return out
+
+        self.plains = []
+        with mock.patch.multiple(p, PLAYER=self.player, LAUNCHER=self.root / "launcher", ROOT=self.root, package=package, plain=plain, scan_sources=lambda _w: True), \
                 mock.patch.object(p.check, "guide_check", return_value=(0, "")), \
                 mock.patch.object(sys, "argv", ["package_launcher.py", "--godot", "godot", *more]), contextlib.redirect_stdout(said):
             try:
@@ -57,6 +62,7 @@ class Package(unittest.TestCase):
         end, said, built = self.build("--platform", "supported", "--without-player")
         self.assertEqual((end, built), (0, [["windows", False], ["linux", False]]))
         self.assertIn("WITHOUT the video player", said.strip().splitlines()[-1])
+        self.assertEqual(self.plains, ["windows.zip", "linux.zip"])  # each gets its zip without a number too
 
     def test_with_it_there_is_nothing_to_say(self) -> None:
         self.player.parent.mkdir(parents=True)

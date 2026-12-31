@@ -171,7 +171,7 @@ func install_of(e: Dictionary, have: Dictionary) -> Button:
 func uninstall_of(e: Dictionary, have: Dictionary) -> Button:
 	if have.is_empty() or is_pack and not bool(have["removable"]):
 		return null
-	var b := Ui.button("Uninstall", _on_uninstall.bind(have), "dark", "Moves it to the recycle bin; asks first")
+	var b := Ui.button("Uninstall", _on_uninstall.bind(e, have), "dark", "Moves it to the recycle bin; asks first")
 	b.disabled = locked() or bool(part.call("busy", str(e["id"])))
 	if locked():
 		b.tooltip_text = LOCKED
@@ -192,16 +192,19 @@ func _on_install(e: Dictionary, fresh: bool) -> void:
 	stale.emit()  # shown at the end of the frame, when it is under way: the button says so
 	var why: String = await part.call("install", e)
 	var good := "%s %s is installed." % [str(e["name"]), str((e["latest"] as Dictionary).get("version", ""))]
-	if fresh and is_pack:
+	var have: Dictionary = part.call("find", part.call("list"), str(e["id"])) if fresh and is_pack else {}
+	if not have.is_empty() and bool(have["on"]):
 		good = "%s is installed and on. Its place in the order is under Installed." % str(e["name"])
-	elif fresh:
+	elif fresh:  # an add-on, or a pack whose add-on was switched off
 		good = "%s is installed and off. Switch it on here." % str(e["name"])
 	done.emit(why, good)
 
 
-func _on_uninstall(have: Dictionary) -> void:
+func _on_uninstall(e: Dictionary, have: Dictionary) -> void:
 	var name := str(have["name"])
 	var question := "The pack goes to the recycle bin. %s Zenith uses the next pack that has a model." % Ui.BIN_NOTE if is_pack else uninstall_question(app, have)
+	if is_pack and (e["latest"] as Dictionary).is_empty():
+		question += "\n\nIt can't be installed again from the launcher yet."
 	if await app.call("confirm", "Uninstall %s?" % name, question, "Uninstall", "danger"):
 		done.emit(str(part.call("remove" if is_pack else "uninstall", str(have["id"]))), "%s is uninstalled." % name)
 

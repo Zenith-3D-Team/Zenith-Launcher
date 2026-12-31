@@ -1,8 +1,10 @@
-"""Builds the launcher's download: launcher/out/Zenith-Launcher-<version>-<platform>.zip.
+"""Builds the launcher's downloads in launcher/out/: Zenith-Launcher-<version>-<platform>.zip, which launchers take when they
+update themselves, and Zenith-Launcher-<platform>.zip, the same files in a folder without a number, for new players.
 
   python launcher/tools/package_launcher.py                       Windows
   python launcher/tools/package_launcher.py --platform supported  Windows and Linux
   python launcher/tools/package_launcher.py --platform all        the unsupported ones too
+  python launcher/tools/package_launcher.py --plain <zip> ...     only the zip without a number, from a zip that is there
 
 The Windows package needs the video player (launcher/player/build.bat makes it). Without it this stops, unless you give
 --without-player: in that package videos open in the browser.
@@ -240,6 +242,41 @@ def problems(zip_file: pathlib.Path, platform: str) -> list[str]:
     return out
 
 
+# The folder and the zip for new players: an update of the launcher leaves its folder's name, so a number in it would go stale.
+# Launchers out there look for the numbered name only (releases.gd parse_launcher), so this zip is never taken for an update.
+PLAIN = "Zenith-Launcher"
+NUMBERED = re.compile(r"(Zenith-Launcher-\d+\.\d+\.\d+)-([a-z0-9-]+)\.zip")
+
+
+def contents(zip_file: pathlib.Path) -> list[tuple]:
+    """Everything of each member but its folder's name, to compare two packages."""
+    with zipfile.ZipFile(zip_file) as z:
+        return [(i.filename.split("/", 1)[1], i.date_time, i.create_system, i.external_attr, z.read(i)) for i in z.infolist()]
+
+
+def plain(zip_file: pathlib.Path, to: pathlib.Path | None = None) -> pathlib.Path:
+    """Zenith-Launcher-<platform>.zip in `to` (beside `zip_file`): the same files, rights included, in a folder "Zenith-Launcher"."""
+    m = NUMBERED.fullmatch(zip_file.name)
+    if not m:
+        sys.exit(f"{zip_file.name} isn't named Zenith-Launcher-<version>-<platform>.zip")
+    out = (to or zip_file.parent) / f"{PLAIN}-{m[2]}.zip"
+    with zipfile.ZipFile(zip_file) as old:
+        if any(not i.filename.startswith(m[1] + "/") for i in old.infolist()):
+            sys.exit(f"not everything in {zip_file.name} is in the folder {m[1]}")
+        with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as new:
+            for i in old.infolist():
+                data = old.read(i)
+                i.filename = PLAIN + i.filename[len(m[1]):]
+                new.writestr(i, data)
+    if contents(out) != contents(zip_file):
+        out.unlink()
+        sys.exit(f"{out.name} didn't come out with the files of {zip_file.name}, so it was deleted")
+    if not scan(out):
+        out.unlink()
+        sys.exit("the scan found something private in the zip, so it was deleted")
+    return out
+
+
 def package(godot: str, platform: str, work: pathlib.Path, with_player: bool = True, app: pathlib.Path | None = None,
             to: pathlib.Path | None = None) -> pathlib.Path:
     """`app` and `to`: a trial build's own (see trial())."""
@@ -252,6 +289,8 @@ def package(godot: str, platform: str, work: pathlib.Path, with_player: bool = T
     to = to or OUT
     to.mkdir(parents=True, exist_ok=True)
     out = to / f"Zenith-Launcher-{v}-{platform}{'-trial' if app else ''}.zip"
+    if not app:
+        (to / f"{PLAIN}-{platform}.zip").unlink(missing_ok=True)
     start = START["windows" if platform.startswith("windows") else "macos" if platform.startswith("macos") else "linux"]
     readme = README.format(version=v + (" (TRIAL BUILD, for tests only)" if app else ""), start=start.format(program=program.name))
     player = platform == "windows" and with_player
@@ -312,6 +351,11 @@ def package(godot: str, platform: str, work: pathlib.Path, with_player: bool = T
     return out
 
 
+def wrote(out: pathlib.Path) -> None:
+    print(f"wrote {out.relative_to(ROOT).as_posix() if out.is_relative_to(ROOT) else out} ({out.stat().st_size / 1048576:.1f} MB)")
+    print(f"SHA-256 {hashlib.sha256(out.read_bytes()).hexdigest()}")
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="Builds the launcher's download.")
     ap.add_argument("--platform", choices=[*PLATFORMS, "supported", "all"], default="windows")
@@ -319,7 +363,12 @@ def main() -> int:
     ap.add_argument("--without-player", action="store_true", help="leave the video player out of the Windows package: videos open in the browser")
     ap.add_argument("--trial", type=pathlib.Path, metavar="FOLDER", help="build for update_trial.py and linux_trial.py instead, into this folder: it reads an override.cfg. Never for players")
     ap.add_argument("--higher", action="store_true", help="with --trial: with the version after this one, for the update to it")
+    ap.add_argument("--plain", type=pathlib.Path, nargs="+", metavar="ZIP", help="only make Zenith-Launcher-<platform>.zip from these zips (published ones too), beside each")
     args = ap.parse_args()
+    if args.plain:
+        for zip_file in args.plain:
+            wrote(plain(zip_file.resolve()))
+        return 0
     if args.higher and not args.trial:
         ap.error("--higher is for a trial build: raise the version in app/project.godot")
     which = {"supported": SUPPORTED, "all": list(PLATFORMS)}.get(args.platform, [args.platform])
@@ -339,8 +388,9 @@ def main() -> int:
         for platform in which:
             out = trial(godot, platform, work / f"for-{platform}", args.trial, args.higher, not args.without_player) if args.trial \
                 else package(godot, platform, work, not args.without_player)
-            print(f"wrote {out.relative_to(ROOT).as_posix() if out.is_relative_to(ROOT) else out} ({out.stat().st_size / 1048576:.1f} MB)")
-            print(f"SHA-256 {hashlib.sha256(out.read_bytes()).hexdigest()}")
+            wrote(out)
+            if not args.trial:
+                wrote(plain(out))
     if args.trial:
         print("NOTE  this is a TRIAL build. It takes settings and scripts from a file beside it: never give it to a player.")
     if "windows" in which and args.without_player:

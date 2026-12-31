@@ -13,7 +13,7 @@ const Paths := preload("res://scripts/core/paths.gd")
 
 ## [meta] of a settings file Zenith makes. tests/ compares it with client/scripts/menu/settings.gd.
 const FRESH_META := ["addons_off_by_default", "ssao_off", "belt_auto", "mod_anim_off", "full_screen_resolution",
-	"resolution_real", "grass_preset", "dual_distance_migrated", "wind_volume", "server_first_off",
+	"resolution_real", "grass_preset", "blades_preset", "dual_distance_migrated", "wind_volume", "server_first_off",
 	"cliff_wall_off", "looks_left_download"]
 
 ## Zenith's user folder before it had its name (settings.gd copy_old_user_folder).

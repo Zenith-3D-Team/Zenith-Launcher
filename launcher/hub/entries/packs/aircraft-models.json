@@ -1,11 +1,11 @@
 {
   "id": "aircraft-models",
-  "kind": "addon",
+  "kind": "pack",
   "name": "Aircraft Models (placeholder)",
   "author": "Zenith",
   "team": true,
   "summary": "The gunship, the cargo plane, the jet and the flying fortress.",
-  "description": "3D models Zenith shows for this mod's things, made by Zenith as placeholders:\n\n- The gunship, the cargo plane, the jet and the flying fortress\n- Their carbon fibre and airborne versions\n\nThey hold nothing of the mod itself: no picture, sound or code. Get the mod in Factorio or on the mod portal.",
+  "description": "3D models Zenith shows for this mod's things, made by Zenith as placeholders:\n\n- The gunship, the cargo plane, the jet and the flying fortress\n- Their carbon fibre and airborne versions\n\nThe mod credits YuokiTani and snouz for its graphics, and Eldwen for its first version. Everyone is named in the pack, with the mod's licence.\n\nThey hold nothing of the mod itself: no picture, sound or code. Get the mod in Factorio or on the mod portal.",
   "licence": "GPL-3.0",
   "homepage": "https://github.com/Zenith-3D-Team/Zenith-Mod-Models",
   "source": "https://github.com/Zenith-3D-Team/Zenith-Mod-Models",

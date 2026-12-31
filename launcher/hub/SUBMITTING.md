@@ -3,8 +3,8 @@
 The Zenith launcher can show your work to every player. A person looks at each entry and each update first, so it takes
 a while; there is no account to make.
 
-How to write one: [add-ons](https://github.com/Zenith-3D-Team/Zenith/blob/main/docs/ADDONS.md), [model packs](https://github.com/Zenith-3D-Team/Zenith/blob/main/docs/MODELLERS.md) and their
-[standard](https://github.com/Zenith-3D-Team/Zenith/blob/main/docs/MODEL-PACK-STANDARD.md).
+How to write one: [add-ons](../../docs/ADDONS.md), [model packs](../../docs/MODELLERS.md) and their
+[standard](../../docs/MODEL-PACK-STANDARD.md).
 
 ## What is accepted
 

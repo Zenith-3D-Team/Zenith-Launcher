@@ -454,7 +454,7 @@ class Case:
                 self.point(name, False, "Zenith didn't quit", go_on=False)
             if self.launcher.do("game")["running"] and self.zenith_asks(zenith):
                 self.shot(f"{name}-asks-on-leaving", zenith.pid)
-                self.press(name, "DontSave", "Overwrite")
+                self.press(name, "DontSave", self.asks)
                 end = time.monotonic() + 60
             time.sleep(0.3)
         self.point("quit", zenith.code() == 0, f"exit code {zenith.code()}")
@@ -464,7 +464,8 @@ class Case:
         """Whether its window with the question is open; no when it is on its way out."""
         self.zenith.alive, was = (lambda: not zenith.ended()), self.zenith.alive
         try:
-            return self.zenith.do("state", seconds=45)["top"] == "Overwrite"
+            self.asks = self.zenith.do("state", seconds=45)["top"]
+            return self.asks in ("Overwrite", "AskSave")
         except Stop:
             self.watch.check()
             if zenith.ended():

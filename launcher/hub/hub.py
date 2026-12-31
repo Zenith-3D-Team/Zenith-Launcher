@@ -198,12 +198,14 @@ def check_entry(e: object, kind: str, stem: str) -> list[str]:
         if not all(type(p.get(k)) is int and 0 < p[k] <= 4096 for k in ("width", "height")):
             out.append(f"{at}: width and height must be its pixels, at most 4096")
     mods = e.get("made_for", [])
-    if not isinstance(mods, list) or "made_for" in e and (not mods or kind != "addon" or e.get("team") is not True):
-        out.append(f"{where}: made_for must be a list of the Factorio mods the models of one of the team's add-ons are for")
+    if not isinstance(mods, list) or "made_for" in e and (not mods or kind != "pack" or e.get("team") is not True):
+        out.append(f"{where}: made_for must be a list of the Factorio mods one of the team's model packs is for")
         mods = []
     for i, m in enumerate(mods):
         if not isinstance(m, dict) or not all(isinstance(m.get(k), str) and m[k].strip() == m[k] and 0 < len(m[k]) <= 100 for k in ("mod", "title", "author", "licence")):
             out.append(f"{where}: made_for {i + 1} must have the mod's name on the mod portal (mod), its title, author and licence")
+    if "zenith_min" in e and (not mods or not isinstance(e["zenith_min"], str) or not VERSION.match(e["zenith_min"])):
+        out.append(f"{where}: zenith_min must be a version (1.2.3) and stands beside made_for; elsewhere it is each version's own")
     versions = e.get("versions")
     if not isinstance(versions, list) or not versions and not mods:
         out.append(f"{where}: versions is empty")

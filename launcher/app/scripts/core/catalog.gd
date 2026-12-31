@@ -7,7 +7,7 @@ extends Node
 ## gets into the host can't change what players install, nor bring back an old list with a bad version in it. The
 ## signature file names the catalogue it is for, so the two can't be from different moments.
 ##
-## The add-ons that are models for a Factorio mod (`made_for`) have no version here: theirs is their repository's newest
+## The packs of models for a Factorio mod (`made_for`) have no version here: theirs is their repository's newest
 ## release's (mod_models.gd).
 
 const Args := preload("res://scripts/core/args.gd")
@@ -34,12 +34,14 @@ var _data := {}
 var _source := "shipped"
 var _error := ""
 var _busy := false
+var _has_models := false
 var mod_models: RefCounted:  # mod_models.gd, loaded when a page first needs it: the start doesn't
 	get:
 		if mod_models == null:
 			mod_models = (load("res://scripts/core/mod_models.gd") as GDScript).new()
 			mod_models.call("setup", app)
 			mod_models.connect("changed", changed.emit)
+			_has_models = true
 		return mod_models
 
 
@@ -235,11 +237,13 @@ static func entry_problem(e: Variant, kind: String) -> String:
 	if not e.get("versions") is Array:
 		return "%s has no version" % id
 	var mods := _array(e.get("made_for"))
-	if not mods.is_empty() and (kind != "addons" or not e.get("team") is bool or not e["team"]):
-		return "%s says it is for a mod, which only the team's add-ons do" % id  # the page calls them all Zenith's
+	if not mods.is_empty() and (kind != "packs" or not e.get("team") is bool or not e["team"]):
+		return "%s says it is for a mod, which only the team's model packs do" % id  # the page calls them all Zenith's
 	for m: Variant in mods:
 		if not m is Dictionary or not ["mod", "title", "author", "licence"].all(func(k: String) -> bool: return m.get(k) is String and str(m[k]).strip_edges() != "" and str(m[k]).length() <= 100):
 			return "%s doesn't say well which mod it is for" % id
+	if e.has("zenith_min") and (mods.is_empty() or not e["zenith_min"] is String or not _version_ok(e["zenith_min"])):
+		return "%s doesn't say well which Zenith it needs" % id
 	var versions := _array(e.get("versions"))
 	if versions.is_empty() and mods.is_empty():
 		return "%s has no version" % id
@@ -289,7 +293,7 @@ func entries(kind: String) -> Array:
 	for e: Dictionary in _data.get(kind.trim_suffix("s") + "s", []):
 		var entry := e.duplicate()
 		var for_mod := not _array(e.get("made_for")).is_empty()
-		var out_now: Dictionary = mod_models.call("version_of", str(e["id"])) if for_mod else {}
+		var out_now: Dictionary = mod_models.call("version_of", str(e["id"]), str(e.get("zenith_min", ""))) if for_mod else {}
 		if for_mod:  # never one this list names: they come from their repository and nowhere else
 			entry["versions"] = [out_now] if not out_now.is_empty() else []
 		entry.merge(_choose(entry["versions"], zenith), true)
@@ -305,6 +309,41 @@ func entry(kind: String, id: String) -> Dictionary:
 		if Content.same_id(str(e["id"]), id):
 			return e
 	return {}
+
+
+## The models for Factorio's mods that are new to the player: out, fit for the Zenith in use, not there yet and never shown
+## (see_mods()). From what is known here; it asks for nothing, and knows none before mod_models.gd is loaded.
+func new_mods() -> Array:
+	if not _has_models or app == null or app.get("config") == null or app.get("installs") == null \
+			or (app.get("installs").call("current") as Dictionary).is_empty():
+		return []
+	var seen := _array(app.get("config").call("get_value", "packs", "seen"))
+	var out := entries("pack").filter(func(e: Dictionary) -> bool:
+		return not _array(e.get("made_for")).is_empty() and not (e["latest"] as Dictionary).is_empty() and not seen.has(str(e["id"])))
+	var packs: Object = app.get("packs")
+	if out.is_empty() or packs == null:
+		return out
+	var have: Array = packs.call("list")
+	return out.filter(func(e: Dictionary) -> bool: return (packs.call("find", have, str(e["id"])) as Dictionary).is_empty())
+
+
+## Whether the dot is at Model packs: the player never looked at the models for mods, or there are new ones.
+func mods_to_see() -> bool:
+	return app != null and app.get("config") != null and (not bool(app.get("config").call("get_value", "packs", "looked")) or not new_mods().is_empty())
+
+
+## The player has been shown these: they are new no longer. The first time that goes for all in the list, so that those
+## GitHub tells of a moment later aren't new either. Kept in the launcher's own settings, nowhere else.
+func see_mods(shown: Array) -> void:
+	if not bool(app.get("config").call("get_value", "packs", "looked")):
+		app.get("config").call("set_value", "packs", "looked", true)
+		shown = entries("pack").filter(func(e: Dictionary) -> bool: return not _array(e.get("made_for")).is_empty())
+	if not shown.is_empty():
+		var seen := _array(app.get("config").call("get_value", "packs", "seen")).duplicate()
+		for e: Dictionary in shown:
+			if not seen.has(str(e["id"])):
+				seen.append(str(e["id"]))
+		app.get("config").call("set_value", "packs", "seen", seen)
 
 
 ## The newest version for Zenith `zenith` ("" not installed yet: the newest of all): {latest, why}.

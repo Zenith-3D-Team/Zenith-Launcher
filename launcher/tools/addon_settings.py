@@ -39,8 +39,6 @@ def released(clones: pathlib.Path, into: pathlib.Path) -> dict[str, pathlib.Path
     """Each of the catalogue's add-ons as its release tag has it, unpacked: {id: folder}."""
     out = {}
     for entry in json.loads(CATALOG.read_text(encoding="utf-8"))["addons"]:
-        if entry.get("made_for"):
-            continue  # only models: it has no program that could have settings
         version = entry["versions"][0]["version"]
         clone = clones / entry["source"].rstrip("/").rsplit("/", 1)[1]
         r = subprocess.run(["git", "-C", str(clone), "archive", "--format=zip", f"v{version}"], capture_output=True)

@@ -19,6 +19,7 @@ const DLSS_ROW := {"section": "launcher", "key": "dlss", "launcher": true, "type
 	"help": "NVIDIA DLSS needs files that you download from NVIDIA yourself. The launcher checks them and puts them into the version you play."}
 const OLD_NAMES := {"Saves": "Factorio and saves"}  # of a group, for whoever still opens it by that
 const MARKED := 2.0  # seconds a row that was asked for stands out
+const LATER := ["geometry_detail", "water", "ore_ground", "grass_blades"]  # in the presets since 0.3.4 or later: an older Zenith never writes them
 
 var _groups: Array = []  # [title, its button, its box, [row, ...]]; a row: {entry, box, words, set: Callable, reset: Button}
 var _presets := {}
@@ -167,6 +168,7 @@ func _show_group() -> void:
 		for row: Dictionary in g[3]:
 			var hit := Fields.has_words(str(row["words"]), words) if words != "" else str(g[0]) == _group
 			hit = hit and not (_unified and bool(row["entry"].get("apart_only", false)))
+			hit = hit and not Fields.too_new(["", "", row["entry"].get("since", "0")], str(_fields.version.call()))
 			(row["box"] as Control).visible = hit
 			shown_rows += int(hit)
 		(g[2] as Control).visible = shown_rows > 0
@@ -261,12 +263,12 @@ static func sizes(options: Array, monitor: Vector2i) -> Array:
 
 
 ## The preset all its settings match now, or "custom" (client settings.gd preset_now). Both sides within their limits:
-## High's decorative distance is over its own view distance.
+## High's decorative distance is over its own view distance. LATER ones that the file says nothing of don't count.
 func preset_now() -> String:
 	for preset: String in _presets:
 		var all_same := true
 		for key: String in _presets[preset]:
-			if key == "geometry_detail" and not app.zenith.has_value("graphics", key):
+			if key in LATER and not app.zenith.has_value("graphics", key):
 				continue
 			var want: Variant = _presets[preset][key]
 			if _entries.has("graphics/" + key):
@@ -362,7 +364,7 @@ func _read() -> void:
 			if row["entry"].has("unified"):
 				(row["entry"] as Dictionary).merge(row["entry"]["unified" if _unified else "apart"], true)
 				(row["say"] as Callable).call()
-		_show_group()
+	_show_group()  # another Zenith may be in use, with other settings
 	for row: Dictionary in _rows.values():
 		_fill(row)
 	_fields.filling = false

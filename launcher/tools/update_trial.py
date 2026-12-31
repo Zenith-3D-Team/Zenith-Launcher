@@ -149,10 +149,10 @@ class Trial:
         self.site.files = {"/list": json.dumps([release]).encode(), path: data if sends is None else sends}
         self.site.promised = {path: len(data)}
 
-    def folder(self, name: str, zip_file: pathlib.Path | None = None) -> pathlib.Path:
+    def folder(self, name: str, zip_file: pathlib.Path | None = None, at: str = "Mein Launcher ü (1)") -> pathlib.Path:
         self.name, self.runs, self.cases = name, 0, self.cases + 1
         self.case = self.work / "cases" / f"{self.cases:02}"
-        self.home = self.case / "Mein Launcher ü (1)"
+        self.home = self.case / at
         with zipfile.ZipFile(zip_file or self.old) as z:
             for i in z.infolist():
                 to = self.home / i.filename.split("/", 1)[1]
@@ -318,6 +318,16 @@ class Trial:
         self.whole(self.to_v, "updated")
         self.starts(self.to_v)
         self.done()
+
+        for at in ["Zenith-Launcher", f"Zenith-Launcher-{self.from_v}"]:  # the folders of the two downloads
+            home = self.folder(f"update in the folder {at}", at=at)
+            rows = self.run(press=True)
+            opened = [r for r in rows if r["what"] == "opened"]
+            self.say("the new one opens in the same folder", [r["version"] for r in opened] == [self.from_v, self.to_v] and opened[0]["exe"] == opened[1]["exe"]
+                     and home.is_dir() and [p.name for p in self.case.iterdir() if p.name.startswith("Zenith-Launcher")] == [at], rows)
+            self.whole(self.to_v, "updated")
+            self.starts(self.to_v)
+            self.done()
 
         for step in BEFORE + AFTER:
             self.folder(f"ended after \"{step}\"")

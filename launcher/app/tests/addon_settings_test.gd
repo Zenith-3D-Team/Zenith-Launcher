@@ -117,8 +117,6 @@ func _shipped() -> void:
 	var catalog: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/catalog.json"))
 	var wrong: Array = []
 	for e: Dictionary in catalog["addons"]:
-		if e.has("made_for"):
-			continue  # only models
 		var id := str(e["id"])
 		var have: Dictionary = list.get(id.replace("-", "_"), {})
 		if have.is_empty() or have["version"] != e["versions"][0]["version"]:

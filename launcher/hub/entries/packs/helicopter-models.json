@@ -1,11 +1,11 @@
 {
   "id": "helicopter-models",
-  "kind": "addon",
+  "kind": "pack",
   "name": "Helicopter Models (placeholder)",
   "author": "Zenith",
   "team": true,
   "summary": "HelicopterRevival's two helicopters and the landing pad.",
-  "description": "3D models Zenith shows for this mod's things, made by Zenith as placeholders:\n\n- The two helicopters, with turning rotors\n- The landing pad\n\nThey hold nothing of the mod itself: no picture, sound or code. Get the mod in Factorio or on the mod portal.",
+  "description": "3D models Zenith shows for this mod's things, made by Zenith as placeholders:\n\n- The two helicopters, with turning rotors\n- The landing pad\n\nThe mod credits snouz and zumf for its helicopters' graphics. Everyone is named in the pack, with the mod's licence.\n\nThey hold nothing of the mod itself: no picture, sound or code. Get the mod in Factorio or on the mod portal.",
   "licence": "GPL-3.0",
   "homepage": "https://github.com/Zenith-3D-Team/Zenith-Mod-Models",
   "source": "https://github.com/Zenith-3D-Team/Zenith-Mod-Models",

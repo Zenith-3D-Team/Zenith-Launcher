@@ -363,7 +363,7 @@ def demo_models(kept: pathlib.Path) -> None:
     source = (APP / "scripts/core/mod_models.gd").read_text(encoding="utf-8")
     repo = re.search(r'^const REPO := "([^"]+)"', source, re.M).group(1)
     page = f"https://github.com/{repo}/releases/"
-    ids = [f.stem for f in sorted((LAUNCHER / "hub/entries/addons").glob("*.json")) if "made_for" in json.loads(f.read_text(encoding="utf-8"))]
+    ids = [f.stem for f in sorted((LAUNCHER / "hub/entries/packs").glob("*.json")) if "made_for" in json.loads(f.read_text(encoding="utf-8"))]
     assets = [{"name": f"{i}_0.2.0.zip", "size": 5_900_000 + 2_345_678 * n, "digest": "sha256:" + "0" * 64,
                "browser_download_url": f"{page}download/v1/{i}_0.2.0.zip"} for n, i in enumerate(ids[:-1])]
     answer = [{"tag_name": "v1", "draft": False, "prerelease": False, "published_at": "2026-01-20T12:00:00Z", "html_url": page + "tag/v1", "assets": assets}]

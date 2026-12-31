@@ -59,6 +59,7 @@ func _run() -> void:
 	await _small_window()
 	await _zenith_034()
 	await _mods_tab()
+	await _new_ones()
 	print("%d passed, %d failed" % [_passed, _failed])
 	_app.queue_free()
 	await _frames(3)
@@ -95,6 +96,12 @@ static func _addon(dir: String, id: String, name: String, version: String, more 
 
 static func _pack(path: String, name: String, look := "") -> void:
 	_zip(path, {"pack.json": JSON.stringify({"name": name, "version": "1.0.0", "look": look} if look != "" else {"name": name}), "a.glb": "x"})
+
+
+## The models for a mod, in the models folder.
+func _mod_pack(id: String, name: String, version: String) -> void:
+	_zip(str(_app.packs.folder()).path_join(id + ".zip"), {id + "/pack.json": JSON.stringify({"id": id, "name": name + " Models (placeholder)", "version": version}), id + "/a.glb": "x"})
+	_app.packs.emit_signal("changed")
 
 
 ## 0.3.3 as its download was: the looks' add-ons, and their packs beside Zenith's. 0.3.4 has neither, and the player has
@@ -482,7 +489,7 @@ func _others() -> void:
 	check(_words(card).contains("Version 0.2.0 · 5.6 MB") and _words(card).contains("Needs Zenith 0.3.4 or newer; you have 0.3.3.") and _buttons(card).is_empty(), "Mods, with 0.3.3: what is out, and what it needs", _words(card))
 	_bar_on_every_card(shelf)
 	await _why_in_sight(shelf)
-	await _too_old_for_models(shelf)
+	await _too_old_for_models()
 	_app.addons.uninstall("night-lamps")
 	for key: String in before:
 		data[key] = before[key]
@@ -594,24 +601,28 @@ func _why_in_sight(shelf: Control) -> void:
 
 
 ## 0.3.3 doesn't take add-ons that are only models: the reason is said, not only that something is wrong.
-func _too_old_for_models(shelf: Control) -> void:
-	_addon(Paths.user_addons_dir(), "ks-power-models", "KS Power Models (placeholder)", "0.2.0", {"entry": "", "model_pack": "models", "api": 1.91}, {"models/a.glb": "x"})
-	_addon(Paths.user_addons_dir(), "flare-stack-models", "Flare Stack Models (placeholder)", "0.2.0", {"entry": "", "model_pack": "models", "api": 1.91})
+func _too_old_for_models() -> void:
+	_app.open_page("addons", {"tab": "community"})
+	await _frames()
+	var shelf: Control = _page("addons").get("_shelf")
+	shelf.call("close_entry")
+	_addon(Paths.user_addons_dir(), "far-lamps", "Far lamps", "2.0.0", {"entry": "", "model_pack": "models", "api": 1.91}, {"models/a.glb": "x"})
 	_app.addons.emit_signal("changed")
 	await _frames()
-	var card := _card(shelf, "ks-power-models")
-	check(_words(card).contains("Installed, but needs Zenith 0.3.4 or newer") and not _words(card).contains("broken") and _buttons(card) == ["Uninstall"], "installed by hand with 0.3.3: it isn't broken, it needs a newer Zenith", _words(card))
-	shelf.call("show_entry", "ks-power-models")
+	var card := _card(shelf, "far-lamps")
+	check(_words(card).contains("Installed, but needs Zenith 0.3.4 or newer") and not _words(card).contains("broken") and _buttons(card).has("Uninstall"), "installed by hand with 0.3.3: it isn't broken, it needs a newer Zenith", _words(card))
+	shelf.call("show_entry", "far-lamps")
 	await _frames()
 	var said := _words(shelf.get("_detail"))
 	check(said.contains("Zenith can't use it: it needs Zenith 0.3.4 or newer."), "in full too", said.left(400))
-	card = (shelf.get("_items") as Array).filter(func(b: Button) -> bool: return str(b.get_meta("entry")) == "flare-stack-models")[0]
-	shelf.call("show_entry", "flare-stack-models")
+	_app.addons.uninstall("far-lamps")
+	_addon(Paths.user_addons_dir(), "far-lamps", "Far lamps", "2.0.0", {"entry": "", "model_pack": "models", "api": 1.91})
+	_app.addons.emit_signal("changed")
 	await _frames()
+	card = (shelf.get("_items") as Array).filter(func(b: Button) -> bool: return str(b.get_meta("entry")) == "far-lamps")[0]
 	said = _words(shelf.get("_detail"))
 	check(said.contains("Installed, but broken") and said.contains("Zenith can't use it: its model pack folder is missing from the zip.") and _words(card).contains("Broken"), "one that is broken: what is wrong with it", [said.left(400), _words(card)])
-	_app.addons.uninstall("ks-power-models")
-	_app.addons.uninstall("flare-stack-models")
+	_app.addons.uninstall("far-lamps")
 	shelf.call("close_entry")
 	await _frames()
 
@@ -726,11 +737,11 @@ func _while_it_downloads(shelf: Control) -> void:
 	var card: Array = held.call(_card(shelf, "flare-stack-models"))
 	shelf.call("show_entry", "flare-stack-models")
 	await _frames()
-	check(_app.addons.busy("flare-stack-models") and card == [["Installing…", true], ["Uninstall", true]] and held.call(shelf.get("_detail")) == card, "while it is downloaded neither can, on the card and in full", [card, held.call(shelf.get("_detail"))])
+	check(_app.packs.busy("flare-stack-models") and card == [["Installing…", true], ["Uninstall", true]] and held.call(shelf.get("_detail")) == card, "while it is downloaded neither can, on the card and in full", [card, held.call(shelf.get("_detail"))])
 	for b: Button in (_app.get("_jobs") as Node).find_children("*", "Button", true, false):
 		b.pressed.emit()  # Cancel
 	var until := Time.get_ticks_msec() + 15000
-	while _app.addons.busy("flare-stack-models") and Time.get_ticks_msec() < until:
+	while _app.packs.busy("flare-stack-models") and Time.get_ticks_msec() < until:
 		await process_frame
 	await _frames()
 	check(held.call(shelf.get("_detail")) == [["Update", false], ["Uninstall", false]], "and after it both can again", held.call(shelf.get("_detail")))
@@ -740,8 +751,7 @@ func _while_it_downloads(shelf: Control) -> void:
 
 ## Models that aren't released, which the player has put there: their version and switch, and no note that they aren't out.
 func _by_hand(shelf: Control) -> void:
-	_addon(Paths.user_addons_dir(), "cargo-ships-models", "Cargo Ships Models (placeholder)", "0.1.0", {"entry": "", "model_pack": "models", "api": 1.91}, {"models/a.glb": "x"})
-	_app.addons.emit_signal("changed")
+	_mod_pack("cargo-ships-models", "Cargo Ships", "0.1.0")
 	shelf.call("show_entry", "cargo-ships-models")
 	await _frames()
 	var detail: Control = shelf.get("_detail")
@@ -750,7 +760,7 @@ func _by_hand(shelf: Control) -> void:
 	await _frames()
 	check(_words(_app.get("_dialogs")).contains("It can't be installed again from the launcher yet."), "Uninstall says that there is no way back yet", _words(_app.get("_dialogs")))
 	await _answer("Uninstall")
-	check(_words(detail).contains("Not released yet.") and _app.addons.item("cargo-ships-models").is_empty(), "then the note is there again", _words(detail).left(400))
+	check(_words(detail).contains("Not released yet.") and _app.packs.item("cargo-ships-models").is_empty(), "then the note is there again", _words(detail).left(400))
 	shelf.call("show_entry", "flare-stack-models")
 	await _frames()
 	_by_key(detail, "flare-stack-models/uninstall").emit_signal("pressed")
@@ -764,8 +774,7 @@ func _by_hand(shelf: Control) -> void:
 ## With 0.3.4: one installed and older than what is out, one that isn't there, and the others not released yet.
 func _mods_tab() -> void:
 	_models_out({"flare-stack-models": _models_version("0.2.0"), "ks-power-models": _models_version("0.2.0")})
-	_addon(Paths.user_addons_dir(), "flare-stack-models", "Flare Stack Models (placeholder)", "0.1.0", {"entry": "", "model_pack": "models", "api": 1.91}, {"models/a.glb": "x"})
-	_app.addons.emit_signal("changed")
+	_mod_pack("flare-stack-models", "Flare Stack", "0.1.0")
 	_view.size = Vector2i(1280, 800)
 	_app.open_page("packs", {"tab": "mods"})
 	await _frames(20)
@@ -775,7 +784,7 @@ func _mods_tab() -> void:
 	await _frames()
 
 	var card := _card(shelf, "flare-stack-models")
-	check(_words(card).contains("Version 0.1.0 · added by you") and _words(card).contains("0.2.0 is newer") and _words(card).contains("Off") and _buttons(card) == ["Update", "Uninstall"], "Mods: the version there is, the newer one, on or off, Update and Uninstall", _words(card))
+	check(_words(card).contains("Version 0.1.0 · added by you") and _words(card).contains("0.2.0 is newer") and _words(card).contains("\nOn") and _buttons(card) == ["Update", "Uninstall"], "Mods: the version there is, the newer one, on or off, Update and Uninstall", _words(card))
 	card = _card(shelf, "ks-power-models")
 	check(_words(card).contains("Version 0.2.0 · 5.6 MB") and _words(card).contains("Not installed") and _buttons(card) == ["Install"], "one that is out: Install, with its version and size", _words(card))
 	var waits := _card(shelf, "cargo-ships-models")
@@ -790,13 +799,13 @@ func _mods_tab() -> void:
 			"%s: the mod, its author, its link and the mark" % id, words)
 
 	await _click(_by_key(_card(shelf, "flare-stack-models"), "flare-stack-models/on").get_global_rect().get_center())
-	check(bool(_app.addons.item("flare-stack-models")["on"]) and str(shelf.get("_open")) == "" and not _app.dialog_open(), "its switch switches, asks nothing and opens nothing")
+	check(not bool(_app.packs.item("flare-stack-models")["on"]) and str(shelf.get("_open")) == "" and not _app.dialog_open(), "its switch switches, asks nothing and opens nothing")
 	await _click(_by_key(_card(shelf, "ks-power-models"), "ks-power-models/install").get_global_rect().get_center())
-	check(str(shelf.get("_open")) == "" and _app.addons.busy("ks-power-models") and _buttons(_card(shelf, "ks-power-models")) == ["Installing…"], "Install installs, says so on the card and opens nothing", _buttons(_card(shelf, "ks-power-models")))
+	check(str(shelf.get("_open")) == "" and _app.packs.busy("ks-power-models") and _buttons(_card(shelf, "ks-power-models")) == ["Installing…"], "Install installs, says so on the card and opens nothing", _buttons(_card(shelf, "ks-power-models")))
 	for b: Button in (_app.get("_jobs") as Node).find_children("*", "Button", true, false):
 		b.pressed.emit()  # Cancel: nobody answers at that address
 	var until := Time.get_ticks_msec() + 15000
-	while _app.addons.busy("ks-power-models") and Time.get_ticks_msec() < until:
+	while _app.packs.busy("ks-power-models") and Time.get_ticks_msec() < until:
 		await process_frame
 	await _frames()
 	check(_buttons(_card(shelf, "ks-power-models")) == ["Install"], "cancelled: it can be pressed again", _buttons(_card(shelf, "ks-power-models")))
@@ -811,9 +820,9 @@ func _mods_tab() -> void:
 	check(said.contains("Version 0.1.0 · added by you") and said.contains("0.2.0 is newer") and _buttons(detail).has("Update") and _buttons(detail).has("Uninstall") and _buttons(detail).has("View models"), "in full: versions and buttons", said)
 	check(said.contains("Unofficial placeholder") and said.contains("by GotLag") and said.contains("Made for the mod") and _by_key(detail, "flare-stack-models/mod0") is LinkButton, "with the mod's author, its link and the mark", said)
 	await _click(_by_key(detail, "flare-stack-models/uninstall").get_global_rect().get_center())
-	check(_app.dialog_open() and _words(_app.get("_dialogs")).contains("Your worlds aren't touched.") and not _words(_app.get("_dialogs")).contains("settings"), "Uninstall asks first, and says nothing of settings there aren't", _words(_app.get("_dialogs")))
+	check(_app.dialog_open() and _words(_app.get("_dialogs")).contains("The pack goes to the recycle bin.") and not _words(_app.get("_dialogs")).contains("again"), "Uninstall asks first", _words(_app.get("_dialogs")))
 	await _answer("Uninstall")
-	check(_app.addons.item("flare-stack-models").is_empty() and _buttons(detail).has("Install") and str(shelf.get("_open")) == "flare-stack-models", "then it can be installed again", _words(detail))
+	check(_app.packs.item("flare-stack-models").is_empty() and _buttons(detail).has("Install") and str(shelf.get("_open")) == "flare-stack-models", "then it can be installed again", _words(detail))
 	shelf.call("close_entry")
 	await _frames()
 
@@ -826,8 +835,117 @@ func _mods_tab() -> void:
 	_view.size = Vector2i(1280, 800)
 	await _frames()
 	_models_out({"ks-power-models": _models_version("0.3.0", "0.9.0")})
-	_addon(Paths.user_addons_dir(), "ks-power-models", "KS Power Models (placeholder)", "0.2.0", {"entry": "", "model_pack": "models", "api": 1.91}, {"models/a.glb": "x"})
-	_app.addons.emit_signal("changed")
+	_mod_pack("ks-power-models", "KS Power", "0.2.0")
 	await _frames()
 	card = _card(shelf, "ks-power-models")
 	check(_words(card).contains("0.3.0 is newer, for Zenith 0.9.0 and newer") and _buttons(card) == ["Uninstall"], "a newer one that this Zenith can't use is named, without Update", _words(card))
+
+
+func _dot() -> bool:
+	return (_page("packs").get("_new") as Control).is_visible_in_tree()
+
+
+func _news_of(page: Control) -> Array:
+	return page.find_children("*", "Label", true, false).filter(func(l: Label) -> bool: return l.text == "New" and l.is_visible_in_tree())
+
+
+## Models that came out: a dot at Model packs and at its Mods tab, "New" on their cards, and a card on the first page that leads
+## there. Shown once, they are new no longer. Nothing is asked for.
+func _new_ones() -> void:
+	var nav: Object = _app.get("_pages_list")
+	var marked := func() -> bool: return (nav.get("_news") as Dictionary).has(_app.get("_nav")["packs"])
+	var home := func() -> String: return _words(_app.get("_pages")["play"][0].get("_notes"))
+	var asked: int = _app.catalog.mod_models._asked_at
+	_app.open_page("play")
+	_app.config.set_value("packs", "seen", [])
+	_models_out({})
+	_app.catalog.changed.emit()
+	await _frames()
+	check(not marked.call() and not home.call().contains("New model pack"), "no models are out: nothing is new", home.call())
+	_models_out({"ks-power-models": _models_version("0.2.0")})
+	_app.catalog.changed.emit()
+	await _frames()
+	check(not marked.call(), "one that is there already isn't new")
+	_models_out({"helicopter-models": _models_version("0.2.0", "0.9.0")})
+	_app.catalog.changed.emit()
+	await _frames()
+	check(not marked.call(), "nor one this Zenith can't use")
+	_models_out({"helicopter-models": _models_version("0.2.0"), "aircraft-models": _models_version("0.2.0")})
+	await _app.call("_look_for_packs")  # as at the start, with what was kept
+	await _frames()
+	check(marked.call() and (_app.get("_nav")["packs"] as Button).accessibility_description != "", "two came out: Model packs is marked")
+	check(home.call().contains("New model packs: 3D models for the mods Aircraft and HelicopterRevival."), "and the first page says which", home.call())
+	_app.open_page("packs")
+	_page("packs").call("open_tab", 0)
+	await _frames()
+	check(marked.call() and _dot() and _news_of(_page("packs")).is_empty(), "Installed: the dot is at the Mods tab, and stays", _news_of(_page("packs")).size())
+	var shelf: Control = _page("packs").get("_mods")
+	shelf.call("show_entry", "cargo-ships-models")
+	(shelf.get("_find") as LineEdit).text = "cargo"
+	_app.open_page("play")
+	await _frames()
+	for b: Button in (_app.get("_pages")["play"][0].get("_notes") as Node).find_children("*", "Button", true, false):
+		if b.text == "See the models":
+			await _click(b.get_global_rect().get_center())
+	await _frames()
+	check(_app.current_page == "packs" and shelf.is_visible_in_tree() and str(shelf.get("_open")) == "" and (shelf.get("_cards") as Array).size() == 8, "its button opens the whole list of mods, whatever was open or searched for", [_app.current_page, shelf.get("_open")])
+	check(_news_of(_card(shelf, "aircraft-models")).size() == 1 and _news_of(_card(shelf, "helicopter-models")).size() == 1 and _news_of(_page("packs")).size() == 2 and not _dot(), "New on their cards and no others, and no dot at the tab", _news_of(_page("packs")).size())
+	check(not marked.call() and _saved_seen() == ["aircraft-models", "helicopter-models"], "seen: the mark at Model packs goes, and it is kept", _saved_seen())
+	shelf.call("fill")
+	await _frames()
+	check(_news_of(_page("packs")).size() == 2, "the cards keep it while the list is open")
+	shelf.call("show_entry", "aircraft-models")
+	await _frames()
+	check(_news_of(shelf.get("_names")).size() == 2, "the list beside an open one has it too")
+	shelf.call("close_entry")
+	_app.open_page("play")
+	await _frames()
+	check(not home.call().contains("New model pack"), "the first page says it no more", home.call())
+	_app.open_page("packs", {"tab": "mods"})
+	await _frames()
+	check(_news_of(_page("packs")).is_empty(), "and the cards have lost it", _news_of(_page("packs")).size())
+	_models_out({"helicopter-models": _models_version("0.3.0"), "mining-drones-models": _models_version("0.2.0")})
+	_app.open_page("play")
+	_app.catalog.changed.emit()
+	await _frames()
+	check(home.call().contains("New model pack: 3D models for the mod Mining Drones."), "later one more: only that one, not a newer version", home.call())
+	for b: Button in (_app.get("_pages")["play"][0].get("_notes") as Node).find_children("*", "Button", true, false):
+		if b.text == "Not now":
+			await _click(b.get_global_rect().get_center())
+	await _frames()
+	check(not marked.call() and not home.call().contains("New model pack"), "Not now: gone, with the mark", home.call())
+	_models_out({})
+	_app.config.set_value("packs", "seen", [])
+	_app.config.set_value("packs", "looked", false)  # a launcher that was just downloaded, or updated from 1.0.0
+	_app.catalog.changed.emit()
+	await _frames()
+	check(marked.call() and home.call().contains("Have a look at them under Model packs, Mods."), "never looked: the dot and the card, with nothing known from GitHub", home.call())
+	_app.open_page("packs")
+	_page("packs").call("open_tab", 0)
+	await _frames()
+	check(marked.call() and _dot(), "Installed isn't it: both dots stay")
+	_page("packs").call("open_tab", 2)
+	await _frames()
+	check(not marked.call() and not _dot() and bool(_app.config.get_value("packs", "looked")), "the Mods tab is: gone, and kept")
+	_models_out({"helicopter-models": _models_version("0.2.0")})
+	_app.open_page("play")
+	_app.catalog.changed.emit()
+	await _frames()
+	check(not marked.call() and not home.call().contains("Mods"), "GitHub's answer after the first look brings nothing back", home.call())
+	_app.config.set_value("packs", "looked", false)
+	_app.catalog.changed.emit()
+	await _frames()
+	for b: Button in (_app.get("_pages")["play"][0].get("_notes") as Node).find_children("*", "Button", true, false):
+		if b.text == "Not now":
+			await _click(b.get_global_rect().get_center())
+	await _frames()
+	check(not marked.call() and not home.call().contains("Have a look"), "Not now does for the first look too", home.call())
+	check(_app.catalog.mod_models._asked_at == asked, "nothing of it asked the internet")
+
+
+func _saved_seen() -> Array:
+	var kept := ConfigFile.new()
+	kept.load(Paths.config_file())
+	var ids: Array = (kept.get_value("packs", "seen", []) as Array).duplicate()
+	ids.sort()
+	return ids

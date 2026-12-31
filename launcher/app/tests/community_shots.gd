@@ -70,6 +70,7 @@ func _ready() -> void:
 	await _shot("packs_mods")
 	app.call("open_page", "packs", {"tab": "mods", "entry": "cargo-ships-models"})
 	await _shot("packs_mod_entry")
+	await _new_models(app)
 	await _models(app)
 	app.get("zenith").set("locked", true)
 	app.call("open_page", "addons", {})
@@ -110,6 +111,30 @@ func _optional(app: Control) -> void:
 	await _official(app, "addons_optional_newer_not_there")
 
 
+## The models for mods on the day they come out: "New" on the first page, at the tab and on the cards.
+func _new_models(app: Control) -> void:
+	var build := Args.value("--library-dir=").path_join("0.3.3/BUILD.json")
+	var before := FileAccess.get_file_as_string(build)
+	_text(build, before.replace("0.3.3", "0.3.4"))
+	var models: RefCounted = app.get("catalog").get("mod_models")
+	for e: Dictionary in app.get("catalog").call("entries", "pack"):
+		models.get("_packs")[str(e["id"]).replace("-", "_")] = {"version": "0.2.0", "url": "http://127.0.0.1:9/x.zip", "sha256": "0".repeat(64), "size": 7850055,
+			"released": "2030-01-01", "zenith_min": "0.3.4", "changes": ""}
+	app.get("config").call("set_value", "packs", "seen", [])
+	(app.get("_pages")["packs"][0] as Control).call("open_tab", 0)
+	app.call("open_page", "play")
+	app.get("installs").call("rescan")
+	app.get("catalog").emit_signal("changed")
+	await _shot("new_models_home")
+	app.call("open_page", "packs")
+	await _shot("new_models_installed")
+	app.call("open_page", "packs", {"tab": "mods", "all": true})
+	await _shot("new_models_mods")
+	(models.get("_packs") as Dictionary).clear()
+	_text(build, before)
+	app.get("installs").call("rescan")
+
+
 ## The models for mods with a Zenith that can use them: one is on, one off, one older than what is out, the others aren't there.
 func _models(app: Control) -> void:
 	var build := Args.value("--library-dir=").path_join("0.3.3/BUILD.json")
@@ -118,9 +143,9 @@ func _models(app: Control) -> void:
 	app.get("installs").call("rescan")
 	var files := {"flare-stack-models": ["Flare Stack", "0.2.0", true], "aircraft-models": ["Aircraft", "0.1.0", true], "cargo-ships-models": ["Cargo Ships", "0.2.0", false]}
 	for id: String in files:
-		var m := {"id": id, "name": files[id][0] + " Models (placeholder)", "version": files[id][1], "api": 1.91, "author": "unjustodin", "model_pack": "models"}
-		_zip(Paths.user_addons_dir() + "/%s_%s.zip" % [id, files[id][1]], {"addon.json": JSON.stringify(m), "models/a.glb": "x"})
-		app.get("addons").call("set_on", id, files[id][2])
+		var m := {"id": id, "name": files[id][0] + " Models (placeholder)", "version": files[id][1], "author": "unjustodin"}
+		_zip(str(app.get("packs").call("folder")).path_join(id + ".zip"), {"pack.json": JSON.stringify(m), "a.glb": "x"})
+		app.get("packs").call("set_on", "zip:%s.zip" % id, files[id][2])
 	app.call("open_page", "packs", {"tab": "mods"})
 	var shelf := app.get("_pages")["packs"][0].get("_mods") as Control
 	shelf.call("close_entry")
@@ -132,7 +157,7 @@ func _models(app: Control) -> void:
 	app.call("open_page", "packs", {"tab": "mods", "entry": "aircraft-models"})
 	await _shot("packs_mod_entry_there")
 	for id: String in files:
-		DirAccess.remove_absolute(Paths.user_addons_dir() + "/%s_%s.zip" % [id, files[id][1]])
+		app.get("packs").call("remove", "zip:%s.zip" % id)
 	_text(build, before)
 	app.get("installs").call("rescan")
 

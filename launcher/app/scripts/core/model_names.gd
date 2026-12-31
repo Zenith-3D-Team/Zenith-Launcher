@@ -12,6 +12,8 @@ const SUFFIXES := ["-straight-vertical-single", "-straight-horizontal", "-corner
 	"-curve-right", "-curve-left", "-ending-up", "-t-right", "-t-down", "-t-left", "-gate-ns", "-gate-ew", "-gate-n", "-gate-e", "-gate-s", "-gate-w", "-sparse", "-attack", "-corpse",
 	"-window", "-cross", "-pylon", "-start", "-south", "-t-up", "-east", "-west", "-rich", "-fill", "-wet", "-nesw", "-nes", "-nsw",
 	"-esw", "-new", "-old", "-thin", "-end", "-ne", "-nw", "-ns", "-es", "-ew", "-sw", "-n", "-e", "-s", "-w", "-1", "-2", "-3"]
+## An enemy up close, and its body there: kept with the enemy, which the game does by its own list (creature_models.gd).
+const NEAR_SUFFIXES := ["-dead", "-near"]
 const PREFIX_FAMILIES := {"cargo-bay-": "cargo-bay", "inserter-arm-basic-": "inserter", "inserter-arm-long-": "long-handed-inserter",
 	"inserter-arm-bulk-": "bulk-inserter", "inserter-arm-stack-": "stack-inserter", "character-": "character",
 	"demolisher-": "demolisher", "pump-wagon-arm-": "pump"}
@@ -81,7 +83,7 @@ func _cut(f: String) -> String:
 	for s: String in ALWAYS_SUFFIXES:
 		if f.ends_with(s) and f.length() > s.length():
 			return f.substr(0, f.length() - s.length())
-	for s: String in SUFFIXES:
+	for s: String in SUFFIXES + NEAR_SUFFIXES:
 		if f.ends_with(s) and names.has(f.substr(0, f.length() - s.length())):
 			return f.substr(0, f.length() - s.length())
 	return ""

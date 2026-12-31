@@ -62,7 +62,7 @@ func build() -> void:
 	_build_more()
 	_all.minimum_size_changed.connect(_fit)
 	_scroll.resized.connect(_fit)
-	for part: String in ["installs", "releases", "game", "saves", "factorio", "news"]:
+	for part: String in ["installs", "releases", "game", "saves", "factorio", "news", "catalog"]:
 		var o: Object = app.get(part)
 		if o != null and o.has_signal("changed"):
 			o.connect("changed", _refresh_soon)
@@ -195,6 +195,29 @@ func _refresh_notes() -> void:
 		var playing := str(app.installs.current()["version"])
 		_notes.add_child(_note("Zenith %s is installed. You play %s." % [version, playing] if there != ""
 			else "Zenith %s is out (%s); you play %s. Your worlds and settings stay." % [version, Ui.size_text(int(update["asset"]["size"])), playing], choices))
+	# After the word of a newer Zenith, not beside it: the page fits its window with one, and the models may need that Zenith.
+	if bool(app.catalog.mods_to_see()) and (update.is_empty() or not app.releases.unnoticed()):
+		var models: Array = app.catalog.new_mods()
+		_notes.add_child(_note(_new_models(models) if not models.is_empty() else FIRST_LOOK, [Ui.button("See the models", app.open_page.bind("packs", {"tab": "mods", "all": true}), "go"),
+			Ui.button("Not now", _not_now.bind(models), "normal", "They stay under Model packs, Mods")]))
+
+
+## Until the player has looked once, when nothing is known of single ones.
+const FIRST_LOOK := "New: 3D models for some of Factorio's mods. Have a look at them under Model packs, Mods."
+
+
+## "New model packs: 3D models for the mods Aircraft, Cargo Ships, Flare Stack and 5 more."
+static func _new_models(models: Array) -> String:
+	var names := PackedStringArray(models.map(func(e: Dictionary) -> String: return str(e["made_for"][0]["title"])))
+	var last := names[-1] if names.size() < 5 else "%d more" % (names.size() - 3)
+	var first := names.slice(0, names.size() - 1 if names.size() < 5 else 3)
+	return "New model pack%s: 3D models for the mod%s %s." % ["" if names.size() == 1 else "s", "" if names.size() == 1 else "s",
+		last if first.is_empty() else ", ".join(first) + " and " + last]
+
+
+func _not_now(models: Array) -> void:
+	app.catalog.see_mods(models)
+	_refresh_soon()
 
 
 func _forget_crash() -> void:

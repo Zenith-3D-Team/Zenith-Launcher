@@ -1,11 +1,11 @@
 {
   "id": "mining-drones-models",
-  "kind": "addon",
+  "kind": "pack",
   "name": "Mining Drones Models (placeholder)",
   "author": "Zenith",
   "team": true,
   "summary": "The mining depot and its drones.",
-  "description": "3D models Zenith shows for this mod's things, made by Zenith as placeholders:\n\n- The mining depot\n- The drones\n\nThey hold nothing of the mod itself: no picture, sound or code. Get the mod in Factorio or on the mod portal.",
+  "description": "3D models Zenith shows for this mod's things, made by Zenith as placeholders:\n\n- The mining depot\n- The drones\n\nThe mod credits snouz for graphics. Everyone is named in the pack, with the mod's licence.\n\nThey hold nothing of the mod itself: no picture, sound or code. Get the mod in Factorio or on the mod portal.",
   "licence": "GPL-3.0",
   "homepage": "https://github.com/Zenith-3D-Team/Zenith-Mod-Models",
   "source": "https://github.com/Zenith-3D-Team/Zenith-Mod-Models",

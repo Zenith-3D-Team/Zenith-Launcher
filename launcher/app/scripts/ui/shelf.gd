@@ -1,8 +1,8 @@
 extends VBoxContainer
 ## What the catalogue offers on the Add-ons and Model packs pages, as cards to search through, and one entry in full. Its
 ## page sets `app`, `kind` and `part` (addons.gd or packs.gd). Kinds: "official", the Zenith team's add-ons; "addon" and
-## "pack", the community's; "mod", the add-ons that are models for a Factorio mod: each with that mod's page and author,
-## and marked as unofficial. Their versions are those of the packs' own releases (core/mod_models.gd).
+## "pack", the community's; "mod", the model packs for a Factorio mod: each with that mod's page and author, and marked
+## as unofficial. Their versions are those of the packs' own releases (core/mod_models.gd).
 ##
 ## Nothing open: a grid of cards over the whole width. A press on one opens it: then the list is a narrow column at the
 ## left, with the open one marked, and the entry stands at its right; in a small window the entry has the whole width. The
@@ -41,6 +41,7 @@ var _find: LineEdit
 var _tag: OptionButton
 var _sort: OptionButton
 var _mine: Button  # only the mods the player has: for "mod"
+var _fresh := {}  # ids marked "New": until the list is left
 var _yours := {}  # core/game_mods.gd names()
 var _check: Button
 var _bar: HBoxContainer
@@ -154,7 +155,7 @@ func start(a: Control, k: String, p: Object) -> void:
 	app = a
 	kind = k
 	part = p
-	_acts = Actions.new(a, p, k == "pack")
+	_acts = Actions.new(a, p, not _is_addon())
 	_acts.stale.connect(refresh)
 	_acts.done.connect(func(why: String, good: String) -> void:
 		say(app, why, good)
@@ -211,7 +212,7 @@ func start(a: Control, k: String, p: Object) -> void:
 	_build_split()
 	_foot = Ui.label("", Ui.SMALL, Ui.MUTED, true)
 	add_child(_foot)
-	for o: Object in [app.get("catalog"), part, app.get("installs"), app.get("game")] + ([app.get("addons")] if k == "pack" else []):  # (a pack can wait for its add-on)
+	for o: Object in [app.get("catalog"), part, app.get("installs"), app.get("game")] + ([] if _is_addon() else [app.get("addons")]):  # (a pack can wait for its add-on)
 		if o != null and o.has_signal("changed"):
 			o.connect("changed", refresh)
 
@@ -272,6 +273,8 @@ func _arrange() -> void:
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_APPLICATION_FOCUS_IN and _mine != null:  # a mod may have been installed in Factorio meanwhile
 		refresh()
+	elif what == NOTIFICATION_VISIBILITY_CHANGED and not is_visible_in_tree():
+		_fresh.clear()
 
 
 func _set_columns() -> void:
@@ -318,12 +321,14 @@ func _entries() -> Array:
 	if app.get("catalog") == null:
 		return []
 	var all: Array = app.get("catalog").call("entries", _catalog_kind())
-	return all if kind == "pack" else all.filter(func(e: Dictionary) -> bool: return kind_of(e) == kind)
+	return all.filter(func(e: Dictionary) -> bool: return kind_of(e) == kind)
 
 
-## Which list an add-on's entry is in.
+## Which list an entry is in.
 static func kind_of(e: Dictionary) -> String:
-	return "mod" if not _mods(e).is_empty() else "official" if is_team(e) else "addon"
+	if str(e["kind"]) == "pack":
+		return "pack" if _mods(e).is_empty() else "mod"
+	return "official" if is_team(e) else "addon"
 
 
 static func is_team(e: Dictionary) -> bool:
@@ -340,7 +345,7 @@ func tab_name() -> String:
 
 
 func _catalog_kind() -> String:
-	return "pack" if kind == "pack" else "addon"
+	return "addon" if _is_addon() else "pack"
 
 
 ## The Factorio mods an entry's models are for: [{mod, title, author, licence}], the main one first.
@@ -412,6 +417,11 @@ func fill() -> void:
 
 func _fill() -> void:
 	_read_have()
+	if kind == "mod" and app.get("catalog") != null and is_visible_in_tree():
+		var new: Array = app.get("catalog").call("new_mods")
+		for e: Dictionary in new:
+			_fresh[str(e["id"])] = true
+		app.get("catalog").call("see_mods", new)
 	var all := _entries()
 	var words := _find.text.strip_edges().to_lower().split(" ", false)
 	var tag := _tag.get_item_text(_tag.selected) if _tag.selected > 0 else ""
@@ -480,6 +490,9 @@ func _fill_names(shown: Array) -> void:
 		if _acts.can_update(e, have):
 			b.beside(Ui.badge("Update", Ui.WARN))
 			b.accessibility_description = _acts.newer(e, have)
+		elif _fresh.has(id):
+			b.beside(Ui.badge("New", Ui.ACCENT))
+			b.accessibility_description = "New"
 		b.toggle_mode = true
 		b.button_group = group
 		b.set_pressed_no_signal(id == _open)
@@ -541,6 +554,16 @@ static func _released(e: Dictionary) -> String:
 	return str(e["versions"][0].get("released", "")) if not (e["versions"] as Array).is_empty() else ""
 
 
+## The whole list from its top, whatever was open or searched for.
+func show_all() -> void:
+	close_entry()
+	_find.text = ""
+	_tag.select(0)
+	_mine.set_pressed_no_signal(false)
+	(_list as ScrollContainer).scroll_vertical = 0
+	refresh()
+
+
 func _on_clear() -> void:
 	_find.text = ""
 	_tag.select(0)
@@ -573,7 +596,11 @@ func _card(e: Dictionary) -> Control:
 	summary.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	summary.max_lines_visible = 3
 	summary.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	var col := Ui.column([head, summary], 6)
+	var top: Control = head
+	if _fresh.has(id):
+		head.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		top = Ui.row([head, Ui.badge("New", Ui.ACCENT)])
+	var col := Ui.column([top, summary], 6)
 	if kind == "mod":
 		_make_mod_card(col, e)
 	else:
@@ -593,7 +620,7 @@ func _card(e: Dictionary) -> Control:
 		if b != null:
 			row.add_child(b)
 	col.add_child(row)
-	var p := Ui.open_card(col, show_entry.bind(id), "%s, details" % name_of(e))
+	var p := Ui.open_card(col, show_entry.bind(id), "%s, %sdetails" % [name_of(e), "new, " if _fresh.has(id) else ""])
 	var whole := p.get_child(0) as Button
 	whole.gui_input.connect(_on_card_key.bind(whole))
 	name_control(whole, id + "/open")
@@ -692,7 +719,7 @@ static func _mod_picture(id: String) -> Texture2D:
 
 
 func _read_have() -> void:
-	_have = part.call("everything" if kind == "pack" else "list")
+	_have = part.call("list" if _is_addon() else "everything")
 
 
 func _installed(e: Dictionary) -> Dictionary:
@@ -809,7 +836,7 @@ func _fill_entry(e: Dictionary) -> void:
 	_arrange()
 	if have.is_empty() and str(e["why"]) != "":  # first: a mod's names and picture fill the page
 		col.add_child(Ui.note(str(e["why"])))
-	elif kind == "pack" and str(part.call("folder")) == "":
+	elif not _is_addon() and str(part.call("folder")) == "":
 		col.add_child(Ui.note("Install Zenith first: a model pack goes into its folder.", Ui.button("Open Versions", func() -> void: app.call("open_page", "versions"))))
 	if kind == "mod":
 		_fill_mod(col, e)
@@ -867,8 +894,10 @@ func _entry_buttons(e: Dictionary, have: Dictionary) -> Control:
 	for b: Button in [_acts.install_of(e, have), _acts.uninstall_of(e, have)]:
 		if b != null:
 			row.add_child(b)
-	if not have.is_empty() and str(have.get("model_pack", "")) != "" and str(have["problem"]) == "" and bool(have["on"]) and Packs.is_recent(app):
-		var pack := Packs.ADDON_PREFIX + str(have["id"])
+	var pack := "" if have.is_empty() or str(have["problem"]) != "" or have.has("waits_for") else str(have["id"])
+	if pack != "" and _is_addon():
+		pack = Packs.ADDON_PREFIX + pack if str(have["model_pack"]) != "" and bool(have["on"]) and Packs.is_recent(app) else ""
+	if pack != "":
 		row.add_child(name_control(Ui.button("View models", func() -> void: app.call("open_page", "packs", {"models": pack}), "normal", "See everything in it, and choose what is used"), "models"))
 	return row
 
@@ -899,7 +928,7 @@ func _browse(address: String) -> void:
 func _on_report(e: Dictionary) -> void:
 	var what := "add-on" if _is_addon() else "model pack"
 	var version := str(e["versions"][0]["version"]) if not (e["versions"] as Array).is_empty() else "not released"
-	_browse("%s?title=%s&body=%s" % [ISSUES, ("%s: %s" % ["Add-on" if kind == "official" else "Community " + what, str(e["name"])]).uri_encode(),
+	_browse("%s?title=%s&body=%s" % [ISSUES, ("%s: %s" % [{"official": "Add-on", "mod": "Model pack"}.get(kind, "Community " + what), str(e["name"])]).uri_encode(),
 		("About the %s \"%s\" (%s, %s) in the launcher's catalogue.\n\nWhat is wrong with it:\n" % [what, str(e["name"]), str(e["id"]), version]).uri_encode()])
 
 

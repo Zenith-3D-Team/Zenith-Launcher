@@ -101,6 +101,7 @@ func _run() -> void:
 	await _typing()
 	_resets()
 	_presets()
+	_later()
 	_broken()
 	_locked()
 	await _own_folder()
@@ -563,6 +564,22 @@ func _preset(name: String) -> void:
 	_page.call("_apply", _page.get("_entries")["graphics/preset"], name)
 
 
+## A setting the Zenith in use hasn't got isn't listed.
+func _later() -> void:
+	var fields: Object = _page.get("_fields")
+	var before: Callable = fields.get("version")
+	(_page.get("_search") as LineEdit).text = "lakes"
+	var seen: Array = []
+	for version: String in ["0.3.4", "0.3.4.27", "0.3.5"]:
+		fields.set("version", func() -> String: return version)
+		_page.call("_read")
+		seen.append((_page.get("_rows")["graphics/water"]["box"] as Control).visible)
+	check(seen == [false, true, true], "Water is listed for a Zenith newer than 0.3.4 only", seen)
+	fields.set("version", before)
+	(_page.get("_search") as LineEdit).text = ""
+	_page.call("_read")
+
+
 func _presets() -> void:
 	_with({VIEW: 10, ENTITY: 320, DECOR: 320})
 	var before := _file()
@@ -580,6 +597,15 @@ func _presets() -> void:
 			wrong.append([name, _page.call("preset_now"), _seen(VIEW)])
 	check(wrong.is_empty(), "a preset is saved in one go with its own values, shown within its view distance, and as itself", wrong)
 	check(_only(before, ids), "and changes nothing else")
+	for name: String in presets:
+		var old := {}
+		for k: String in presets[name]:
+			if not k in ["water", "ore_ground", "grass_blades"]:
+				old["graphics/" + k] = presets[name][k]
+		_with(old)
+		check(_page.call("preset_now") == name, "a file of Zenith 0.3.4, which hasn't got the later settings, is still its preset: " + name, _page.call("preset_now"))
+	_with({VIEW: 10, ENTITY: 320, DECOR: 320})
+	_preset("high")
 	_slider(ENTITY).value = 64
 	check(_page.call("preset_now") == "custom", "then one of its settings changed is Custom")
 	_preset("high")

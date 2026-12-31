@@ -1,83 +1,9 @@
 {
   "schema": 1,
-  "serial": 10,
+  "serial": 11,
   "generated": "2026-12-28T00:00:00Z",
   "launcher": {},
   "addons": [
-    {
-      "id": "aircraft-models",
-      "kind": "addon",
-      "name": "Aircraft Models (placeholder)",
-      "author": "Zenith",
-      "team": true,
-      "summary": "The gunship, the cargo plane, the jet and the flying fortress.",
-      "description": "3D models Zenith shows for this mod's things, made by Zenith as placeholders:\n\n- The gunship, the cargo plane, the jet and the flying fortress\n- Their carbon fibre and airborne versions\n\nThey hold nothing of the mod itself: no picture, sound or code. Get the mod in Factorio or on the mod portal.",
-      "licence": "GPL-3.0",
-      "homepage": "https://github.com/Zenith-3D-Team/Zenith-Mod-Models",
-      "source": "https://github.com/Zenith-3D-Team/Zenith-Mod-Models",
-      "tags": [
-        "models"
-      ],
-      "pictures": [],
-      "made_for": [
-        {
-          "mod": "Aircraft-space-age",
-          "title": "Aircraft",
-          "author": "MeteorSwarm",
-          "licence": "MIT"
-        },
-        {
-          "mod": "Aircraft",
-          "title": "Aircraft (Old version)",
-          "author": "Thomasnotused",
-          "licence": "MIT"
-        }
-      ],
-      "versions": []
-    },
-    {
-      "id": "cargo-ships-models",
-      "kind": "addon",
-      "name": "Cargo Ships Models (placeholder)",
-      "author": "Zenith",
-      "team": true,
-      "summary": "Ships, boats, buoys, the port, ship pumps, the rail bridge, the oil rig and the floating pole.",
-      "description": "3D models Zenith shows for this mod's things, made by Zenith as placeholders:\n\n- The cargo ship, the tanker, the boats and the indicator lights\n- The port, buoys, ship pumps, the rail bridge and waterways\n- The oil rig and the floating electric pole of its companion mods\n\nThey hold nothing of the mod itself: no picture, sound or code. Get the mod in Factorio or on the mod portal.",
-      "licence": "GPL-3.0",
-      "homepage": "https://github.com/Zenith-3D-Team/Zenith-Mod-Models",
-      "source": "https://github.com/Zenith-3D-Team/Zenith-Mod-Models",
-      "tags": [
-        "models"
-      ],
-      "pictures": [],
-      "made_for": [
-        {
-          "mod": "cargo-ships",
-          "title": "Cargo Ships",
-          "author": "schnurrebutz (rude_grass)",
-          "licence": "GNU GPLv3"
-        },
-        {
-          "mod": "cargo-ships-graphics",
-          "title": "Cargo Ships Graphics",
-          "author": "schnurrebutz (rude_grass)",
-          "licence": "GNU LGPLv3"
-        },
-        {
-          "mod": "cargo-ships-oil-rig",
-          "title": "Cargo Ships: Oil Rig",
-          "author": "robot256",
-          "licence": "GNU GPLv3"
-        },
-        {
-          "mod": "cargo-ships-floating-electric-pole",
-          "title": "Cargo Ships: Floating Electric Pole",
-          "author": "robot256",
-          "licence": "GNU GPLv3"
-        }
-      ],
-      "versions": []
-    },
     {
       "id": "cell-shaded-shaders",
       "kind": "addon",
@@ -212,56 +138,6 @@
       ]
     },
     {
-      "id": "flare-stack-models",
-      "kind": "addon",
-      "name": "Flare Stack Models (placeholder)",
-      "author": "Zenith",
-      "team": true,
-      "summary": "The flare stack, the incinerator and the electric incinerator.",
-      "description": "3D models Zenith shows for this mod's things, made by Zenith as placeholders:\n\n- The flare stack\n- The incinerator and the electric incinerator\n\nThey hold nothing of the mod itself: no picture, sound or code. Get the mod in Factorio or on the mod portal.",
-      "licence": "GPL-3.0",
-      "homepage": "https://github.com/Zenith-3D-Team/Zenith-Mod-Models",
-      "source": "https://github.com/Zenith-3D-Team/Zenith-Mod-Models",
-      "tags": [
-        "models"
-      ],
-      "pictures": [],
-      "made_for": [
-        {
-          "mod": "Flare Stack",
-          "title": "Flare Stack",
-          "author": "GotLag, pepoluan and others",
-          "licence": "MIT"
-        }
-      ],
-      "versions": []
-    },
-    {
-      "id": "fluid-must-flow-models",
-      "kind": "addon",
-      "name": "Fluid Must Flow Models (placeholder)",
-      "author": "Zenith",
-      "team": true,
-      "summary": "The ducts, the duct intake and exhaust, and the non-return duct.",
-      "description": "3D models Zenith shows for this mod's things, made by Zenith as placeholders:\n\n- Ducts in every length and shape\n- The duct intake and exhaust\n- The non-return duct\n\nThey hold nothing of the mod itself: no picture, sound or code. Get the mod in Factorio or on the mod portal.",
-      "licence": "GPL-3.0",
-      "homepage": "https://github.com/Zenith-3D-Team/Zenith-Mod-Models",
-      "source": "https://github.com/Zenith-3D-Team/Zenith-Mod-Models",
-      "tags": [
-        "models"
-      ],
-      "pictures": [],
-      "made_for": [
-        {
-          "mod": "FluidMustFlow",
-          "title": "Fluid Must Flow",
-          "author": "raiguard, Linver and Krastor",
-          "licence": "GNU LGPLv3"
-        }
-      ],
-      "versions": []
-    },
-    {
       "id": "grim-industrial",
       "kind": "addon",
       "name": "Grim Industrial",
@@ -298,31 +174,6 @@
           "changes": "First release in its own repository."
         }
       ]
-    },
-    {
-      "id": "helicopter-models",
-      "kind": "addon",
-      "name": "Helicopter Models (placeholder)",
-      "author": "Zenith",
-      "team": true,
-      "summary": "HelicopterRevival's two helicopters and the landing pad.",
-      "description": "3D models Zenith shows for this mod's things, made by Zenith as placeholders:\n\n- The two helicopters, with turning rotors\n- The landing pad\n\nThey hold nothing of the mod itself: no picture, sound or code. Get the mod in Factorio or on the mod portal.",
-      "licence": "GPL-3.0",
-      "homepage": "https://github.com/Zenith-3D-Team/Zenith-Mod-Models",
-      "source": "https://github.com/Zenith-3D-Team/Zenith-Mod-Models",
-      "tags": [
-        "models"
-      ],
-      "pictures": [],
-      "made_for": [
-        {
-          "mod": "HelicopterRevival",
-          "title": "HelicopterRevival",
-          "author": "kumpuu, twilightthepony, TheKingJo and contributors",
-          "licence": "MIT"
-        }
-      ],
-      "versions": []
     },
     {
       "id": "immersive-enemies",
@@ -384,81 +235,6 @@
       ]
     },
     {
-      "id": "krastorio-2-models",
-      "kind": "addon",
-      "name": "Krastorio 2 Models (placeholder)",
-      "author": "Zenith",
-      "team": true,
-      "summary": "The start of Krastorio 2: wreck, shelter and the first machines and stores.",
-      "description": "3D models Zenith shows for this mod's things, made by Zenith as placeholders:\n\n- The four pieces of the wreck and the shelter\n- The wind turbine, crusher, greenhouse and sentinel\n- The five loaders, and the strongboxes and warehouses, whose lids open for robots\n- Small ones for belts and the ground\n\nThe rest of the mod keeps its own pictures.\n\nThey hold nothing of the mod itself: no picture, sound or code. Get the mod in Factorio or on the mod portal.",
-      "licence": "GPL-3.0",
-      "homepage": "https://github.com/Zenith-3D-Team/Zenith-Mod-Models",
-      "source": "https://github.com/Zenith-3D-Team/Zenith-Mod-Models",
-      "tags": [
-        "models"
-      ],
-      "pictures": [],
-      "made_for": [
-        {
-          "mod": "Krastorio2",
-          "title": "Krastorio 2",
-          "author": "Krastor, Linver and raiguard",
-          "licence": "GNU LGPLv3"
-        }
-      ],
-      "versions": []
-    },
-    {
-      "id": "ks-power-models",
-      "kind": "addon",
-      "name": "KS Power Models (placeholder)",
-      "author": "Zenith",
-      "team": true,
-      "summary": "Its generators, the oil boiler, the big burner and the wind turbine.",
-      "description": "3D models Zenith shows for this mod's things, made by Zenith as placeholders:\n\n- The generators, the oil boiler and the big burner\n- The wind turbine, which turns\n\nThey hold nothing of the mod itself: no picture, sound or code. Get the mod in Factorio or on the mod portal.",
-      "licence": "GPL-3.0",
-      "homepage": "https://github.com/Zenith-3D-Team/Zenith-Mod-Models",
-      "source": "https://github.com/Zenith-3D-Team/Zenith-Mod-Models",
-      "tags": [
-        "models"
-      ],
-      "pictures": [],
-      "made_for": [
-        {
-          "mod": "KS_Power",
-          "title": "KS Power",
-          "author": "Klonan",
-          "licence": "GNU GPLv3"
-        }
-      ],
-      "versions": []
-    },
-    {
-      "id": "mining-drones-models",
-      "kind": "addon",
-      "name": "Mining Drones Models (placeholder)",
-      "author": "Zenith",
-      "team": true,
-      "summary": "The mining depot and its drones.",
-      "description": "3D models Zenith shows for this mod's things, made by Zenith as placeholders:\n\n- The mining depot\n- The drones\n\nThey hold nothing of the mod itself: no picture, sound or code. Get the mod in Factorio or on the mod portal.",
-      "licence": "GPL-3.0",
-      "homepage": "https://github.com/Zenith-3D-Team/Zenith-Mod-Models",
-      "source": "https://github.com/Zenith-3D-Team/Zenith-Mod-Models",
-      "tags": [
-        "models"
-      ],
-      "pictures": [],
-      "made_for": [
-        {
-          "mod": "Mining_Drones",
-          "title": "Mining Drones",
-          "author": "Klonan",
-          "licence": "GNU LGPLv3"
-        }
-      ],
-      "versions": []
-    },
-    {
       "id": "terrain-elevation",
       "kind": "addon",
       "name": "Terrain Elevation",
@@ -515,6 +291,231 @@
       ]
     }
   ],
-  "packs": [],
+  "packs": [
+    {
+      "id": "aircraft-models",
+      "kind": "pack",
+      "name": "Aircraft Models (placeholder)",
+      "author": "Zenith",
+      "team": true,
+      "summary": "The gunship, the cargo plane, the jet and the flying fortress.",
+      "description": "3D models Zenith shows for this mod's things, made by Zenith as placeholders:\n\n- The gunship, the cargo plane, the jet and the flying fortress\n- Their carbon fibre and airborne versions\n\nThe mod credits YuokiTani and snouz for its graphics, and Eldwen for its first version. Everyone is named in the pack, with the mod's licence.\n\nThey hold nothing of the mod itself: no picture, sound or code. Get the mod in Factorio or on the mod portal.",
+      "licence": "GPL-3.0",
+      "homepage": "https://github.com/Zenith-3D-Team/Zenith-Mod-Models",
+      "source": "https://github.com/Zenith-3D-Team/Zenith-Mod-Models",
+      "tags": [
+        "models"
+      ],
+      "pictures": [],
+      "made_for": [
+        {
+          "mod": "Aircraft-space-age",
+          "title": "Aircraft",
+          "author": "MeteorSwarm",
+          "licence": "MIT"
+        },
+        {
+          "mod": "Aircraft",
+          "title": "Aircraft (Old version)",
+          "author": "Thomasnotused",
+          "licence": "MIT"
+        }
+      ],
+      "versions": []
+    },
+    {
+      "id": "cargo-ships-models",
+      "kind": "pack",
+      "name": "Cargo Ships Models (placeholder)",
+      "author": "Zenith",
+      "team": true,
+      "summary": "Ships, boats, buoys, the port, ship pumps, the rail bridge, the oil rig and the floating pole.",
+      "description": "3D models Zenith shows for this mod's things, made by Zenith as placeholders:\n\n- The cargo ship, the tanker, the boats and the indicator lights\n- The port, buoys, ship pumps, the rail bridge and waterways\n- The oil rig of Cargo Ships: Oil Rig, and the pole of Cargo Ships: Floating Electric Pole: mods of their own\n\nThe mods credit snouz and Jurgy for their graphics. Everyone is named in the pack, with the mod's licence.\n\nThey hold nothing of the mod itself: no picture, sound or code. Get the mod in Factorio or on the mod portal.",
+      "licence": "GPL-3.0",
+      "homepage": "https://github.com/Zenith-3D-Team/Zenith-Mod-Models",
+      "source": "https://github.com/Zenith-3D-Team/Zenith-Mod-Models",
+      "tags": [
+        "models"
+      ],
+      "pictures": [],
+      "made_for": [
+        {
+          "mod": "cargo-ships",
+          "title": "Cargo Ships",
+          "author": "schnurrebutz (rude_grass)",
+          "licence": "GNU GPLv3"
+        },
+        {
+          "mod": "cargo-ships-graphics",
+          "title": "Cargo Ships Graphics",
+          "author": "schnurrebutz (rude_grass)",
+          "licence": "GNU LGPLv3"
+        },
+        {
+          "mod": "cargo-ships-oil-rig",
+          "title": "Cargo Ships: Oil Rig",
+          "author": "robot256",
+          "licence": "GNU GPLv3"
+        },
+        {
+          "mod": "cargo-ships-floating-electric-pole",
+          "title": "Cargo Ships: Floating Electric Pole",
+          "author": "robot256",
+          "licence": "GNU GPLv3"
+        }
+      ],
+      "versions": []
+    },
+    {
+      "id": "flare-stack-models",
+      "kind": "pack",
+      "name": "Flare Stack Models (placeholder)",
+      "author": "Zenith",
+      "team": true,
+      "summary": "The flare stack, the incinerator and the electric incinerator.",
+      "description": "3D models Zenith shows for this mod's things, made by Zenith as placeholders:\n\n- The flare stack\n- The incinerator and the electric incinerator\n\nThe mod credits snouz for its graphics. Everyone is named in the pack, with the mod's licence.\n\nThey hold nothing of the mod itself: no picture, sound or code. Get the mod in Factorio or on the mod portal.",
+      "licence": "GPL-3.0",
+      "homepage": "https://github.com/Zenith-3D-Team/Zenith-Mod-Models",
+      "source": "https://github.com/Zenith-3D-Team/Zenith-Mod-Models",
+      "tags": [
+        "models"
+      ],
+      "pictures": [],
+      "made_for": [
+        {
+          "mod": "Flare Stack",
+          "title": "Flare Stack",
+          "author": "GotLag, pepoluan and others",
+          "licence": "MIT"
+        }
+      ],
+      "versions": []
+    },
+    {
+      "id": "fluid-must-flow-models",
+      "kind": "pack",
+      "name": "Fluid Must Flow Models (placeholder)",
+      "author": "Zenith",
+      "team": true,
+      "summary": "The ducts, the duct intake and exhaust, and the non-return duct.",
+      "description": "3D models Zenith shows for this mod's things, made by Zenith as placeholders:\n\n- Ducts in every length and shape\n- The duct intake and exhaust\n- The non-return duct\n\nThe mod credits Krastor and snouz for its graphics. Everyone is named in the pack, with the mod's licence.\n\nThey hold nothing of the mod itself: no picture, sound or code. Get the mod in Factorio or on the mod portal.",
+      "licence": "GPL-3.0",
+      "homepage": "https://github.com/Zenith-3D-Team/Zenith-Mod-Models",
+      "source": "https://github.com/Zenith-3D-Team/Zenith-Mod-Models",
+      "tags": [
+        "models"
+      ],
+      "pictures": [],
+      "made_for": [
+        {
+          "mod": "FluidMustFlow",
+          "title": "Fluid Must Flow",
+          "author": "raiguard, Linver and Krastor",
+          "licence": "GNU LGPLv3"
+        }
+      ],
+      "versions": []
+    },
+    {
+      "id": "helicopter-models",
+      "kind": "pack",
+      "name": "Helicopter Models (placeholder)",
+      "author": "Zenith",
+      "team": true,
+      "summary": "HelicopterRevival's two helicopters and the landing pad.",
+      "description": "3D models Zenith shows for this mod's things, made by Zenith as placeholders:\n\n- The two helicopters, with turning rotors\n- The landing pad\n\nThe mod credits snouz and zumf for its helicopters' graphics. Everyone is named in the pack, with the mod's licence.\n\nThey hold nothing of the mod itself: no picture, sound or code. Get the mod in Factorio or on the mod portal.",
+      "licence": "GPL-3.0",
+      "homepage": "https://github.com/Zenith-3D-Team/Zenith-Mod-Models",
+      "source": "https://github.com/Zenith-3D-Team/Zenith-Mod-Models",
+      "tags": [
+        "models"
+      ],
+      "pictures": [],
+      "made_for": [
+        {
+          "mod": "HelicopterRevival",
+          "title": "HelicopterRevival",
+          "author": "kumpuu, twilightthepony, TheKingJo and contributors",
+          "licence": "MIT"
+        }
+      ],
+      "versions": []
+    },
+    {
+      "id": "krastorio-2-models",
+      "kind": "pack",
+      "name": "Krastorio 2 Models (placeholder)",
+      "author": "Zenith",
+      "team": true,
+      "summary": "The start of Krastorio 2: wreck, shelter and the first machines and stores.",
+      "description": "3D models Zenith shows for this mod's things, made by Zenith as placeholders:\n\n- The four pieces of the wreck and the shelter\n- The wind turbine, crusher, greenhouse and sentinel\n- The five loaders, and the strongboxes and warehouses, whose lids open for robots\n- Small ones for belts and the ground\n\nThe rest of the mod keeps its own pictures.\n\nThe mod credits Krastor and snouz for its graphics, among others. Everyone is named in the pack, with the mod's licence.\n\nThey hold nothing of the mod itself: no picture, sound or code. Get the mod in Factorio or on the mod portal.",
+      "licence": "GPL-3.0",
+      "homepage": "https://github.com/Zenith-3D-Team/Zenith-Mod-Models",
+      "source": "https://github.com/Zenith-3D-Team/Zenith-Mod-Models",
+      "tags": [
+        "models"
+      ],
+      "pictures": [],
+      "made_for": [
+        {
+          "mod": "Krastorio2",
+          "title": "Krastorio 2",
+          "author": "Krastor, Linver and raiguard",
+          "licence": "GNU LGPLv3"
+        }
+      ],
+      "versions": []
+    },
+    {
+      "id": "ks-power-models",
+      "kind": "pack",
+      "name": "KS Power Models (placeholder)",
+      "author": "Zenith",
+      "team": true,
+      "summary": "Its generators, the oil boiler, the big burner and the wind turbine.",
+      "description": "3D models Zenith shows for this mod's things, made by Zenith as placeholders:\n\n- The generators, the oil boiler and the big burner\n- The wind turbine, which turns\n\nThe mod credits YuokiTani and snouz for graphics. Everyone is named in the pack, with the mod's licence.\n\nThey hold nothing of the mod itself: no picture, sound or code. Get the mod in Factorio or on the mod portal.",
+      "licence": "GPL-3.0",
+      "homepage": "https://github.com/Zenith-3D-Team/Zenith-Mod-Models",
+      "source": "https://github.com/Zenith-3D-Team/Zenith-Mod-Models",
+      "tags": [
+        "models"
+      ],
+      "pictures": [],
+      "made_for": [
+        {
+          "mod": "KS_Power",
+          "title": "KS Power",
+          "author": "Klonan",
+          "licence": "GNU GPLv3"
+        }
+      ],
+      "versions": []
+    },
+    {
+      "id": "mining-drones-models",
+      "kind": "pack",
+      "name": "Mining Drones Models (placeholder)",
+      "author": "Zenith",
+      "team": true,
+      "summary": "The mining depot and its drones.",
+      "description": "3D models Zenith shows for this mod's things, made by Zenith as placeholders:\n\n- The mining depot\n- The drones\n\nThe mod credits snouz for graphics. Everyone is named in the pack, with the mod's licence.\n\nThey hold nothing of the mod itself: no picture, sound or code. Get the mod in Factorio or on the mod portal.",
+      "licence": "GPL-3.0",
+      "homepage": "https://github.com/Zenith-3D-Team/Zenith-Mod-Models",
+      "source": "https://github.com/Zenith-3D-Team/Zenith-Mod-Models",
+      "tags": [
+        "models"
+      ],
+      "pictures": [],
+      "made_for": [
+        {
+          "mod": "Mining_Drones",
+          "title": "Mining Drones",
+          "author": "Klonan",
+          "licence": "GNU LGPLv3"
+        }
+      ],
+      "versions": []
+    }
+  ],
   "news": []
 }

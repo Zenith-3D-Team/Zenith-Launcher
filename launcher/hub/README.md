@@ -48,11 +48,13 @@ entries/meta.json          the serial          deploy/   a small web server for 
   installed as `<id>.zip`, so it can't take the name of one Zenith's downloads carry.
 - `team`: true only for add-ons Zenith-3D-Team makes itself: `source` and every `url` are under its GitHub account. They are
   shown under **Official**, all others under **Community**.
-- `made_for` (optional, the team's add-ons that are only models): the Factorio mods the models are for, the main one first, each
+- `made_for` (optional, the team's model packs for a Factorio mod): the Factorio mods the models are for, the main one first, each
   `{"mod": "cargo-ships", "title": "Cargo Ships", "author": "...", "licence": "..."}` as on the
   [mod portal](https://mods.factorio.com); `mod` is the name in its address there. Such an entry is shown under **Model
   packs**, **Mods**, with a link to each mod, its author's name, and a line that the models are unofficial placeholders.
   Their `versions` stay `[]`: see [Models for Factorio's mods](#models-for-factorios-mods).
+- `zenith_min` beside `made_for` (optional): the first Zenith the pack works with, the one in its `pack.json`, when that is newer
+  than 0.3.4. An older Zenith's player sees what it needs and no Install. Without `made_for` it belongs into each version.
 - `versions`: newest first. `zenith_min` and `zenith_max` (optional) are the first and last Zenith it works with; the
   launcher offers the newest one that fits. `api` is an add-on's, from its `addon.json`.
 - `url`: https, or `mirror:<file name>` for a file only this catalogue's own host has (see Building).
@@ -80,12 +82,13 @@ The text.
 All of them are in one repository,
 [Zenith-Mod-Models](https://github.com/Zenith-3D-Team/Zenith-Mod-Models), and each of its releases holds the newest zip of every
 pack. The launcher takes an entry's version, size and SHA-256 from the newest release there (`app/scripts/core/mod_models.gd`)
-by the zip's name, `<id>_<version>.zip`, and installs only zips without a program. So an update, or a pack taken out, needs
-nothing here. A pack that is in no release says "Not released yet".
+by the zip's name, `<id>_<version>.zip`, and installs only zips with nothing but models, pictures, sounds and text. So an
+update, or a pack taken out, needs nothing here. A pack that is in no release says "Not released yet".
 
 A new pack needs an entry, since the mod's name, authors and licence and the pack's description are only here:
 
-1. `entries/addons/<id>.json`, with `made_for` and `"versions": []` (copy `ks-power-models.json`).
+1. `entries/packs/<id>.json`, with `made_for` and `"versions": []` (copy `ks-power-models.json`), and `zenith_min` if its
+   `pack.json` names a newer Zenith than 0.3.4.
 2. `python launcher/tools/mod_pictures.py --clones <the repository>/packs` for its pictures, and its part of the preview in
    `PARTS` there. It refuses a preview without the orange PLACEHOLDER bar, which `banner.py` in the repository puts on.
 3. `serial` one up, `python hub.py check`, `python hub.py ship`.

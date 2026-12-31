@@ -90,15 +90,15 @@ func open(b: Button) -> void:
 	_tween.tween_method(func(way: float) -> void: _to(Rect2(from.position.lerp(b.position, way), b.size)), 0.0, 1.0, Motion.NORMAL)
 
 
-## A dot at the end of the page's name: there is something new on it.
-func dot(b: Button, on: bool) -> void:
+## A dot at the end of the page's name: there is something new on it. `what`: for a screen reader.
+func dot(b: Button, on: bool, what := "There is something new") -> void:
 	if on == _news.has(b):
 		return
 	if on:
 		_news[b] = true
 	else:
 		_news.erase(b)
-	b.accessibility_description = "There is something new" if on else ""
+	b.accessibility_description = what if on else ""
 	queue_redraw()
 
 
@@ -116,16 +116,16 @@ func _draw() -> void:
 	if _mark.size != Vector2.ZERO:
 		draw_style_box(_box, _mark)
 	if _marked != null:
+		if _glow > 0.0:
+			Ui.light_up(_halo, _glow)
+			draw_style_box(_halo, _marked.get_rect())
 		_draw_new(_marked)
 	for b: Button in _news:
 		if b != _open:
-			draw_circle(b.position + Vector2(b.size.x - 16.0, b.size.y * 0.5), 4.0, Ui.ACCENT, true, -1.0, true)
+			draw_circle(b.position + Vector2(b.size.x - 16.0, b.size.y * 0.5), Ui.DOT * 0.5, Ui.ACCENT, true, -1.0, true)
 
 
 func _draw_new(b: Button) -> void:
-	if _glow > 0.0:
-		Ui.light_up(_halo, _glow)
-		draw_style_box(_halo, b.get_rect())
 	var font := b.get_theme_font("font")
 	var wide := font.get_string_size("New", HORIZONTAL_ALIGNMENT_LEFT, -1, Ui.SMALL).x + 14.0
 	var chip := Rect2(b.position + Vector2(b.size.x - wide - 8.0, roundf(b.size.y * 0.5) - 9.0), Vector2(wide, 18.0))

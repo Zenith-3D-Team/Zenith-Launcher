@@ -424,14 +424,20 @@ Installed list asks as well. `tests/shelf_test.gd` uses all of it with a made-up
 **Whose an add-on is** (`Shelf.kind_of()`): entries with `team` are under the Add-ons page's **Official**, the others under
 **Community**. That tab, and the Model packs page's, have "(WIP)" after their name while nothing is in them.
 
-**Models for Factorio's mods** are catalogue entries of add-ons with `made_for`, shown by `ui/shelf.gd` as its kind "mod" in the
-Model packs page's **Mods** tab and not among the community's add-ons. Keep each mod's name, author, licence and page as the
-mod portal has them, and the line that the models are unofficial. Their pictures are the add-ons' own previews, in
+**Models for Factorio's mods** are catalogue entries of model packs with `made_for`, shown by `ui/shelf.gd` as its kind "mod" in
+the Model packs page's **Mods** tab and not among the community's packs. Keep each mod's name, author, licence and page as the
+mod portal has them, and the line that the models are unofficial. Their pictures are the packs' own previews, in
 `assets/mods/` (`tools/mod_pictures.py`), and are read when the tab is first opened. Their versions aren't in the catalogue: they
 are those of the newest release of their one repository (`core/mod_models.gd`), added in `catalog.entries()`, so everything else
-treats them as any add-on. GitHub's SHA-256 stands for them, and no signature of ours; so `addons.gd` `models_problem()` lets
-nothing but models, pictures, sounds and text in. A 404 (the repository is private until its first release) is "Not released
+treats them as any pack. They need Zenith 0.3.4 (`SINCE`), or what the entry's `zenith_min` says when that is newer. GitHub's SHA-256 stands for them, and no signature of ours; so `packs.gd` `models_problem()` lets
+nothing but models, pictures, sounds and text in. They were add-ons before their first release: installing one takes the add-on
+of its id out, when that is a zip with models only (`addons.gd` `take_out_models()`), and a zip of the pack that was put in the
+models folder by hand (`packs.gd` `_replace()`). A 404 (the repository is private until its first release) is "Not released
 yet", never an error. `tests/mod_models_test.gd` has every case.
+**New ones**: `catalog.new_mods()` are those that are out, fit, aren't there and were never shown (`packs/seen` in the launcher's
+settings, written by `see_mods()` when the Mods tab shows them). It only reads what `mod_models.gd` knows, so it is never a reason
+to ask GitHub. The dots at Model packs (`Nav.dot()`) and at its Mods tab and the card on the Play page follow `mods_to_see()`:
+new ones, or a player who never opened that tab (`packs/looked`), which needs no answer from GitHub.
 `core/game_mods.gd` tells which of the mods the player has, by file names alone.
 
 **A limit for backups** (`saves.gd` `thin_backups()`): only files known by the launcher's own note or `zenith-backups.json` count, by

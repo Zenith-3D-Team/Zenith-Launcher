@@ -4,7 +4,7 @@ config_version=5
 [application]
 
 config/name="Zenith Launcher"
-config/version="1.0.0"
+config/version="1.0.1"
 config/disable_project_settings_override=true
 config/description="Starts, updates and sets up Zenith, the 3D client for Factorio."
 run/main_scene="res://scenes/main.tscn"
